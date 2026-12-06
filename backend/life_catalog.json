@@ -1,0 +1,552 @@
+{
+  "speed": 74.0,
+  "nodes": {
+    "yard": [
+      700,
+      491
+    ],
+    "stairs": [
+      590,
+      478
+    ],
+    "porch": [
+      561,
+      440
+    ],
+    "landing": [
+      543,
+      421
+    ],
+    "door": [
+      516,
+      385
+    ],
+    "passage": [
+      516,
+      330
+    ],
+    "room": [
+      501,
+      297
+    ],
+    "desk_front": [
+      455,
+      238
+    ],
+    "desk_seat": [
+      480,
+      203
+    ],
+    "kitchen_front": [
+      511,
+      293
+    ],
+    "dining_seat": [
+      528,
+      282
+    ],
+    "path": [
+      469,
+      516
+    ],
+    "pond_path": [
+      405,
+      665
+    ],
+    "dock": [
+      327,
+      695
+    ],
+    "path_top": [
+      558,
+      492
+    ],
+    "path_upper": [
+      516,
+      501
+    ],
+    "path_bend": [
+      431,
+      525
+    ],
+    "path_left_top": [
+      386,
+      539
+    ],
+    "path_left": [
+      358,
+      561
+    ],
+    "path_west": [
+      337,
+      585
+    ],
+    "path_west_low": [
+      334,
+      608
+    ],
+    "path_lower": [
+      348,
+      630
+    ],
+    "path_lower_bend": [
+      377,
+      648
+    ],
+    "dock_approach": [
+      381,
+      660
+    ],
+    "dock_entry": [
+      365,
+      685
+    ],
+    "garden_corner": [
+      725,
+      523
+    ]
+  },
+  "edges": [
+    [
+      "yard",
+      "stairs"
+    ],
+    [
+      "stairs",
+      "porch"
+    ],
+    [
+      "porch",
+      "landing"
+    ],
+    [
+      "landing",
+      "door"
+    ],
+    [
+      "door",
+      "passage"
+    ],
+    [
+      "passage",
+      "room"
+    ],
+    [
+      "room",
+      "desk_front"
+    ],
+    [
+      "desk_front",
+      "desk_seat"
+    ],
+    [
+      "room",
+      "kitchen_front"
+    ],
+    [
+      "kitchen_front",
+      "dining_seat"
+    ],
+    [
+      "stairs",
+      "path_top"
+    ],
+    [
+      "path_top",
+      "path_upper"
+    ],
+    [
+      "path_upper",
+      "path"
+    ],
+    [
+      "path",
+      "path_bend"
+    ],
+    [
+      "path_bend",
+      "path_left_top"
+    ],
+    [
+      "path_left_top",
+      "path_left"
+    ],
+    [
+      "path_left",
+      "path_west"
+    ],
+    [
+      "path_west",
+      "path_west_low"
+    ],
+    [
+      "path_west_low",
+      "path_lower"
+    ],
+    [
+      "path_lower",
+      "path_lower_bend"
+    ],
+    [
+      "path_lower_bend",
+      "pond_path"
+    ],
+    [
+      "pond_path",
+      "dock_approach"
+    ],
+    [
+      "dock_approach",
+      "dock_entry"
+    ],
+    [
+      "dock_entry",
+      "dock"
+    ],
+    [
+      "yard",
+      "garden_corner"
+    ]
+  ],
+  "fixtures": {
+    "desk": {
+      "position": [
+        482,
+        198
+      ],
+      "offset": [
+        -480,
+        -676
+      ],
+      "scale": 0.16,
+      "empty": "res://art/activities/20261128/desk_empty.png",
+      "canvas": [
+        960,
+        720
+      ],
+      "frames": "res://art/activities/20261128/desk_frames.tres",
+      "clip": "desk",
+      "seat": "desk_seat",
+      "depth_origin": [
+        482,
+        197
+      ],
+      "depth_slope": 0.5,
+      "sort_bounds": [
+        405,
+        119,
+        160,
+        145
+      ]
+    },
+    "dining": {
+      "position": [
+        558,
+        282
+      ],
+      "offset": [
+        -240,
+        -326
+      ],
+      "empty_offset": [
+        -245,
+        -307
+      ],
+      "scale": 0.3,
+      "empty": "res://art/props/manor/dining-table-rectangular.png",
+      "canvas": [
+        488,
+        325
+      ],
+      "frames": "res://art/activities/20261128/dining_plate_14s_frames.tres",
+      "clip": "dining_plate_14s",
+      "seat": "dining_seat",
+      "depth_origin": [
+        558,
+        274
+      ],
+      "depth_slope": 0.5,
+      "sort_bounds": [
+        485,
+        185,
+        150,
+        135
+      ]
+    }
+  },
+  "actions": {
+    "use_computer": {
+      "target": "desk_seat",
+      "exit": "room",
+      "fixture": "desk",
+      "clip": "desk",
+      "duration": 7.1666667,
+      "label": "使用电脑"
+    },
+    "eat_stir_fry": {
+      "target": "dining_seat",
+      "exit": "room",
+      "fixture": "dining",
+      "clip": "dining_plate_14s",
+      "food": "stir_fry",
+      "duration": 14.0416667,
+      "label": "吃炒菜和米饭"
+    },
+    "eat_stew": {
+      "target": "dining_seat",
+      "exit": "room",
+      "fixture": "dining",
+      "food": "stew",
+      "duration": 10.0416667,
+      "label": "吃一锅炖菜"
+    },
+    "eat_rice": {
+      "target": "dining_seat",
+      "exit": "room",
+      "fixture": "dining",
+      "food": "rice",
+      "duration": 10.0416667,
+      "label": "扒饭"
+    },
+    "fishing": {
+      "target": "dock",
+      "exit": "yard",
+      "fixture": "",
+      "clip": "fishing",
+      "duration": 8.0833333,
+      "label": "在池塘边钓鱼"
+    },
+    "prepare_meal": {
+      "target": "kitchen_front",
+      "exit": "room",
+      "fixture": "",
+      "clip": "",
+      "duration": 18,
+      "label": "在厨房备饭",
+      "presentation": "standing"
+    },
+    "wash_dishes": {
+      "target": "kitchen_front",
+      "exit": "room",
+      "fixture": "",
+      "clip": "",
+      "duration": 16,
+      "label": "洗碗并收回碗柜",
+      "presentation": "standing"
+    },
+    "rest": {
+      "target": "yard",
+      "exit": "yard",
+      "fixture": "",
+      "clip": "",
+      "duration": 24,
+      "label": "在院子里休息",
+      "presentation": "standing"
+    },
+    "build_garden": {
+      "target": "garden_corner",
+      "exit": "yard",
+      "fixture": "",
+      "clip": "",
+      "duration": 26,
+      "label": "整理盆栽角",
+      "presentation": "standing"
+    },
+    "tend_garden": {
+      "target": "garden_corner",
+      "exit": "yard",
+      "fixture": "",
+      "clip": "",
+      "duration": 16,
+      "label": "照料盆栽角",
+      "presentation": "standing"
+    }
+  },
+  "ground_obstacles": {
+    "flower_bed": [
+      [
+        383,
+        552
+      ],
+      [
+        512,
+        515
+      ],
+      [
+        650,
+        579
+      ],
+      [
+        703,
+        622
+      ],
+      [
+        594,
+        656
+      ],
+      [
+        441,
+        612
+      ]
+    ],
+    "vegetable_patch": [
+      [
+        465,
+        681
+      ],
+      [
+        600,
+        632
+      ],
+      [
+        732,
+        690
+      ],
+      [
+        735,
+        747
+      ],
+      [
+        577,
+        793
+      ],
+      [
+        473,
+        745
+      ]
+    ],
+    "desk_body": [
+      [
+        438,
+        155
+      ],
+      [
+        462,
+        144
+      ],
+      [
+        533,
+        187
+      ],
+      [
+        511,
+        198
+      ]
+    ],
+    "desk_chair": [
+      [
+        450,
+        172
+      ],
+      [
+        475,
+        169
+      ],
+      [
+        487,
+        188
+      ],
+      [
+        470,
+        193
+      ],
+      [
+        452,
+        188
+      ]
+    ],
+    "dining_chair": [
+      [
+        516,
+        250
+      ],
+      [
+        536,
+        246
+      ],
+      [
+        542,
+        268
+      ],
+      [
+        535,
+        273
+      ],
+      [
+        516,
+        264
+      ]
+    ],
+    "dining_base": [
+      [
+        544,
+        264
+      ],
+      [
+        575,
+        262
+      ],
+      [
+        584,
+        275
+      ],
+      [
+        579,
+        283
+      ],
+      [
+        548,
+        284
+      ],
+      [
+        540,
+        277
+      ]
+    ],
+    "dock_right_post": [
+      [
+        380,
+        698
+      ],
+      [
+        389,
+        695
+      ],
+      [
+        396,
+        700
+      ],
+      [
+        390,
+        707
+      ],
+      [
+        382,
+        707
+      ]
+    ],
+    "dock_rear_post": [
+      [
+        342,
+        670
+      ],
+      [
+        351,
+        668
+      ],
+      [
+        357,
+        672
+      ],
+      [
+        353,
+        678
+      ],
+      [
+        345,
+        678
+      ]
+    ]
+  },
+  "foot_clearance": 6
+}

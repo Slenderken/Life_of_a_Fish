@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: life-of-a-fish
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    envVars:
+      - key: FISH_MODEL_URL
+        value: https://api.deepseek.com/chat/completions
+      - key: FISH_MODEL_NAME
+        value: deepseek-chat
+      - key: FISH_MODEL_API_KEY
+        sync: false
+      - key: FISH_DB
+        value: /tmp/fish-manor.sqlite3

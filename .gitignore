@@ -1,0 +1,28 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Runtime data & encrypted key files
+/data/
+*.sqlite3
+*.sqlite3-*
+*.key
+
+# Node / Vite build outputs
+node_modules/
+fish-manor-three/node_modules/
+fish-manor-three/dist/
+dist/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

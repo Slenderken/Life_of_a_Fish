@@ -1,0 +1,3517 @@
+{
+  "Estate": {
+    "materials": [
+      {
+        "name": "Fish_Estate_000",
+        "original": "Black",
+        "color": [
+          0.008539999835193157,
+          0.008539999835193157,
+          0.008539999835193157,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_001",
+        "original": "Black.001",
+        "color": [
+          0.008539999835193157,
+          0.008539999835193157,
+          0.008539999835193157,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_002",
+        "original": "Black.002",
+        "color": [
+          0.008539999835193157,
+          0.008539999835193157,
+          0.008539999835193157,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_003",
+        "original": "Computer · light housing.001",
+        "color": [
+          0.6800000071525574,
+          0.671999990940094,
+          0.6489999890327454,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_004",
+        "original": "Computer · matte display.001",
+        "color": [
+          0.11800000071525574,
+          0.13300000131130219,
+          0.14100000262260437,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_005",
+        "original": "Courtyard · cut end grain",
+        "color": [
+          0.44520118832588196,
+          0.28314873576164246,
+          0.13286831974983215,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_006",
+        "original": "Courtyard · gate frame",
+        "color": [
+          0.19120168685913086,
+          0.09084171056747437,
+          0.03560131415724754,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_007",
+        "original": "Courtyard · golden cedar",
+        "color": [
+          0.423267662525177,
+          0.23839756846427917,
+          0.10461648553609848,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_008",
+        "original": "Courtyard · hand-forged iron",
+        "color": [
+          0.08228270709514618,
+          0.06847816705703735,
+          0.045186202973127365,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_009",
+        "original": "Courtyard · muted cedar",
+        "color": [
+          0.2788942754268646,
+          0.16202937066555023,
+          0.08437620848417282,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_010",
+        "original": "Courtyard · weathered cedar",
+        "color": [
+          0.3324515223503113,
+          0.18116424977779388,
+          0.07818742096424103,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_011",
+        "original": "DarkGreen.005",
+        "color": [
+          0.025843000039458275,
+          0.046964000910520554,
+          0.015324999578297138,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_012",
+        "original": "DarkGreen.006",
+        "color": [
+          0.052900999784469604,
+          0.07573900371789932,
+          0.025843000039458275,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_013",
+        "original": "DarkGreen.007",
+        "color": [
+          0.052900999784469604,
+          0.07573900371789932,
+          0.025843000039458275,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_014",
+        "original": "DarkGreen.008",
+        "color": [
+          0.06372399628162384,
+          0.08353500068187714,
+          0.03310500085353851,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_015",
+        "original": "Deck · cedar board 1",
+        "color": [
+          0.33716362714767456,
+          0.14702726900577545,
+          0.05126945674419403,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.20999997854232788,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_016",
+        "original": "Deck · cedar board 2",
+        "color": [
+          0.40724021196365356,
+          0.18782077729701996,
+          0.06847816705703735,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.20999997854232788,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_017",
+        "original": "Deck · cedar board 4",
+        "color": [
+          0.37123769521713257,
+          0.16513219475746155,
+          0.05612849071621895,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.20999997854232788,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_018",
+        "original": "Deck · cedar board 5",
+        "color": [
+          0.2917706370353699,
+          0.11953842639923096,
+          0.040915198624134064,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.20999997854232788,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_019",
+        "original": "Deck · cut end grain",
+        "color": [
+          0.5028864741325378,
+          0.2622506618499756,
+          0.09758734703063965,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.18000000715255737,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_020",
+        "original": "Deck · dark timber frame",
+        "color": [
+          0.18447498977184296,
+          0.0802198201417923,
+          0.03433980792760849,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_021",
+        "original": "Deck · muted iron nail",
+        "color": [
+          0.08228270709514618,
+          0.06480326503515244,
+          0.039546236395835876,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_022",
+        "original": "Flower border · grey stone",
+        "color": [
+          0.21952620148658752,
+          0.21952620148658752,
+          0.17464740574359894,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_023",
+        "original": "Flower border · stone side",
+        "color": [
+          0.15292614698410034,
+          0.14702726900577545,
+          0.10461648553609848,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_024",
+        "original": "Flower border · warm stone",
+        "color": [
+          0.28314873576164246,
+          0.2345505803823471,
+          0.16513219475746155,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_025",
+        "original": "Furnishing · book cloth.001",
+        "color": [
+          0.6000000238418579,
+          0.5799999833106995,
+          0.5400000214576721,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_026",
+        "original": "Furnishing · chalk.001",
+        "color": [
+          0.7900000214576721,
+          0.7699999809265137,
+          0.7300000190734863,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_027",
+        "original": "Furnishing · graphite clay.001",
+        "color": [
+          0.2849999964237213,
+          0.2849999964237213,
+          0.2680000066757202,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_028",
+        "original": "Furnishing · linen.001",
+        "color": [
+          0.699999988079071,
+          0.6899999976158142,
+          0.6499999761581421,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_029",
+        "original": "Furnishing · porcelain.001",
+        "color": [
+          0.8899999856948853,
+          0.8700000047683716,
+          0.8199999928474426,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_030",
+        "original": "Furnishing · warm gray.001",
+        "color": [
+          0.5199999809265137,
+          0.5099999904632568,
+          0.48500001430511475,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_031",
+        "original": "Garden v25 · flower center",
+        "color": [
+          0.5149176716804504,
+          0.3277781009674072,
+          0.08650045841932297,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_032",
+        "original": "Garden v25 · hydrangea",
+        "color": [
+          0.31854677200317383,
+          0.21952620148658752,
+          0.40724021196365356,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_033",
+        "original": "Garden v25 · hydrangea light",
+        "color": [
+          0.423267662525177,
+          0.3049873113632202,
+          0.520995557308197,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_034",
+        "original": "Garden v25 · hydrangea shade",
+        "color": [
+          0.18116424977779388,
+          0.12213877588510513,
+          0.24228112399578094,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_035",
+        "original": "Garden v25 · ivory petal",
+        "color": [
+          0.7379103899002075,
+          0.6795424818992615,
+          0.38132601976394653,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_036",
+        "original": "Garden v25 · leaf green",
+        "color": [
+          0.09530746936798096,
+          0.177888423204422,
+          0.0423114113509655,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_037",
+        "original": "Garden v25 · leaf shadow",
+        "color": [
+          0.05126945674419403,
+          0.09530746936798096,
+          0.026241222396492958,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_038",
+        "original": "Garden v25 · leaf vein",
+        "color": [
+          0.32314321398735046,
+          0.40724021196365356,
+          0.1384316086769104,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_039",
+        "original": "Garden v25 · tomato",
+        "color": [
+          0.3915724754333496,
+          0.09758734703063965,
+          0.0382043719291687,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_040",
+        "original": "Garden v25 · tomato highlight",
+        "color": [
+          0.520995557308197,
+          0.15592646598815918,
+          0.05612849071621895,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_041",
+        "original": "Garden v25 · turned leaf",
+        "color": [
+          0.15292614698410034,
+          0.2462013214826584,
+          0.052860647439956665,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_042",
+        "original": "Garden v25 · young leaf",
+        "color": [
+          0.21952620148658752,
+          0.31398871541023254,
+          0.0802198201417923,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_043",
+        "original": "Garden v26 · grass fading into loose soil",
+        "color": [
+          0.20048299431800842,
+          0.17421700060367584,
+          0.06649299710988998,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_044",
+        "original": "Garden v26 · loam",
+        "color": [
+          0.1784300059080124,
+          0.09938599914312363,
+          0.047221001237630844,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_045",
+        "original": "Garden v26 · loose topsoil",
+        "color": [
+          0.2050669938325882,
+          0.11853300034999847,
+          0.05491499975323677,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_046",
+        "original": "Gate lantern · warm glass",
+        "color": [
+          0.7379103899002075,
+          0.5271151065826416,
+          0.2462013214826584,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_047",
+        "original": "Green",
+        "color": [
+          0.046964000910520554,
+          0.09463000297546387,
+          0.05087599903345108,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_048",
+        "original": "Green.001",
+        "color": [
+          0.046964000910520554,
+          0.09463000297546387,
+          0.05087599903345108,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_049",
+        "original": "Green.002",
+        "color": [
+          0.046964000910520554,
+          0.09463000297546387,
+          0.05087599903345108,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_050",
+        "original": "Green.003",
+        "color": [
+          0.054972000420093536,
+          0.10048200190067291,
+          0.03310500085353851,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_051",
+        "original": "Green.004",
+        "color": [
+          0.054972000420093536,
+          0.10048200190067291,
+          0.03310500085353851,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_052",
+        "original": "Green.005",
+        "color": [
+          0.054972000420093536,
+          0.10048200190067291,
+          0.03310500085353851,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_053",
+        "original": "Green.006",
+        "color": [
+          0.10348500311374664,
+          0.1363999992609024,
+          0.05087599903345108,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_054",
+        "original": "Green.007",
+        "color": [
+          0.10348500311374664,
+          0.1363999992609024,
+          0.05087599903345108,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_055",
+        "original": "LightOrange",
+        "color": [
+          0.39312300086021423,
+          0.2901430130004883,
+          0.09463000297546387,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_056",
+        "original": "Meadow · muted grass variation",
+        "color": [
+          0.23302200436592102,
+          0.25808200240135193,
+          0.10653900355100632,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_057",
+        "original": "Orange",
+        "color": [
+          0.3013190031051636,
+          0.21404099464416504,
+          0.0592540018260479,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_058",
+        "original": "Outdoor foliage · cream petal",
+        "color": [
+          0.6795424818992615,
+          0.577580451965332,
+          0.28314873576164246,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_059",
+        "original": "Outdoor foliage · grass blade",
+        "color": [
+          0.18782077729701996,
+          0.23074005544185638,
+          0.05951123684644699,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_060",
+        "original": "Outdoor foliage · grass highlight",
+        "color": [
+          0.3049873113632202,
+          0.32314321398735046,
+          0.08865558356046677,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_061",
+        "original": "Outdoor foliage · leaf shadow",
+        "color": [
+          0.08865558356046677,
+          0.12743768095970154,
+          0.02955683507025242,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_062",
+        "original": "Outdoor foliage · moss green",
+        "color": [
+          0.12213877588510513,
+          0.16826939582824707,
+          0.045186202973127365,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_063",
+        "original": "Outdoor foliage · ochre petal",
+        "color": [
+          0.533276379108429,
+          0.366252601146698,
+          0.1119324266910553,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_064",
+        "original": "Outdoor foliage · olive green",
+        "color": [
+          0.16513219475746155,
+          0.22322796285152435,
+          0.05612849071621895,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_065",
+        "original": "Outdoor furnishings · bark",
+        "color": [
+          0.16513219475746155,
+          0.09758734703063965,
+          0.03560131415724754,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_066",
+        "original": "Outdoor furnishings · mull cloth",
+        "color": [
+          0.4677838087081909,
+          0.3762621283531189,
+          0.22322796285152435,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_067",
+        "original": "Outdoor furnishings · pottery",
+        "color": [
+          0.37123769521713257,
+          0.18116424977779388,
+          0.08865558356046677,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_068",
+        "original": "Outdoor furnishings · roof slate",
+        "color": [
+          0.2015562504529953,
+          0.14995978772640228,
+          0.10224173218011856,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_069",
+        "original": "Outdoor furnishings · sage container",
+        "color": [
+          0.18447498977184296,
+          0.23074005544185638,
+          0.18447498977184296,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_070",
+        "original": "Outdoor furnishings · shadowed slate",
+        "color": [
+          0.18116424977779388,
+          0.13286831974983215,
+          0.09530746936798096,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_071",
+        "original": "Outdoor furnishings · sunned slate",
+        "color": [
+          0.21952620148658752,
+          0.16202937066555023,
+          0.11443537473678589,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_072",
+        "original": "Path · buried edge",
+        "color": [
+          0.2581828534603119,
+          0.21952620148658752,
+          0.1384316086769104,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_073",
+        "original": "Path · grey sandstone",
+        "color": [
+          0.3967552185058594,
+          0.35640013217926025,
+          0.2541520893573761,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_074",
+        "original": "Path · sandstone",
+        "color": [
+          0.47353148460388184,
+          0.4019777774810791,
+          0.24228112399578094,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_075",
+        "original": "Path · warm limestone",
+        "color": [
+          0.533276379108429,
+          0.4564110338687897,
+          0.2746773064136505,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_076",
+        "original": "Path · weathered face",
+        "color": [
+          0.3967552185058594,
+          0.32314321398735046,
+          0.1946178376674652,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_077",
+        "original": "Pixel study · muted attic glass.001",
+        "color": [
+          0.2800000011920929,
+          0.12999999523162842,
+          0.03799999877810478,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_078",
+        "original": "Pixel study · warm window backdrop.001",
+        "color": [
+          0.2800000011920929,
+          0.12999999523162842,
+          0.03799999877810478,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_079",
+        "original": "Pixel study · warm window glass.001",
+        "color": [
+          0.2800000011920929,
+          0.12999999523162842,
+          0.03799999877810478,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_080",
+        "original": "Pond · damp soil into grass",
+        "color": [
+          0.1978980004787445,
+          0.19873900711536407,
+          0.0851759985089302,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_081",
+        "original": "Pond · dark bank stone",
+        "color": [
+          0.177888423204422,
+          0.18116424977779388,
+          0.1441284716129303,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_082",
+        "original": "Pond · fine water glint",
+        "color": [
+          0.17464740574359894,
+          0.423267662525177,
+          0.31398871541023254,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.4399999976158142,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_083",
+        "original": "Pond · jade water and turquoise shallows",
+        "color": [
+          0.10744199901819229,
+          0.2803710103034973,
+          0.2035830020904541,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_084",
+        "original": "Pond · leaf shadow",
+        "color": [
+          0.09305896610021591,
+          0.14702726900577545,
+          0.04666508734226227,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_085",
+        "original": "Pond · lily fern",
+        "color": [
+          0.109461709856987,
+          0.22322796285152435,
+          0.0802198201417923,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_086",
+        "original": "Pond · lily olive",
+        "color": [
+          0.23839756846427917,
+          0.3277781009674072,
+          0.109461709856987,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_087",
+        "original": "Pond · lily petal light",
+        "color": [
+          0.68668532371521,
+          0.40724021196365356,
+          0.4019777774810791,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_088",
+        "original": "Pond · lily petal shadow",
+        "color": [
+          0.41788506507873535,
+          0.22322796285152435,
+          0.2345505803823471,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_089",
+        "original": "Pond · lily sage",
+        "color": [
+          0.177888423204422,
+          0.27049779891967773,
+          0.09305896610021591,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_090",
+        "original": "Pond · lily yellow center",
+        "color": [
+          0.6307571530342102,
+          0.4125426113605499,
+          0.09530746936798096,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_091",
+        "original": "Pond · reed blades",
+        "color": [
+          0.18447498977184296,
+          0.23074005544185638,
+          0.06847816705703735,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_092",
+        "original": "Pond · sandstone edge",
+        "color": [
+          0.40724021196365356,
+          0.366252601146698,
+          0.2541520893573761,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_093",
+        "original": "Pond · short meadow leaf",
+        "color": [
+          0.16202937066555023,
+          0.2015562504529953,
+          0.05612849071621895,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_094",
+        "original": "Pond · slate beige stone",
+        "color": [
+          0.2462013214826584,
+          0.2462013214826584,
+          0.19120168685913086,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_095",
+        "original": "Pond · stone moss",
+        "color": [
+          0.18782077729701996,
+          0.22696587443351746,
+          0.08865558356046677,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_096",
+        "original": "Pond · teal reflection",
+        "color": [
+          0.10461648553609848,
+          0.33716362714767456,
+          0.2581828534603119,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.4599999785423279,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_097",
+        "original": "Pond · warm gray stone",
+        "color": [
+          0.34191441535949707,
+          0.31854677200317383,
+          0.2158605009317398,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_098",
+        "original": "Pond · young grass",
+        "color": [
+          0.2541520893573761,
+          0.2917706370353699,
+          0.07818742096424103,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_099",
+        "original": "RT book cloth 1",
+        "color": [
+          0.43415364623069763,
+          0.32314321398735046,
+          0.15292614698410034,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_100",
+        "original": "RT book cloth 2",
+        "color": [
+          0.19806931912899017,
+          0.0802198201417923,
+          0.04373503103852272,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_101",
+        "original": "RT book cloth 3",
+        "color": [
+          0.3915724754333496,
+          0.1946178376674652,
+          0.10224173218011856,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_102",
+        "original": "RT book cloth 4",
+        "color": [
+          0.18782077729701996,
+          0.22322796285152435,
+          0.17144110798835754,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_103",
+        "original": "RT book cloth 5",
+        "color": [
+          0.12477181851863861,
+          0.11443537473678589,
+          0.09758734703063965,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_104",
+        "original": "RT book cloth 6",
+        "color": [
+          0.31854677200317383,
+          0.28744083642959595,
+          0.21223075687885284,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_105",
+        "original": "RT book cloth 7",
+        "color": [
+          0.5906188488006592,
+          0.4019777774810791,
+          0.21952620148658752,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_106",
+        "original": "RT cream joinery",
+        "color": [
+          0.637596845626831,
+          0.4793201684951782,
+          0.2788942754268646,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_107",
+        "original": "RT cut floor fascia",
+        "color": [
+          0.18447498977184296,
+          0.08228270709514618,
+          0.040915198624134064,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_108",
+        "original": "RT dark roof flashing",
+        "color": [
+          0.08228270709514618,
+          0.06847816705703735,
+          0.05448027700185776,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_109",
+        "original": "RT dim blue monitor",
+        "color": [
+          0.0802198201417923,
+          0.14702726900577545,
+          0.18782077729701996,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_110",
+        "original": "RT faded terracotta masonry",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_28",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_111",
+        "original": "RT foundation mortar",
+        "color": [
+          0.16826939582824707,
+          0.14702726900577545,
+          0.11443537473678589,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_112",
+        "original": "RT furniture timber",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_13",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_113",
+        "original": "RT honey oak floorboards",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_01",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_114",
+        "original": "RT oak stair treads / long Y",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_11",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_115",
+        "original": "RT painted sage cabinetry",
+        "color": [
+          0.24228112399578094,
+          0.28314873576164246,
+          0.1946178376674652,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_116",
+        "original": "RT quilt swatch 2",
+        "color": [
+          0.26635560393333435,
+          0.3049873113632202,
+          0.2462013214826584,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_117",
+        "original": "RT quilt swatch 5",
+        "color": [
+          0.37123769521713257,
+          0.20863686501979828,
+          0.13563333451747894,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_118",
+        "original": "RT smoke-brown weathered shingles",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_41",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_119",
+        "original": "RT stove and ironwork",
+        "color": [
+          0.0666259378194809,
+          0.05780543014407158,
+          0.04666508734226227,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_120",
+        "original": "RT terrace flagstone",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_38",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_121",
+        "original": "RT unbleached linen",
+        "color": [
+          0.6444796919822693,
+          0.5457244515419006,
+          0.37123769521713257,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_122",
+        "original": "RT upright timber / long wall",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_03",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_123",
+        "original": "RT upright timber / return wall",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_04",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_124",
+        "original": "RT walnut / length X",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_05",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_125",
+        "original": "RT walnut / length Y",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_06",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_126",
+        "original": "RT walnut / length Z",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Estate_albedo_07",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_127",
+        "original": "RT weathered dark shingle edges",
+        "color": [
+          0.0666259378194809,
+          0.04666508734226227,
+          0.03433980792760849,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_128",
+        "original": "Tall window · gray hardware.001",
+        "color": [
+          0.4399999976158142,
+          0.42800000309944153,
+          0.4059999883174896,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_129",
+        "original": "Terrace · cut stone trim.001",
+        "color": [
+          0.6499999761581421,
+          0.6380000114440918,
+          0.6179999709129333,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_130",
+        "original": "Watering can · rim.001",
+        "color": [
+          0.3915724754333496,
+          0.4125426113605499,
+          0.4019777774810791,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_131",
+        "original": "Watering can · weathered zinc.001",
+        "color": [
+          0.21952620148658752,
+          0.2917706370353699,
+          0.32314321398735046,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_132",
+        "original": "White",
+        "color": [
+          0.44798800349235535,
+          0.4200330078601837,
+          0.3546920120716095,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_133",
+        "original": "White.001",
+        "color": [
+          0.44798800349235535,
+          0.4200330078601837,
+          0.3546920120716095,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_134",
+        "original": "White.002",
+        "color": [
+          0.44798800349235535,
+          0.4200330078601837,
+          0.3546920120716095,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_135",
+        "original": "Wood",
+        "color": [
+          0.07323899865150452,
+          0.054972000420093536,
+          0.03968200087547302,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_136",
+        "original": "Wood.001",
+        "color": [
+          0.07323899865150452,
+          0.054972000420093536,
+          0.03968200087547302,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_137",
+        "original": "Wood.002",
+        "color": [
+          0.07323899865150452,
+          0.054972000420093536,
+          0.03968200087547302,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_138",
+        "original": "Wood.003",
+        "color": [
+          0.07323899865150452,
+          0.054972000420093536,
+          0.03968200087547302,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_139",
+        "original": "Wood.004",
+        "color": [
+          0.07323899865150452,
+          0.054972000420093536,
+          0.03968200087547302,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_140",
+        "original": "Wood.005",
+        "color": [
+          0.07323899865150452,
+          0.054972000420093536,
+          0.03968200087547302,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Estate_141",
+        "original": "Wood.006",
+        "color": [
+          0.07323899865150452,
+          0.054972000420093536,
+          0.03968200087547302,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      }
+    ],
+    "meshes": 279,
+    "actions": []
+  },
+  "Details": {
+    "materials": [
+      {
+        "name": "Fish_Details_000",
+        "original": "Black_001",
+        "color": [
+          0.008539999835193157,
+          0.008539999835193157,
+          0.008539999835193157,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_001",
+        "original": "Black_002",
+        "color": [
+          0.008539999835193157,
+          0.008539999835193157,
+          0.008539999835193157,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_002",
+        "original": "DarkGreen_005",
+        "color": [
+          0.025842996314167976,
+          0.04696400463581085,
+          0.015324997715651989,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_003",
+        "original": "DarkGreen_007",
+        "color": [
+          0.052900999784469604,
+          0.07573899626731873,
+          0.025842996314167976,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_004",
+        "original": "DarkGreen_008",
+        "color": [
+          0.06372398883104324,
+          0.08353500813245773,
+          0.033104997128248215,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_005",
+        "original": "Green",
+        "color": [
+          0.04696400463581085,
+          0.09463000297546387,
+          0.05087600275874138,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_006",
+        "original": "Green_001",
+        "color": [
+          0.04696400463581085,
+          0.09463000297546387,
+          0.05087600275874138,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_007",
+        "original": "Green_002",
+        "color": [
+          0.04696400463581085,
+          0.09463000297546387,
+          0.05087600275874138,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_008",
+        "original": "Green_005",
+        "color": [
+          0.05497199296951294,
+          0.10048200190067291,
+          0.033104997128248215,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_009",
+        "original": "Green_007",
+        "color": [
+          0.10348499566316605,
+          0.1363999843597412,
+          0.05087600275874138,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_010",
+        "original": "LightOrange",
+        "color": [
+          0.39312297105789185,
+          0.2901430130004883,
+          0.09463000297546387,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_011",
+        "original": "Material_0",
+        "color": [
+          0.04666508361697197,
+          0.03189602866768837,
+          0.024157630279660225,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_012",
+        "original": "Material_20",
+        "color": [
+          0.03310476243495941,
+          0.0423114113509655,
+          0.04666508361697197,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.23000001907348633,
+        "metallic": 0.23999999463558197,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_013",
+        "original": "Material_21",
+        "color": [
+          0.38132601976394653,
+          0.07421356439590454,
+          0.036889445036649704,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_014",
+        "original": "Material_22",
+        "color": [
+          0.2581828534603119,
+          0.25015828013420105,
+          0.20507870614528656,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.25,
+        "metallic": 0.1899999976158142,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_015",
+        "original": "Material_23",
+        "color": [
+          0.5583403706550598,
+          0.32314324378967285,
+          0.09530746191740036,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_016",
+        "original": "Material_24",
+        "color": [
+          0.07421356439590454,
+          0.04091518744826317,
+          0.024157630279660225,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.26999998092651367,
+        "metallic": 0.23999999463558197,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_017",
+        "original": "Material_25",
+        "color": [
+          0.5457244515419006,
+          0.37123769521713257,
+          0.19120167195796967,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_018",
+        "original": "Material_26",
+        "color": [
+          0.04817182198166847,
+          0.035601310431957245,
+          0.03433980047702789,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_019",
+        "original": "Material_27",
+        "color": [
+          0.5271151661872864,
+          0.3915724754333496,
+          0.2015562355518341,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_020",
+        "original": "Orange",
+        "color": [
+          0.3013189733028412,
+          0.21404096484184265,
+          0.059254005551338196,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.050000011920928955,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_021",
+        "original": "Pond · dark bank stone",
+        "color": [
+          0.1778884083032608,
+          0.1811642348766327,
+          0.1441284567117691,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_022",
+        "original": "Pond · sandstone edge",
+        "color": [
+          0.40724021196365356,
+          0.366252601146698,
+          0.2541520893573761,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_023",
+        "original": "Pond · slate beige stone",
+        "color": [
+          0.24620133638381958,
+          0.24620133638381958,
+          0.19120167195796967,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_024",
+        "original": "Pond · stone moss",
+        "color": [
+          0.18782079219818115,
+          0.22696588933467865,
+          0.08865559101104736,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_025",
+        "original": "Pond · warm gray stone",
+        "color": [
+          0.3419143855571747,
+          0.31854674220085144,
+          0.21586047112941742,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_026",
+        "original": "White_001",
+        "color": [
+          0.44798797369003296,
+          0.4200330078601837,
+          0.3546920120716095,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_027",
+        "original": "White_002",
+        "color": [
+          0.44798797369003296,
+          0.4200330078601837,
+          0.3546920120716095,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.10000002384185791,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_028",
+        "original": "Wood",
+        "color": [
+          0.07323899865150452,
+          0.05497199296951294,
+          0.03968200460076332,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_029",
+        "original": "Wood_001",
+        "color": [
+          0.07323899865150452,
+          0.05497199296951294,
+          0.03968200460076332,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_030",
+        "original": "Wood_002",
+        "color": [
+          0.07323899865150452,
+          0.05497199296951294,
+          0.03968200460076332,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_031",
+        "original": "Wood_005",
+        "color": [
+          0.07323899865150452,
+          0.05497199296951294,
+          0.03968200460076332,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Details_032",
+        "original": "Wood_006",
+        "color": [
+          0.07323899865150452,
+          0.05497199296951294,
+          0.03968200460076332,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.07999998331069946,
+        "metallic": 0.0,
+        "cutoff": -1
+      }
+    ],
+    "meshes": 149,
+    "actions": []
+  },
+  "Whale": {
+    "materials": [
+      {
+        "name": "Fish_Whale_000",
+        "original": "Breakfast · berry",
+        "color": [
+          0.4019777774810791,
+          0.12477181851863861,
+          0.08437620848417282,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_001",
+        "original": "Breakfast · blue glaze",
+        "color": [
+          0.0802198201417923,
+          0.20507873594760895,
+          0.22696587443351746,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_002",
+        "original": "Breakfast · warm porridge",
+        "color": [
+          0.6938717365264893,
+          0.4507857859134674,
+          0.18447498977184296,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_003",
+        "original": "RT quilt swatch 1",
+        "color": [
+          0.21223075687885284,
+          0.25015828013420105,
+          0.21952620148658752,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_004",
+        "original": "RT quilt swatch 2",
+        "color": [
+          0.26635560393333435,
+          0.3049873113632202,
+          0.2462013214826584,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_005",
+        "original": "RT quilt swatch 3",
+        "color": [
+          0.3613067865371704,
+          0.35640013217926025,
+          0.2541520893573761,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_006",
+        "original": "RT quilt swatch 4",
+        "color": [
+          0.5520114302635193,
+          0.4677838087081909,
+          0.31854677200317383,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_007",
+        "original": "RT quilt swatch 5",
+        "color": [
+          0.37123769521713257,
+          0.20863686501979828,
+          0.13563333451747894,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_008",
+        "original": "Whale Open Eyes",
+        "color": [
+          1,
+          1,
+          1,
+          1.0
+        ],
+        "texture": "Whale_Whale_basecolor",
+        "smoothness": 0.5,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Whale_009",
+        "original": "Whale · inner leg seam · teleport.001",
+        "color": [
+          0.6800000071525574,
+          0.6600000262260437,
+          0.6299999952316284,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.3799999952316284,
+        "metallic": 0.0,
+        "cutoff": -1
+      }
+    ],
+    "meshes": 5,
+    "actions": [
+      "book_pick_shelf_book",
+      "book_return_shelf_book",
+      "cast_dock",
+      "chop_chopping_block",
+      "construct_site",
+      "cook_stove",
+      "device_desk",
+      "dig_vegetables",
+      "drop_display_parcel",
+      "drop_hearth_firewood",
+      "drop_site_parts",
+      "drop_stove_ingredient",
+      "drop_tank_fish_basket",
+      "enter_bath_bath_door",
+      "fish_wait_dock",
+      "ignite_ignite",
+      "launch_ignite",
+      "leave_bath_bath_door",
+      "leave_bath_bath_door_steam",
+      "lie_bed",
+      "lift_chopping_block_firewood",
+      "lift_dock_fish_basket",
+      "lift_mailbox_parcel",
+      "lift_table_dish",
+      "lift_tank_ingredient",
+      "lift_workshop_parts",
+      "meal",
+      "phone_bed",
+      "privacy_bath_door",
+      "read_sofa_book",
+      "reel_dock",
+      "reel_empty_dock",
+      "rise_bed",
+      "rise_sofa_book",
+      "rise_swing",
+      "rise_table",
+      "sit_desk",
+      "sit_sofa_book",
+      "sit_swing",
+      "sit_table",
+      "sleep_enter",
+      "sow_vegetables",
+      "store_dish_sink_dish",
+      "swing_swing",
+      "unwrap_display_parcel",
+      "wake",
+      "walk",
+      "wash_sink_dish",
+      "work_rise_desk",
+      "workbench_workshop",
+      "write_table"
+    ],
+    "clips": [
+      {
+        "name": "wake",
+        "start": 1,
+        "end": 32
+      },
+      {
+        "name": "sleep_enter",
+        "start": 35,
+        "end": 72
+      },
+      {
+        "name": "meal",
+        "start": 75,
+        "end": 142
+      },
+      {
+        "name": "write_table",
+        "start": 145,
+        "end": 385
+      },
+      {
+        "name": "workbench_workshop",
+        "start": 388,
+        "end": 472
+      },
+      {
+        "name": "work_rise_desk",
+        "start": 475,
+        "end": 542
+      },
+      {
+        "name": "wash_sink_dish",
+        "start": 545,
+        "end": 761
+      },
+      {
+        "name": "unwrap_display_parcel",
+        "start": 764,
+        "end": 807
+      },
+      {
+        "name": "swing_swing",
+        "start": 810,
+        "end": 1098
+      },
+      {
+        "name": "store_dish_sink_dish",
+        "start": 1101,
+        "end": 1125
+      },
+      {
+        "name": "sow_vegetables",
+        "start": 1128,
+        "end": 1200
+      },
+      {
+        "name": "sit_table",
+        "start": 1203,
+        "end": 1219
+      },
+      {
+        "name": "sit_swing",
+        "start": 1222,
+        "end": 1238
+      },
+      {
+        "name": "sit_sofa_book",
+        "start": 1241,
+        "end": 1257
+      },
+      {
+        "name": "sit_desk",
+        "start": 1260,
+        "end": 1276
+      },
+      {
+        "name": "rise_table",
+        "start": 1279,
+        "end": 1295
+      },
+      {
+        "name": "rise_swing",
+        "start": 1298,
+        "end": 1314
+      },
+      {
+        "name": "rise_sofa_book",
+        "start": 1317,
+        "end": 1333
+      },
+      {
+        "name": "rise_bed",
+        "start": 1336,
+        "end": 1353
+      },
+      {
+        "name": "reel_empty_dock",
+        "start": 1356,
+        "end": 1378
+      },
+      {
+        "name": "reel_dock",
+        "start": 1381,
+        "end": 1417
+      },
+      {
+        "name": "read_sofa_book",
+        "start": 1420,
+        "end": 1660
+      },
+      {
+        "name": "privacy_bath_door",
+        "start": 1663,
+        "end": 1879
+      },
+      {
+        "name": "phone_bed",
+        "start": 1882,
+        "end": 2122
+      },
+      {
+        "name": "lift_workshop_parts",
+        "start": 2125,
+        "end": 2162
+      },
+      {
+        "name": "lift_tank_ingredient",
+        "start": 2165,
+        "end": 2189
+      },
+      {
+        "name": "lift_table_dish",
+        "start": 2192,
+        "end": 2209
+      },
+      {
+        "name": "lift_mailbox_parcel",
+        "start": 2212,
+        "end": 2236
+      },
+      {
+        "name": "lift_dock_fish_basket",
+        "start": 2239,
+        "end": 2276
+      },
+      {
+        "name": "lift_chopping_block_firewood",
+        "start": 2279,
+        "end": 2316
+      },
+      {
+        "name": "lie_bed",
+        "start": 2319,
+        "end": 2338
+      },
+      {
+        "name": "leave_bath_bath_door_steam",
+        "start": 2341,
+        "end": 2389
+      },
+      {
+        "name": "leave_bath_bath_door",
+        "start": 2392,
+        "end": 2412
+      },
+      {
+        "name": "launch_ignite",
+        "start": 2415,
+        "end": 2525
+      },
+      {
+        "name": "ignite_ignite",
+        "start": 2528,
+        "end": 2562
+      },
+      {
+        "name": "fish_wait_dock",
+        "start": 2565,
+        "end": 2615
+      },
+      {
+        "name": "enter_bath_bath_door",
+        "start": 2618,
+        "end": 2638
+      },
+      {
+        "name": "drop_tank_fish_basket",
+        "start": 2641,
+        "end": 2678
+      },
+      {
+        "name": "drop_stove_ingredient",
+        "start": 2681,
+        "end": 2705
+      },
+      {
+        "name": "drop_site_parts",
+        "start": 2708,
+        "end": 2745
+      },
+      {
+        "name": "drop_hearth_firewood",
+        "start": 2748,
+        "end": 2785
+      },
+      {
+        "name": "drop_display_parcel",
+        "start": 2788,
+        "end": 2812
+      },
+      {
+        "name": "dig_vegetables",
+        "start": 2815,
+        "end": 2887
+      },
+      {
+        "name": "device_desk",
+        "start": 2890,
+        "end": 3044
+      },
+      {
+        "name": "cook_stove",
+        "start": 3047,
+        "end": 3335
+      },
+      {
+        "name": "construct_site",
+        "start": 3338,
+        "end": 3482
+      },
+      {
+        "name": "chop_chopping_block",
+        "start": 3485,
+        "end": 3605
+      },
+      {
+        "name": "cast_dock",
+        "start": 3608,
+        "end": 3637
+      },
+      {
+        "name": "book_return_shelf_book",
+        "start": 3640,
+        "end": 3656
+      },
+      {
+        "name": "book_pick_shelf_book",
+        "start": 3659,
+        "end": 3678
+      },
+      {
+        "name": "walk",
+        "start": 3681,
+        "end": 3705
+      }
+    ]
+  },
+  "Rocket": {
+    "materials": [
+      {
+        "name": "Fish_Rocket_000",
+        "original": "01 | Ivory enamel / painted hull",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Rocket_hull_paint",
+        "smoothness": 0.3999999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_001",
+        "original": "02 | Terracotta enamel",
+        "color": [
+          0.637596845626831,
+          0.11443537473678589,
+          0.040915198624134064,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.4100000262260437,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_002",
+        "original": "03 | Terracotta edge",
+        "color": [
+          0.7605245113372803,
+          0.1946178376674652,
+          0.07818742096424103,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.42000001668930054,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_003",
+        "original": "04 | Warm oxide seam",
+        "color": [
+          0.31854677200317383,
+          0.06301001459360123,
+          0.028426039963960648,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.3399999737739563,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_004",
+        "original": "05 | Warm grey alloy",
+        "color": [
+          0.18782077729701996,
+          0.17464740574359894,
+          0.15292614698410034,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.5099999904632568,
+        "metallic": 0.30000001192092896,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_005",
+        "original": "06 | Machined edge",
+        "color": [
+          0.37123769521713257,
+          0.32314321398735046,
+          0.25015828013420105,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.5699999928474426,
+        "metallic": 0.3400000035762787,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_006",
+        "original": "07 | Dark cast metal",
+        "color": [
+          0.09530746936798096,
+          0.08865558356046677,
+          0.07818742096424103,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.4100000262260437,
+        "metallic": 0.28999999165534973,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_007",
+        "original": "08 | Nozzle interior",
+        "color": [
+          0.026241222396492958,
+          0.023153366521000862,
+          0.021219009533524513,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.2900000214576721,
+        "metallic": 0.14000000059604645,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_008",
+        "original": "09 | Porthole gasket",
+        "color": [
+          0.03071344457566738,
+          0.08650045841932297,
+          0.11697066575288773,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.44999998807907104,
+        "metallic": 0.18000000715255737,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_009",
+        "original": "10 | Blue porthole",
+        "color": [
+          0.16202937066555023,
+          0.5149176716804504,
+          0.715693473815918,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.7699999958276749,
+        "metallic": 0.20999999344348907,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_010",
+        "original": "11 | Blue porthole bevel",
+        "color": [
+          0.07227185368537903,
+          0.34670406579971313,
+          0.5149176716804504,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.7100000083446503,
+        "metallic": 0.23999999463558197,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Rocket_011",
+        "original": "12 | Porthole glint",
+        "color": [
+          0.37123769521713257,
+          0.6938717365264893,
+          0.8227857351303101,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.7400000095367432,
+        "metallic": 0.14000000059604645,
+        "cutoff": -1
+      }
+    ],
+    "meshes": 15,
+    "actions": []
+  },
+  "Swing": {
+    "materials": [
+      {
+        "name": "Fish_Swing_000",
+        "original": "Courtyard · cut end grain",
+        "color": [
+          0.44520118832588196,
+          0.28314873576164246,
+          0.13286831974983215,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_001",
+        "original": "Courtyard · gate frame",
+        "color": [
+          0.19120168685913086,
+          0.09084171056747437,
+          0.03560131415724754,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_002",
+        "original": "Courtyard · golden cedar",
+        "color": [
+          0.423267662525177,
+          0.23839756846427917,
+          0.10461648553609848,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_003",
+        "original": "Courtyard · muted cedar",
+        "color": [
+          0.2788942754268646,
+          0.16202937066555023,
+          0.08437620848417282,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_004",
+        "original": "Courtyard · weathered cedar",
+        "color": [
+          0.3324515223503113,
+          0.18116424977779388,
+          0.07818742096424103,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_005",
+        "original": "Outdoor foliage · leaf shadow",
+        "color": [
+          0.08865558356046677,
+          0.12743768095970154,
+          0.02955683507025242,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_006",
+        "original": "Outdoor foliage · moss green",
+        "color": [
+          0.12213877588510513,
+          0.16826939582824707,
+          0.045186202973127365,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_007",
+        "original": "Outdoor foliage · olive green",
+        "color": [
+          0.16513219475746155,
+          0.22322796285152435,
+          0.05612849071621895,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_008",
+        "original": "Outdoor foliage · soft sprout",
+        "color": [
+          0.2746773064136505,
+          0.3277781009674072,
+          0.08228270709514618,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_009",
+        "original": "Outdoor foliage · sunlit leaves",
+        "color": [
+          0.22322796285152435,
+          0.2788942754268646,
+          0.0666259378194809,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_010",
+        "original": "Outdoor furnishings · bark",
+        "color": [
+          0.16513219475746155,
+          0.09758734703063965,
+          0.03560131415724754,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_011",
+        "original": "Outdoor furnishings · bark ridge",
+        "color": [
+          0.25015828013420105,
+          0.14702726900577545,
+          0.05612849071621895,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_Swing_012",
+        "original": "Outdoor furnishings · hemp",
+        "color": [
+          0.5647115111351013,
+          0.41788506507873535,
+          0.18116424977779388,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.12000000476837158,
+        "metallic": 0.0,
+        "cutoff": -1
+      }
+    ],
+    "meshes": 3,
+    "actions": []
+  },
+  "Fish": {
+    "materials": [
+      {
+        "name": "Fish_Fish_000",
+        "original": "colormap",
+        "color": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "texture": "Fish_colormap",
+        "smoothness": 0.0,
+        "metallic": 0.0,
+        "cutoff": -1
+      }
+    ],
+    "meshes": 1,
+    "actions": []
+  },
+  "ChoreProps": {
+    "materials": [
+      {
+        "name": "Fish_ChoreProps_000",
+        "original": "Material_0",
+        "color": [
+          0.08650046586990356,
+          0.15896081924438477,
+          0.14126327633857727,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_001",
+        "original": "Material_1",
+        "color": [
+          0.3277781307697296,
+          0.33245158195495605,
+          0.2195262312889099,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_002",
+        "original": "Material_10",
+        "color": [
+          1.0,
+          0.3613067865371704,
+          0.045186202973127365,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_003",
+        "original": "Material_11",
+        "color": [
+          0.24286679923534393,
+          0.6038272976875305,
+          0.6559306383132935,
+          0.6200000047683716
+        ],
+        "texture": "",
+        "smoothness": 0.6800000071525574,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_004",
+        "original": "Material_12",
+        "color": [
+          0.22322797775268555,
+          0.11953843384981155,
+          0.06847816705703735,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_005",
+        "original": "Material_13",
+        "color": [
+          0.17144109308719635,
+          0.30054378509521484,
+          0.304987370967865,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.4599999785423279,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_006",
+        "original": "Material_14",
+        "color": [
+          0.17144109308719635,
+          0.30054378509521484,
+          0.304987370967865,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.4599999785423279,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_007",
+        "original": "Material_2",
+        "color": [
+          0.043233636766672134,
+          0.4200332462787628,
+          0.38005632162094116,
+          0.5199999809265137
+        ],
+        "texture": "",
+        "smoothness": 0.75,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_008",
+        "original": "Material_3",
+        "color": [
+          0.18447498977184296,
+          0.0802198126912117,
+          0.04091518744826317,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_009",
+        "original": "Material_4",
+        "color": [
+          0.5088813304901123,
+          0.12213877588510513,
+          0.07036009430885315,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_010",
+        "original": "Material_5",
+        "color": [
+          0.17144109308719635,
+          0.3277781307697296,
+          0.22696588933467865,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_011",
+        "original": "Material_6",
+        "color": [
+          0.035601310431957245,
+          0.06301002204418182,
+          0.08437621593475342,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.48000001907348633,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_012",
+        "original": "Material_7",
+        "color": [
+          0.8148465156555176,
+          0.6724432110786438,
+          0.4019777774810791,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_013",
+        "original": "Material_8",
+        "color": [
+          0.8962693810462952,
+          0.7835378050804138,
+          0.6239603757858276,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      },
+      {
+        "name": "Fish_ChoreProps_014",
+        "original": "Material_9",
+        "color": [
+          0.06301002204418182,
+          0.2015562355518341,
+          0.28314873576164246,
+          1.0
+        ],
+        "texture": "",
+        "smoothness": 0.1499999761581421,
+        "metallic": 0.0,
+        "cutoff": -1
+      }
+    ],
+    "meshes": 105,
+    "actions": []
+  }
+}

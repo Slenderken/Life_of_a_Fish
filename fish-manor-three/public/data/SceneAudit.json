@@ -1,0 +1,949 @@
+{
+  "Estate": {
+    "file": "Estate.glb",
+    "bytes": 15355988,
+    "nodes": 284,
+    "meshes": 178,
+    "materials": 142,
+    "images": 11,
+    "skins": 0,
+    "animations": 0,
+    "markers": {
+      "FISH_Origin": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldX": {
+        "translation": [
+          100,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldY": {
+        "translation": [
+          0,
+          100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldZ": {
+        "translation": [
+          0,
+          0,
+          100
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "Details": {
+    "file": "Details.glb",
+    "bytes": 5812516,
+    "nodes": 154,
+    "meshes": 149,
+    "materials": 33,
+    "images": 0,
+    "skins": 0,
+    "animations": 0,
+    "markers": {
+      "FISH_Origin": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldX": {
+        "translation": [
+          100,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldY": {
+        "translation": [
+          0,
+          100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldZ": {
+        "translation": [
+          0,
+          0,
+          100
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "Whale": {
+    "file": "Whale.glb",
+    "bytes": 12403448,
+    "nodes": 55,
+    "meshes": 4,
+    "materials": 10,
+    "images": 1,
+    "skins": 1,
+    "animations": 51,
+    "markers": {
+      "FISH_Origin": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldX": {
+        "translation": [
+          100,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldY": {
+        "translation": [
+          0,
+          100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldZ": {
+        "translation": [
+          0,
+          0,
+          100
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "clips": [
+      {
+        "name": "wake",
+        "startFrame": 1.0,
+        "endFrame": 32.0,
+        "durationSec": 1.29167,
+        "channels": 163
+      },
+      {
+        "name": "sleep_enter",
+        "startFrame": 35.0,
+        "endFrame": 72.0,
+        "durationSec": 1.54167,
+        "channels": 163
+      },
+      {
+        "name": "meal",
+        "startFrame": 75.0,
+        "endFrame": 142.0,
+        "durationSec": 2.79167,
+        "channels": 163
+      },
+      {
+        "name": "write_table",
+        "startFrame": 145.0,
+        "endFrame": 385.0,
+        "durationSec": 10.0,
+        "channels": 163
+      },
+      {
+        "name": "workbench_workshop",
+        "startFrame": 388.0,
+        "endFrame": 472.0,
+        "durationSec": 3.5,
+        "channels": 163
+      },
+      {
+        "name": "work_rise_desk",
+        "startFrame": 475.0,
+        "endFrame": 542.0,
+        "durationSec": 2.79167,
+        "channels": 163
+      },
+      {
+        "name": "wash_sink_dish",
+        "startFrame": 545.0,
+        "endFrame": 761.0,
+        "durationSec": 9.0,
+        "channels": 163
+      },
+      {
+        "name": "unwrap_display_parcel",
+        "startFrame": 764.0,
+        "endFrame": 807.0,
+        "durationSec": 1.79167,
+        "channels": 163
+      },
+      {
+        "name": "swing_swing",
+        "startFrame": 810.0,
+        "endFrame": 1098.0,
+        "durationSec": 12.0,
+        "channels": 163
+      },
+      {
+        "name": "store_dish_sink_dish",
+        "startFrame": 1101.0,
+        "endFrame": 1125.0,
+        "durationSec": 1.0,
+        "channels": 163
+      },
+      {
+        "name": "sow_vegetables",
+        "startFrame": 1128.0,
+        "endFrame": 1200.0,
+        "durationSec": 3.0,
+        "channels": 163
+      },
+      {
+        "name": "sit_table",
+        "startFrame": 1203.0,
+        "endFrame": 1219.0,
+        "durationSec": 0.66667,
+        "channels": 163
+      },
+      {
+        "name": "sit_swing",
+        "startFrame": 1222.0,
+        "endFrame": 1238.0,
+        "durationSec": 0.66667,
+        "channels": 163
+      },
+      {
+        "name": "sit_sofa_book",
+        "startFrame": 1241.0,
+        "endFrame": 1257.0,
+        "durationSec": 0.66667,
+        "channels": 163
+      },
+      {
+        "name": "sit_desk",
+        "startFrame": 1260.0,
+        "endFrame": 1276.0,
+        "durationSec": 0.66667,
+        "channels": 163
+      },
+      {
+        "name": "rise_table",
+        "startFrame": 1279.0,
+        "endFrame": 1295.0,
+        "durationSec": 0.66667,
+        "channels": 163
+      },
+      {
+        "name": "rise_swing",
+        "startFrame": 1298.0,
+        "endFrame": 1314.0,
+        "durationSec": 0.66667,
+        "channels": 163
+      },
+      {
+        "name": "rise_sofa_book",
+        "startFrame": 1317.0,
+        "endFrame": 1333.0,
+        "durationSec": 0.66667,
+        "channels": 163
+      },
+      {
+        "name": "rise_bed",
+        "startFrame": 1336.0,
+        "endFrame": 1353.0,
+        "durationSec": 0.70833,
+        "channels": 163
+      },
+      {
+        "name": "reel_empty_dock",
+        "startFrame": 1356.0,
+        "endFrame": 1378.0,
+        "durationSec": 0.91667,
+        "channels": 163
+      },
+      {
+        "name": "reel_dock",
+        "startFrame": 1381.0,
+        "endFrame": 1417.0,
+        "durationSec": 1.5,
+        "channels": 163
+      },
+      {
+        "name": "read_sofa_book",
+        "startFrame": 1420.0,
+        "endFrame": 1660.0,
+        "durationSec": 10.0,
+        "channels": 163
+      },
+      {
+        "name": "privacy_bath_door",
+        "startFrame": 1663.0,
+        "endFrame": 1879.0,
+        "durationSec": 9.0,
+        "channels": 163
+      },
+      {
+        "name": "phone_bed",
+        "startFrame": 1882.0,
+        "endFrame": 2122.0,
+        "durationSec": 10.0,
+        "channels": 163
+      },
+      {
+        "name": "lift_workshop_parts",
+        "startFrame": 2125.0,
+        "endFrame": 2162.0,
+        "durationSec": 1.54167,
+        "channels": 163
+      },
+      {
+        "name": "lift_tank_ingredient",
+        "startFrame": 2165.0,
+        "endFrame": 2189.0,
+        "durationSec": 1.0,
+        "channels": 163
+      },
+      {
+        "name": "lift_table_dish",
+        "startFrame": 2192.0,
+        "endFrame": 2209.0,
+        "durationSec": 0.70833,
+        "channels": 163
+      },
+      {
+        "name": "lift_mailbox_parcel",
+        "startFrame": 2212.0,
+        "endFrame": 2236.0,
+        "durationSec": 1.0,
+        "channels": 163
+      },
+      {
+        "name": "lift_dock_fish_basket",
+        "startFrame": 2239.0,
+        "endFrame": 2276.0,
+        "durationSec": 1.54167,
+        "channels": 163
+      },
+      {
+        "name": "lift_chopping_block_firewood",
+        "startFrame": 2279.0,
+        "endFrame": 2316.0,
+        "durationSec": 1.54167,
+        "channels": 163
+      },
+      {
+        "name": "lie_bed",
+        "startFrame": 2319.0,
+        "endFrame": 2338.0,
+        "durationSec": 0.79167,
+        "channels": 163
+      },
+      {
+        "name": "leave_bath_bath_door_steam",
+        "startFrame": 2341.0,
+        "endFrame": 2389.0,
+        "durationSec": 2.0,
+        "channels": 163
+      },
+      {
+        "name": "leave_bath_bath_door",
+        "startFrame": 2392.0,
+        "endFrame": 2412.0,
+        "durationSec": 0.83333,
+        "channels": 163
+      },
+      {
+        "name": "launch_ignite",
+        "startFrame": 2415.0,
+        "endFrame": 2525.0,
+        "durationSec": 4.58333,
+        "channels": 163
+      },
+      {
+        "name": "ignite_ignite",
+        "startFrame": 2528.0,
+        "endFrame": 2562.0,
+        "durationSec": 1.41667,
+        "channels": 163
+      },
+      {
+        "name": "fish_wait_dock",
+        "startFrame": 2565.0,
+        "endFrame": 2615.0,
+        "durationSec": 2.08333,
+        "channels": 163
+      },
+      {
+        "name": "enter_bath_bath_door",
+        "startFrame": 2618.0,
+        "endFrame": 2638.0,
+        "durationSec": 0.83333,
+        "channels": 163
+      },
+      {
+        "name": "drop_tank_fish_basket",
+        "startFrame": 2641.0,
+        "endFrame": 2678.0,
+        "durationSec": 1.54167,
+        "channels": 163
+      },
+      {
+        "name": "drop_stove_ingredient",
+        "startFrame": 2681.0,
+        "endFrame": 2705.0,
+        "durationSec": 1.0,
+        "channels": 163
+      },
+      {
+        "name": "drop_site_parts",
+        "startFrame": 2708.0,
+        "endFrame": 2745.0,
+        "durationSec": 1.54167,
+        "channels": 163
+      },
+      {
+        "name": "drop_hearth_firewood",
+        "startFrame": 2748.0,
+        "endFrame": 2785.0,
+        "durationSec": 1.54167,
+        "channels": 163
+      },
+      {
+        "name": "drop_display_parcel",
+        "startFrame": 2788.0,
+        "endFrame": 2812.0,
+        "durationSec": 1.0,
+        "channels": 163
+      },
+      {
+        "name": "dig_vegetables",
+        "startFrame": 2815.0,
+        "endFrame": 2887.0,
+        "durationSec": 3.0,
+        "channels": 163
+      },
+      {
+        "name": "device_desk",
+        "startFrame": 2890.0,
+        "endFrame": 3044.0,
+        "durationSec": 6.41667,
+        "channels": 163
+      },
+      {
+        "name": "cook_stove",
+        "startFrame": 3047.0,
+        "endFrame": 3335.0,
+        "durationSec": 12.0,
+        "channels": 163
+      },
+      {
+        "name": "construct_site",
+        "startFrame": 3338.0,
+        "endFrame": 3482.0,
+        "durationSec": 6.0,
+        "channels": 163
+      },
+      {
+        "name": "chop_chopping_block",
+        "startFrame": 3485.0,
+        "endFrame": 3605.0,
+        "durationSec": 5.0,
+        "channels": 163
+      },
+      {
+        "name": "cast_dock",
+        "startFrame": 3608.0,
+        "endFrame": 3637.0,
+        "durationSec": 1.20833,
+        "channels": 163
+      },
+      {
+        "name": "book_return_shelf_book",
+        "startFrame": 3640.0,
+        "endFrame": 3656.0,
+        "durationSec": 0.66667,
+        "channels": 163
+      },
+      {
+        "name": "book_pick_shelf_book",
+        "startFrame": 3659.0,
+        "endFrame": 3678.0,
+        "durationSec": 0.79167,
+        "channels": 163
+      },
+      {
+        "name": "walk",
+        "startFrame": 3681.0,
+        "endFrame": 3705.0,
+        "durationSec": 1.0,
+        "channels": 163
+      }
+    ]
+  },
+  "Rocket": {
+    "file": "Rocket.glb",
+    "bytes": 82868,
+    "nodes": 25,
+    "meshes": 15,
+    "materials": 12,
+    "images": 1,
+    "skins": 0,
+    "animations": 0,
+    "markers": {
+      "FISH_Origin": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldX": {
+        "translation": [
+          100,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldY": {
+        "translation": [
+          0,
+          100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldZ": {
+        "translation": [
+          0,
+          0,
+          100
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "Swing": {
+    "file": "Swing.glb",
+    "bytes": 109220,
+    "nodes": 7,
+    "meshes": 3,
+    "materials": 13,
+    "images": 0,
+    "skins": 0,
+    "animations": 0,
+    "markers": {
+      "FISH_Origin": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldX": {
+        "translation": [
+          100,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldY": {
+        "translation": [
+          0,
+          100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldZ": {
+        "translation": [
+          0,
+          0,
+          100
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "Fish": {
+    "file": "Fish.glb",
+    "bytes": 29340,
+    "nodes": 5,
+    "meshes": 1,
+    "materials": 1,
+    "images": 1,
+    "skins": 0,
+    "animations": 0,
+    "markers": {
+      "FISH_Origin": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldX": {
+        "translation": [
+          100,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldY": {
+        "translation": [
+          0,
+          100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldZ": {
+        "translation": [
+          0,
+          0,
+          100
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  },
+  "ChoreProps": {
+    "file": "ChoreProps.glb",
+    "bytes": 2312992,
+    "nodes": 250,
+    "meshes": 105,
+    "materials": 15,
+    "images": 0,
+    "skins": 0,
+    "animations": 0,
+    "markers": {
+      "FISH_Origin": {
+        "translation": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldX": {
+        "translation": [
+          100,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldY": {
+        "translation": [
+          0,
+          100,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "FISH_WorldZ": {
+        "translation": [
+          0,
+          0,
+          100
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  }
+}

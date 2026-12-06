@@ -1,0 +1,24 @@
+{
+  "name": "fish-manor-three",
+  "version": "1.0.0",
+  "description": "《鱼生有事》Life of a Fish — Unity to Three.js Full Migration",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --port 5174 --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build && node tools/verify-dist.mjs",
+    "verify:dist": "node tools/verify-dist.mjs",
+    "preview": "vite preview --port 4174 --host 127.0.0.1",
+    "export:unity": "/Applications/Blender.app/Contents/MacOS/Blender --background --factory-startup --python-exit-code 1 --python tools/export_unity_to_three.py",
+    "electron:start": "npm exec --yes --package=electron@44.10.2 -- electron ."
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.187.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}
