@@ -33,7 +33,7 @@ class CredentialVault:
                 self._key = raw
                 return self._key
         key = os.urandom(KEY_BYTES)
-        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, 'O_BINARY', 0)
         fd = os.open(str(self.key_path), flags, 0o600)
         try:
             os.write(fd, key)

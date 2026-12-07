@@ -7,7 +7,7 @@ from uuid import uuid4
 
 from . import autonomy, courtyard, manor, personalities, pond, resident, outdoor_nav
 
-CATALOG = json.loads((Path(__file__).resolve().parent / 'life_catalog.json').read_text())
+CATALOG = json.loads((Path(__file__).resolve().parent / 'life_catalog.json').read_text(encoding='utf-8'))
 NODES = CATALOG['nodes']
 DEMO = ['use_computer', 'eat_stir_fry', 'fishing']
 

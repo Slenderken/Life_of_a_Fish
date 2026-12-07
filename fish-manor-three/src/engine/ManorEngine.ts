@@ -11,6 +11,7 @@ import { LightingAndPost } from '../environment/LightingAndPost';
 import { RainAndAmbientSystem } from '../environment/RainAndAmbientSystem';
 import { WillowmerePond } from '../world/WillowmerePond';
 import { ManorFireplace } from '../world/ManorFireplace';
+import { SurroundingForest } from '../world/SurroundingForest';
 
 export type CameraExperienceMode = 'menu' | 'entering' | 'gameplay';
 
@@ -121,6 +122,7 @@ export class ManorEngine {
   scenery!: ManorActivityScenery;
   pond!: WillowmerePond;
   fireplace!: ManorFireplace;
+  forest!: SurroundingForest;
   roof!: CabinRoofController;
   lighting!: LightingAndPost;
   weather!: RainAndAmbientSystem;
@@ -219,9 +221,9 @@ export class ManorEngine {
       this.overviewHalfHeight,
       -this.overviewHalfHeight,
       10,
-      120
+      240
     );
-    this.menuCamera = new THREE.PerspectiveCamera(this.menuCamConfig.fov, aspect, 0.12, 140);
+    this.menuCamera = new THREE.PerspectiveCamera(this.menuCamConfig.fov, aspect, 0.12, 240);
 
     this.renderer = new THREE.WebGLRenderer({
       antialias: true,
@@ -248,6 +250,8 @@ export class ManorEngine {
 
     // Instantiate authoritative Unity Estate & Details models
     const estate = this.assets.instantiateModel('Estate', this.worldRoot);
+    this.forest = new SurroundingForest(estate, this.assets);
+    this.worldRoot.add(this.forest.group);
     const details = this.assets.instantiateModel('Details', this.worldRoot);
     this.gateCenter.copy(this.assets.point([1308, 0, 196]));
     for (const [name, swing] of [['Left_gate_leaf', -Math.PI * .54], ['Right_gate_leaf', Math.PI * .54]] as const) {
@@ -272,8 +276,8 @@ export class ManorEngine {
     this.camRight.crossVectors(this.viewingDirection, this.cameraUp).normalize();
     this.camScreenUp.crossVectors(this.camRight, this.viewingDirection).normalize();
 
-    this.camera.near = 1000 * u;
-    this.camera.far = 12000 * u;
+    this.camera.near = 600 * u;
+    this.camera.far = 24000 * u;
     this.camera.up.copy(this.cameraUp);
     this.applyCameraTransform();
 
@@ -469,7 +473,7 @@ export class ManorEngine {
 
     const zoomParam = params.get('zoom');
     if (zoomParam !== null && !Number.isNaN(Number(zoomParam))) {
-      this.targetZoom = THREE.MathUtils.clamp(Number(zoomParam), 0.35, 1.65);
+      this.targetZoom = THREE.MathUtils.clamp(Number(zoomParam), 0.35, this.getMaxZoomOut());
       this.currentZoom = this.targetZoom;
     }
 
@@ -559,6 +563,7 @@ export class ManorEngine {
     this.weather.setQuality(level);
     this.pond?.setQuality(level);
     this.fireplace?.setQuality(level);
+    this.forest?.setQuality(level);
     this.onResize();
   }
 
@@ -700,13 +705,35 @@ export class ManorEngine {
     this.applyCameraTransform();
   }
 
+  /**
+   * Maximum allowed ortho zoom-out multiplier so the fenced estate (~16.62w x 10.10h)
+   * always occupies at least 80% of the viewport on desktop screens while still fitting
+   * comfortably on narrower portrait mobile screens.
+   */
+  getMaxZoomOut(): number {
+    const w = Math.max(this.container.clientWidth, 1);
+    const h = Math.max(this.container.clientHeight, 1);
+    const aspect = w / h;
+    const denom = 0.8 * 2 * this.overviewHalfHeight;
+    const maxForWidth = 16.617 / (denom * aspect);
+    const maxForHeight = 10.097 / denom;
+    if (aspect < 1.2) {
+      return THREE.MathUtils.clamp(maxForWidth, 1.0, 2.4);
+    }
+    return THREE.MathUtils.clamp(Math.min(maxForWidth, maxForHeight), 1.0, 1.12);
+  }
+
   zoomBy(multiplier: number): void {
     if (multiplier <= 0) {
       this.resetOverview();
       return;
     }
     this.focusHalfHeight = null;
-    this.targetZoom = THREE.MathUtils.clamp(this.targetZoom * multiplier, this.furnishingInput ? .34 : .42, this.furnishingInput ? 3.6 : 1.65);
+    this.targetZoom = THREE.MathUtils.clamp(
+      this.targetZoom * multiplier,
+      this.furnishingInput ? 0.34 : 0.42,
+      this.getMaxZoomOut()
+    );
   }
 
   focusPoint(layoutPoint: THREE.Vector3, orthoHeight: number): void {
@@ -997,6 +1024,7 @@ export class ManorEngine {
       getMenuCamera: () => this.getMenuCameraConfig(),
       setMenuCamera: (cfg: Partial<MenuCameraConfig>) => this.setMenuCameraConfig(cfg),
       pondDiagnostics: () => this.pond?.getDiagnostics(),
+      forestStats: () => this.forest?.getStats(),
       scatterPondFeed: () => this.pond?.scatterFeed(null, 'player'),
       focusPond: (zoom = 0.44) => {
         this.followResident = false;
@@ -1027,7 +1055,7 @@ export class ManorEngine {
     const usableHeight = Math.max(height - inset.top - inset.bottom, height * .45);
     this.targetZoom = THREE.MathUtils.clamp(
       Math.max((size.x + 1.2) * height / width, (size.y + 1.05) * height / usableHeight)
-      / (2 * this.overviewHalfHeight), .34, 3.6);
+      / (2 * this.overviewHalfHeight), 0.34, this.getMaxZoomOut());
     const shift = (inset.bottom - inset.top) * this.overviewHalfHeight * this.targetZoom / height;
     this.targetCenter.copy(points[0])
       .addScaledVector(this.camRight, mid.x - points[0].dot(this.camRight))
@@ -1166,7 +1194,7 @@ export class ManorEngine {
       this.menuCamera.fov = this.menuCamConfig.fov;
       this.menuCamera.aspect = aspect;
       this.menuCamera.near = 0.12;
-      this.menuCamera.far = 140;
+      this.menuCamera.far = 240;
       this.menuCamera.up.copy(this.worldUpVec);
       this.menuCamera.position.copy(this.tmpMenuPos);
       this.menuCamera.lookAt(this.tmpMenuTarget);
@@ -1215,8 +1243,8 @@ export class ManorEngine {
 
     this.menuCamera.fov = curFov;
     this.menuCamera.aspect = aspect;
-    this.menuCamera.near = Math.max(0.12, curDist - 45);
-    this.menuCamera.far = curDist + 95;
+    this.menuCamera.near = Math.max(0.12, curDist - 65);
+    this.menuCamera.far = curDist + 210;
     this.menuCamera.up.copy(this.worldUpVec);
     this.menuCamera.position.copy(this.tmpCranePos);
     this.menuCamera.lookAt(this.tmpCraneTarget);
@@ -1230,6 +1258,9 @@ export class ManorEngine {
   private onResize = (): void => {
     const w = Math.max(this.container.clientWidth, 1);
     const h = Math.max(this.container.clientHeight, 1);
+    const maxOut = this.getMaxZoomOut();
+    this.targetZoom = Math.min(this.targetZoom, maxOut);
+    this.currentZoom = Math.min(this.currentZoom, maxOut);
     this.renderer.setSize(w, h);
     this.lighting?.resize(w, h);
     this.applyCameraTransform();
@@ -1361,6 +1392,7 @@ export class ManorEngine {
     // 5. Planar offscreen water reflection synced to active camera (menu perspective or gameplay ortho), then main render
     const reflHidden: THREE.Object3D[] = [this.weather.group, this.lighting.fixtureGroup, this.fireplace.group];
     if (this.detailsRoot) reflHidden.push(this.detailsRoot);
+    if (this.forest) reflHidden.push(...this.forest.getReflectionHiddenObjects());
     const activeCam = this.activeCamera;
     this.pond.renderReflection(this.renderer, this.scene, activeCam, this.activeLookTarget, reflHidden);
     this.lighting.render(this.scene, activeCam);
@@ -1373,6 +1405,7 @@ export class ManorEngine {
     this.scenery?.dispose();
     this.pond?.dispose();
     this.fireplace?.dispose();
+    this.forest?.dispose();
     this.roof?.dispose();
     this.weather?.dispose();
     this.lighting?.dispose();

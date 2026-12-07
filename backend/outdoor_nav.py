@@ -163,7 +163,7 @@ class Terrain:
         from . import courtyard
         estate = Path(__file__).resolve().parent.parent / "fish-manor-three"
         layout = next(p for p in (estate / "public/data/Layout.json", estate / "dist/data/Layout.json") if p.is_file())
-        self.anchors = json.loads(layout.read_text())["anchors"]
+        self.anchors = json.loads(layout.read_text(encoding='utf-8'))["anchors"]
         self.fence = _closed(FENCE)
         polygons = [tuple(_grid_world(*p) for p in poly) for _, poly in courtyard.OBSTACLES]
         polygons.append(((-20., -465.), (451., -465.), (451., 192.), (-20., 192.)))

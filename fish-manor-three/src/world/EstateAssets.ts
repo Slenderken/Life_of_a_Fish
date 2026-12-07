@@ -42,7 +42,7 @@ export interface GlobalDioramaUniforms {
   uManorIndoorLightLevel: { value: number };
 }
 
-interface DioramaSurfaceParams {
+export interface DioramaSurfaceParams {
   worldVarStrength: number;
   worldVarScale: number;
   worldVarWarm: THREE.Color;
@@ -291,9 +291,9 @@ export class EstateAssets {
       }
       if (name === 'Estate' && lowerMesh === 'ground') {
         // Estate.glb's Ground mesh has an elliptical hole baked in for the old pond basin.
-        // Replace it with a continuous flat plane at the exact same [-4500, +4500] local extent
-        // so only Willowmere Pond's organic shader cutout opens the terrain.
-        const flatGround = new THREE.PlaneGeometry(9000, 9000, 1, 1);
+        // Replace it with a continuous expansive flat plane (420x420 world units)
+        // so only Willowmere Pond's organic shader cutout opens the terrain and no world edge ever shows.
+        const flatGround = new THREE.PlaneGeometry(42000, 42000, 1, 1);
         flatGround.rotateX(-Math.PI / 2);
         obj.geometry = flatGround;
       }
@@ -1522,7 +1522,7 @@ export class EstateAssets {
    * Shared customDepthMaterial for wind-swaying tree crowns so cast shadows sway in lockstep
    * with the foliage vertices in real time.
    */
-  private getWindDepthMaterial(windSway: number): THREE.MeshDepthMaterial {
+  public getWindDepthMaterial(windSway: number): THREE.MeshDepthMaterial {
     const key = `wind_depth_${windSway.toFixed(2)}`;
     const cached = this.windDepthMaterials.get(key);
     if (cached) return cached;
@@ -1546,10 +1546,16 @@ export class EstateAssets {
           '#include <begin_vertex>',
           `#include <begin_vertex>
           {
-            vec4 swayWp = modelMatrix * vec4(transformed, 1.0);
+            vec4 swayLocal = vec4(transformed, 1.0);
+            float scaleRef = max(length(modelMatrix[0].xyz), 1e-4);
+            #ifdef USE_INSTANCING
+              swayLocal = instanceMatrix * swayLocal;
+              scaleRef *= max(length(instanceMatrix[0].xyz), 1e-4);
+            #endif
+            vec4 swayWp = modelMatrix * swayLocal;
             float swayMask = smoothstep(0.42, 3.2, swayWp.y) * uWindSway;
             if (swayMask > 0.001) {
-              float invScale = 1.0 / max(length(modelMatrix[0].xyz), 1e-4);
+              float invScale = 1.0 / scaleRef;
               float tW = uManorTime * (0.92 + 0.36 * uManorWindStrength);
               float phase = swayWp.x * 0.58 + swayWp.z * 0.49;
               float gust = sin(tW * 0.72 + phase) * 0.65 + sin(tW * 1.48 - swayWp.x * 0.95 + swayWp.z * 0.85) * 0.35;
@@ -1562,7 +1568,7 @@ export class EstateAssets {
           }`
         );
     };
-    depthMat.customProgramCacheKey = () => `manor-wind-depth-v1-${windSway.toFixed(2)}`;
+    depthMat.customProgramCacheKey = () => `manor-wind-depth-v2-${windSway.toFixed(2)}`;
     this.windDepthMaterials.set(key, depthMat);
     return depthMat;
   }
@@ -1577,7 +1583,7 @@ export class EstateAssets {
    * - Indirect-only ground-contact & canopy self-occlusion for crisp 3D depth
    * - Directional sun-scattered atmospheric depth (aerial perspective)
    */
-  private injectDioramaShader(mat: THREE.MeshStandardMaterial, s: DioramaSurfaceParams): void {
+  public injectDioramaShader(mat: THREE.MeshStandardMaterial, s: DioramaSurfaceParams): void {
     const globals = this.globals;
     const poseUniform = s.poseAlphaUniform ?? { value: 1.0 };
     const windSwayVal = s.windSway ?? 0;
@@ -1633,10 +1639,16 @@ export class EstateAssets {
             '#include <begin_vertex>',
             `#include <begin_vertex>
             if (uWindSway > 0.001) {
-              vec4 swayWp = modelMatrix * vec4(transformed, 1.0);
+              vec4 swayLocal = vec4(transformed, 1.0);
+              float scaleRef = max(length(modelMatrix[0].xyz), 1e-4);
+              #ifdef USE_INSTANCING
+                swayLocal = instanceMatrix * swayLocal;
+                scaleRef *= max(length(instanceMatrix[0].xyz), 1e-4);
+              #endif
+              vec4 swayWp = modelMatrix * swayLocal;
               float swayMask = smoothstep(0.42, 3.2, swayWp.y) * uWindSway;
               if (swayMask > 0.001) {
-                float invScale = 1.0 / max(length(modelMatrix[0].xyz), 1e-4);
+                float invScale = 1.0 / scaleRef;
                 float tW = uManorTime * (0.92 + 0.36 * uManorWindStrength);
                 float phase = swayWp.x * 0.58 + swayWp.z * 0.49;
                 float gust = sin(tW * 0.72 + phase) * 0.65 + sin(tW * 1.48 - swayWp.x * 0.95 + swayWp.z * 0.85) * 0.35;
@@ -1652,12 +1664,14 @@ export class EstateAssets {
             '#include <worldpos_vertex>',
             `#include <worldpos_vertex>
             vec4 manorWp = vec4(transformed, 1.0);
+            vec3 manorObjNorm = objectNormal;
             #ifdef USE_INSTANCING
               manorWp = instanceMatrix * manorWp;
+              manorObjNorm = mat3(instanceMatrix) * manorObjNorm;
             #endif
             manorWp = modelMatrix * manorWp;
             vManorWorldPos = manorWp.xyz;
-            vManorWorldNormal = normalize(mat3(modelMatrix) * objectNormal + vec3(1e-5));`
+            vManorWorldNormal = normalize(mat3(modelMatrix) * manorObjNorm + vec3(1e-5));`
           );
 
       shader.fragmentShader =
@@ -1744,12 +1758,15 @@ export class EstateAssets {
               vec3 vTint = mix(uWorldVarCool, uWorldVarWarm, patchVal);
               diffuseColor.rgb *= mix(vec3(1.0), vTint, uWorldVarStrength);
               if (uIsGround > 0.5) {
-                // Subtle painterly meadow micro-grain + richer mossy tone toward outer forest ring
+                // Subtle painterly meadow micro-grain + richer mossy shaded woodland floor outside the clearing
                 float micro = manorNoise2D(vManorWorldPos.xz * 2.6 + vec2(3.1, 8.7));
-                float clearingDist = length((vManorWorldPos.xz - vec2(8.5, -2.5)) * vec2(0.095, 0.12));
-                float forestEdge = smoothstep(0.62, 1.35, clearingDist);
+                float clearingDist = length((vManorWorldPos.xz - vec2(8.0, -2.5)) * vec2(0.095, 0.118));
+                float forestEdge = smoothstep(0.74, 1.38, clearingDist);
+                float deepWood = smoothstep(1.32, 2.85, clearingDist);
+                float floorVar = manorFbm2(vManorWorldPos.xz * 0.14 + vec2(4.2, -7.1));
                 diffuseColor.rgb *= mix(0.95, 1.05, micro);
-                diffuseColor.rgb *= mix(vec3(1.0), vec3(0.84, 0.91, 0.85), forestEdge * 0.65);
+                diffuseColor.rgb *= mix(vec3(1.0), vec3(0.74, 0.84, 0.73), forestEdge * 0.72);
+                diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.58, 0.68, 0.56), vec3(0.76, 0.80, 0.62), floorVar), deepWood * 0.68);
               }
             }
             float manorInteriorMask = 0.0;
@@ -1907,6 +1924,11 @@ export class EstateAssets {
               float unitM = max(uManorMistOrigin.w, 0.0001);
               float depthView = dot(vManorWorldPos - uManorMistOrigin.xyz, uManorMistViewDir.xyz) / unitM;
               float distMist = smoothstep(140.0, 1540.0, depthView);
+              // Radial woodland atmospheric depth so distant forest steps back cleanly from any camera rotation or wide zoom
+              float radialDist = length(vManorWorldPos.xz - vec2(8.0, -3.5));
+              float radialMist = smoothstep(24.0, 118.0, radialDist) * 0.86;
+              float farHorizonMist = smoothstep(92.0, 172.0, radialDist);
+              float combinedDist = max(distMist, radialMist);
               // Ground-hugging valley mist: thicker among pine trunks, clearer above tall treetops
               float heightSoft = 1.0 - smoothstep(60.0, 460.0, vManorWorldPos.y / unitM) * 0.42;
               // Gentle directional sun-scatter warming toward the sunward half of the valley
@@ -1914,7 +1936,7 @@ export class EstateAssets {
               vec3 sunHoriz = normalize(vec3(uManorSunDir.x, 0.0, uManorSunDir.z) + vec3(1e-5));
               float sunScatter = smoothstep(-0.35, 0.95, dot(horizFromCenter, sunHoriz)) * uManorMistSunTint.a;
               vec3 finalMistCol = mix(uManorMistColor.rgb, uManorMistSunTint.rgb, clamp(sunScatter, 0.0, 0.75));
-              float mistAmt = clamp(distMist * heightSoft * uManorMistColor.a * (1.0 - manorInteriorMask), 0.0, 0.72);
+              float mistAmt = clamp(max(combinedDist * heightSoft * uManorMistColor.a, farHorizonMist * 0.78) * (1.0 - manorInteriorMask), 0.0, 0.82);
               gl_FragColor.rgb = mix(gl_FragColor.rgb, finalMistCol, mistAmt);
             }
             #include <dithering_fragment>`
