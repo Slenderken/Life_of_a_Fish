@@ -281,7 +281,7 @@
       "fixture": "desk",
       "clip": "desk",
       "duration": 7.1666667,
-      "label": "使用电脑"
+      "label": "在书桌用电脑"
     },
     "eat_stir_fry": {
       "target": "dining_seat",
@@ -290,7 +290,7 @@
       "clip": "dining_plate_14s",
       "food": "stir_fry",
       "duration": 14.0416667,
-      "label": "吃炒菜和米饭"
+      "label": "吃热菜米饭"
     },
     "eat_stew": {
       "target": "dining_seat",
@@ -298,7 +298,7 @@
       "fixture": "dining",
       "food": "stew",
       "duration": 10.0416667,
-      "label": "吃一锅炖菜"
+      "label": "喝热炖菜"
     },
     "eat_rice": {
       "target": "dining_seat",
@@ -306,7 +306,7 @@
       "fixture": "dining",
       "food": "rice",
       "duration": 10.0416667,
-      "label": "扒饭"
+      "label": "安静扒饭"
     },
     "fishing": {
       "target": "dock",
@@ -314,7 +314,7 @@
       "fixture": "",
       "clip": "fishing",
       "duration": 8.0833333,
-      "label": "在池塘边钓鱼"
+      "label": "在池边钓鱼"
     },
     "prepare_meal": {
       "target": "kitchen_front",
@@ -322,7 +322,7 @@
       "fixture": "",
       "clip": "",
       "duration": 18,
-      "label": "在厨房备饭",
+      "label": "在厨房做饭",
       "presentation": "standing"
     },
     "wash_dishes": {
@@ -331,7 +331,7 @@
       "fixture": "",
       "clip": "",
       "duration": 16,
-      "label": "洗碗并收回碗柜",
+      "label": "在水池边洗碗",
       "presentation": "standing"
     },
     "rest": {
@@ -340,7 +340,7 @@
       "fixture": "",
       "clip": "",
       "duration": 24,
-      "label": "在院子里休息",
+      "label": "在院里歇着",
       "presentation": "standing"
     },
     "build_garden": {
@@ -349,7 +349,7 @@
       "fixture": "",
       "clip": "",
       "duration": 26,
-      "label": "整理盆栽角",
+      "label": "收拾盆栽角",
       "presentation": "standing"
     },
     "tend_garden": {
@@ -358,7 +358,7 @@
       "fixture": "",
       "clip": "",
       "duration": 16,
-      "label": "照料盆栽角",
+      "label": "照看盆栽角",
       "presentation": "standing"
     }
   },

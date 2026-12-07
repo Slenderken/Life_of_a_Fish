@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from . import autonomy, courtyard, decision as decision_mod, flowerpots, insight, life, manor, outdoor_nav, personalities, planning, playstyle, pond, resident, social
+from . import autonomy, courtyard, decision as decision_mod, expression, flowerpots, insight, life, manor, outdoor_nav, personalities, planning, playstyle, pond, resident, social
 from .credential_vault import CredentialVault
 from .zhihu import DEFAULT_BASE_URL as ZHIHU_DEFAULT_BASE_URL, SourceError as ZhihuSourceError, ZhihuSource, filter_topics, mask_secret, rank_topics
 
@@ -262,8 +262,19 @@ class World:
         cursor_ids = [event["id"] for event in all_events if event.get("occurred_at", 0) == latest_at]
         raw_life = state.get("life", {})
         game_now = World.game_time(state)
-        if isinstance(raw_life, dict) and ("autonomy" in raw_life or "pond" in raw_life):
+        if isinstance(raw_life, dict) and ("autonomy" in raw_life or "pond" in raw_life or raw_life.get("activity")):
             life_view = dict(raw_life)
+            if isinstance(life_view.get("activity"), dict):
+                act_v = dict(life_view["activity"])
+                act_id = act_v.get("id", "")
+                act_name = act_v.get("action", "")
+                if act_v.get("label"):
+                    act_v["label"] = expression.sanitize_activity_label(act_v["label"], action=act_name)
+                if act_v.get("reason"):
+                    act_v["reason"] = expression.sanitize_player_text(
+                        act_v["reason"], action=act_name, char=character, seed=act_id
+                    )
+                life_view["activity"] = act_v
             if "autonomy" in raw_life:
                 life_view["autonomy"] = autonomy.public_view(raw_life, game_now)
             if "pond" in raw_life:
@@ -514,7 +525,9 @@ class World:
                     target_node, exit_node, label = manor.ACTIONS.get(act_name, ('dock', 'yard', autonomy.LABELS.get(act_name, act_name)))
                     forced = {
                         'id': uuid4().hex, 'action': act_name, 'origin': 'routine', 'label': label,
-                        'reason': '调试触发的鱼塘活动。', 'food': None, 'status': 'approaching',
+                        'reason': expression.choice_thought(act_name, factor='plan', char=state.get('character'), seed=identifier)[0],
+                        'internal_reason': '调试触发的鱼塘活动。',
+                        'food': None, 'status': 'approaching',
                         'approach': [life.NODES[routine['node']]], 'depart': [life.NODES[exit_node]],
                         'exit': exit_node, 'start_at': at, 'act_at': at, 'leave_at': at + chosen_dur,
                         'end_at': at + chosen_dur, 'autonomous_duration': chosen_dur,
@@ -1390,7 +1403,7 @@ class World:
                 if verdict["decision"] == "accept":
                     if not any(item.get("postcard_id") == card["id"] for item in routine["commitments"]):
                         routine["commitments"].append({"action": "fishing", "postcard_id": card["id"],
-                            "reason": "想起信里说再抛一竿，忙完手头的事再去池边试一次。"})
+                            "reason": "想起信里说再抛一竿，去池边试一次吧。"})
                     autonomy.record_memory(
                         routine, kind="commitment", at=now, importance=6,
                         summary=f"明信片里提议再钓一次，我答应找空再去池边试试。",
@@ -1409,7 +1422,7 @@ class World:
             else:
                 if not any(item.get("postcard_id") == card["id"] for item in routine["commitments"]):
                     routine["commitments"].append({"action": "fishing", "postcard_id": card["id"],
-                        "reason": "想起信里说再抛一竿，忙完手头的事再去池边试一次。"})
+                        "reason": "想起信里说再抛一竿，去池边试一次吧。"})
                 reply = "我记着啦，先把手头的事做完，再找空去池边试一次。"
             status, action = "answered", DEFER
         elif (state.get("character") or {}).get("personality"):
@@ -2023,9 +2036,10 @@ class World:
                     label = autonomy.LABELS.get(act, act)
                     if dec == 'accept':
                         if not any(c.get('chat_msg_id') == ef['msg_id'] for c in routine['commitments']):
+                            phrase = expression.SHORT_PHRASES.get(act, label)
                             routine['commitments'].append({
                                 'action': act, 'chat_msg_id': ef['msg_id'],
-                                'reason': f"答应了玩家去{label}的提议，忙完手头就找空去。",
+                                'reason': f"之前答应过要{phrase}，趁现在正好有空。",
                             })
                         if isinstance(routine.get('autonomy'), dict):
                             autonomy.record_memory(

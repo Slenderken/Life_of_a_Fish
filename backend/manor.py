@@ -2,7 +2,7 @@
 from datetime import datetime, timedelta, timezone
 from random import Random
 
-from . import flowerpots, pond
+from . import expression, flowerpots, pond
 
 FISH_CHANCE = .40
 FISH_INTERVAL = 6
@@ -18,27 +18,27 @@ DEMO_ACTIONS = {
               'use_phone', 'write_notes', 'bathe', 'toilet', 'swing'),
 }
 ACTIONS = {
-    'plant_vegetables': ('garden_corner', 'yard', '播种蔬菜'),
-    'plant_flowers': ('yard', 'yard', '种花'),
-    'water_flowers': ('yard', 'yard', '给花浇水'),
-    'chop_wood': ('yard', 'room', '劈柴并把柴搬回家'),
-    'read_book': ('room', 'room', '在沙发看书'),
-    'use_phone': ('room', 'room', '趴在床上玩手机'),
-    'write_notes': ('dining_seat', 'room', '在餐桌写东西'),
-    'bathe': ('desk_seat', 'room', '洗澡'),
-    'toilet': ('desk_seat', 'room', '去洗手间'),
-    'swing': ('yard', 'yard', '荡秋千'),
-    'build_rocket': ('yard', 'yard', '组装火箭'),
-    'launch_rocket': ('yard', 'yard', '发射火箭'),
-    'collect_rocket': ('yard', 'room', '取快递并摆好火箭手办'),
-    'resume_carry': ('yard', 'yard', '继续搬运'),
-    'sleep': ('room', 'room', '睡觉'),
-    'stroll': ('dock', 'yard', '散步到池边看水'),
-    'feed_fish': ('dock', 'yard', '去栈桥喂鱼'),
-    'observe_pond': ('dock', 'yard', '在栈桥观察鱼塘'),
-    'greet_visitor': ('yard', 'yard', '在庭院接待朋友'),
-    'renovate_courtyard': ('garden_corner', 'yard', '布置院子'),
-    'visit_public_place': ('yard', 'yard', '外出到湖畔茶亭广场'),
+    'plant_vegetables': ('garden_corner', 'yard', expression.ACTIVITY_LABELS['plant_vegetables']),
+    'plant_flowers': ('yard', 'yard', expression.ACTIVITY_LABELS['plant_flowers']),
+    'water_flowers': ('yard', 'yard', expression.ACTIVITY_LABELS['water_flowers']),
+    'chop_wood': ('yard', 'room', expression.ACTIVITY_LABELS['chop_wood']),
+    'read_book': ('room', 'room', expression.ACTIVITY_LABELS['read_book']),
+    'use_phone': ('room', 'room', expression.ACTIVITY_LABELS['use_phone']),
+    'write_notes': ('dining_seat', 'room', expression.ACTIVITY_LABELS['write_notes']),
+    'bathe': ('desk_seat', 'room', expression.ACTIVITY_LABELS['bathe']),
+    'toilet': ('desk_seat', 'room', expression.ACTIVITY_LABELS['toilet']),
+    'swing': ('yard', 'yard', expression.ACTIVITY_LABELS['swing']),
+    'build_rocket': ('yard', 'yard', expression.ACTIVITY_LABELS['build_rocket']),
+    'launch_rocket': ('yard', 'yard', expression.ACTIVITY_LABELS['launch_rocket']),
+    'collect_rocket': ('yard', 'room', expression.ACTIVITY_LABELS['collect_rocket']),
+    'resume_carry': ('yard', 'yard', expression.ACTIVITY_LABELS['resume_carry']),
+    'sleep': ('room', 'room', expression.ACTIVITY_LABELS['sleep']),
+    'stroll': ('dock', 'yard', expression.ACTIVITY_LABELS['stroll']),
+    'feed_fish': ('dock', 'yard', expression.ACTIVITY_LABELS['feed_fish']),
+    'observe_pond': ('dock', 'yard', expression.ACTIVITY_LABELS['observe_pond']),
+    'greet_visitor': ('yard', 'yard', expression.ACTIVITY_LABELS['greet_visitor']),
+    'renovate_courtyard': ('garden_corner', 'yard', expression.ACTIVITY_LABELS['renovate_courtyard']),
+    'visit_public_place': ('yard', 'yard', expression.ACTIVITY_LABELS['visit_public_place']),
 }
 
 # Distances measured along the scene's routes keep the activity clock and the
@@ -189,7 +189,7 @@ def available(action, life, at):
 def choose_optional(life, at, default):
     area = life['manor']
     if area['carry']:
-        return 'resume_carry', '把刚才那件东西送到原定的位置。'
+        return 'resume_carry', '先把手里这件东西送到原来的地方。'
     if default == 'fishing' and not available(default, life, at):
         default = None
     needs, recent = life['needs'], area['recent']
@@ -199,23 +199,23 @@ def choose_optional(life, at, default):
             or default == 'use_computer' and not life['computer_sessions']):
         return default, ''
     for action, reason in (
-        ('collect_rocket', '门口有一件快递，想取回屋看看。'),
-        ('launch_rocket', '火箭已经装好，想去院子里看它升空。'),
-        ('build_rocket', '今天抽空把火箭的下一部分装好。'),
+        ('collect_rocket', '门口邮箱有包裹到了，去取回屋里看看。'),
+        ('launch_rocket', '小火箭装好了，去院子里看它升空吧。'),
+        ('build_rocket', '趁现在有空，再装一段小火箭吧。'),
     ):
         if available(action, life, at):
             return action, reason
     if default in ('build_garden', 'tend_garden'):
         return default, ''
     choices = (
-        ('plant_vegetables', 120, '想在菜园边种一小畦蔬菜。'),
-        ('chop_wood', 200, '壁炉边还有空位，想劈点柴。'),
-        ('toilet', 520, '想去一趟洗手间。'),
-        ('bathe', 650, '想去浴室洗个澡。'),
-        ('read_book', 330, '想挑本书，在沙发上读一会儿。'),
-        ('use_phone', 410, '想趴在床上看看手机。'),
-        ('write_notes', 360, '想在餐桌边写点东西。'),
-        ('swing', 280, '想去院子里荡一会儿秋千。'),
+        ('plant_vegetables', 120, '菜畦空着呢，去种一小畦菜吧。'),
+        ('chop_wood', 200, '壁炉边还能添些柴，去院里劈一点。'),
+        ('toilet', 520, '先去一趟洗手间。'),
+        ('bathe', 650, '去洗个热水澡松快一下。'),
+        ('read_book', 330, '挑本书，窝在沙发里翻一会儿。'),
+        ('use_phone', 410, '趴到床上刷一会儿手机。'),
+        ('write_notes', 360, '坐到餐桌边写几行东西。'),
+        ('swing', 280, '去院子里荡会儿秋千吹吹风。'),
     )
     for action, interval, reason in choices:
         if at - recent.get(action, area['since']) >= interval and available(action, life, at):
@@ -281,6 +281,7 @@ def configure(life, activity, navigate=None):
         if life.get('autonomy', {}).get('weather') == 'storm' and location not in INDOORS:
             move('room')
         activity['affordance'] = location
+        activity['label'] = expression.activity_label('rest', indoors=location in INDOORS)
         step('rest', duration)
     elif duration is not None and action in ('stroll', 'greet_visitor', 'visit_public_place'):
         move(activity['affordance'])
@@ -298,7 +299,7 @@ def configure(life, activity, navigate=None):
         renovation = life.get('renovation') or {}
         move('renovation_spot' if renovation.get('autonomous') else 'vegetables')
         task = next((s for s in renovation.get('steps', []) if s['status'] == 'pending'), None)
-        step('garden', duration, label=f"在院里摆放{task['label']}" if task else '布置院子')
+        step('garden', duration, label=f"在院里摆{task['label']}" if task else '收拾院子')
     elif duration is not None and action in ('build_garden', 'tend_garden'):
         move('vegetables')
         step('garden', duration)

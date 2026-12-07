@@ -1,5 +1,20 @@
 """Three playstyle preference views (Issue 11) and long-absence throttled catch-up (Issue 12)."""
-from . import autonomy, manor, pond, resident
+from . import autonomy, expression, manor, pond, resident
+
+_STATUS_ZH = {
+    "active": "进行中",
+    "completed": "已完成",
+    "paused": "先放着",
+    "continuing": "惦记着",
+    "abandoned": "已放下",
+    "pending": "待处理",
+    "answered": "已回信",
+    "replied": "已回信",
+    "delivered": "刚收到",
+    "in_use": "在用着",
+    "collected": "收好了",
+    "shelved": "搁着呢",
+}
 
 
 PLAY_STYLES = {
@@ -44,23 +59,24 @@ def build_view(mode, state, life_events, relationships=None, active_visit=None):
     if mode == "observe":
         activity = routine.get("activity") or {}
         if activity:
+            act_label = activity.get("label") or expression.activity_label(activity.get("action", ""))
             focus.append({
                 "kind": "current_activity",
-                "title": f"正在{autonomy.LABELS.get(activity.get('action'), activity.get('action', '休息'))}",
-                "detail": activity.get("reason") or "按自己的节奏生活。",
+                "title": act_label,
+                "detail": activity.get("reason") or "正按自己的节奏过日子。",
             })
         plan = auto.get("today_plan") or {}
         if plan:
             focus.append({
                 "kind": "today_plan",
-                "title": f"今日计划：{plan.get('primary', '自在过一天')}",
+                "title": f"今日想法：{plan.get('primary', '自在过一天')}",
                 "detail": plan.get("reason") or "",
             })
         for ev in life_events[-5:]:
             focus.append({
                 "kind": "life_event",
                 "id": ev.get("id"),
-                "title": ev.get("action") or "日常",
+                "title": expression.activity_label(ev.get("action", "")) if ev.get("action") else "日常",
                 "detail": ev.get("summary") or "",
             })
     elif mode == "nurture":
@@ -68,14 +84,14 @@ def build_view(mode, state, life_events, relationships=None, active_visit=None):
         if goal:
             focus.append({
                 "kind": "cross_day_goal",
-                "title": f"跨天目标（{goal.get('status')}）：{goal.get('title')}",
+                "title": f"惦记着的事（{_STATUS_ZH.get(goal.get('status'), goal.get('status'))}）：{goal.get('title')}",
                 "detail": goal.get("reason") or "",
             })
         for lg in auto.get("goals") or []:
             focus.append({
                 "kind": "long_term_goal",
-                "title": f"{lg.get('title')}（{lg.get('status')}）",
-                "detail": f"进度：{lg.get('progress')}",
+                "title": f"{expression.present_goal_title(lg)}（{_STATUS_ZH.get(lg.get('status'), lg.get('status'))}）",
+                "detail": f"进度：{lg.get('stage', lg.get('progress'))}/{lg.get('total', lg.get('target', ''))}".rstrip('/'),
             })
         reno = routine.get("renovation")
         if reno:
@@ -200,10 +216,10 @@ def settle_long_absence(state, routine, start_at, end_at, *, expanded=True):
             routine["needs"]["curiosity"] = max(0.15, routine["needs"].get("curiosity", 0.5) - 0.25)
             routine["needs"]["fatigue"] = min(0.75, max(0.15, routine["needs"].get("fatigue", 0.3) + 0.08))
 
-        labels = [autonomy.LABELS.get(a, a) for a in executed]
+        labels = [expression.SHORT_PHRASES.get(a, autonomy.LABELS.get(a, a)) for a in executed]
         summary = (
-            f"你不在的这段时间里（降频合并 {len(executed)} 项日常），"
-            f"{name}照常完成了{'、'.join(labels)}，状态与目标都好好延续着。"
+            f"你不在的这段时间里，{name}照常过着自己的日子，"
+            f"陆续做了{'、'.join(labels)}。"
         )
         record = {
             "event_id": event_id,
@@ -218,7 +234,7 @@ def settle_long_absence(state, routine, start_at, end_at, *, expanded=True):
             "window_end": block_end,
             "occurred_at": block_end,
             "summary": summary,
-            "reason": "长时间未回访，服务端按低频模式推进并合并了普通日常。",
+            "reason": "照着平时的节奏过完了这段日子。",
             "changes": {
                 "before": None,
                 "after": {"throttled": True, "merged_count": len(executed), "activities": executed},

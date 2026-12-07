@@ -16,9 +16,9 @@ GARDEN_ANCHOR = 'garden_corner'
 MANOR_TIMEZONE = timezone(timedelta(hours=8))
 GOAL_TITLES = {
     'fishing': '找机会再去池边试试',
-    'prepare_meal': '把这次备饭的经验再试一次',
-    'tend_garden': '继续观察盆栽角的变化',
-    'rest': '给自己留一段歇息时间',
+    'prepare_meal': '想再试一次上次的做饭法子',
+    'tend_garden': '常去看看盆栽角的新变化',
+    'rest': '记得给自己留点发呆的时间',
 }
 
 # Anchored placement: no free coordinates, only these fixed spots in the manor.
@@ -71,8 +71,8 @@ GIFT_KINDS = {
         'label': '一套粗陶茶具', 'use_action': 'rest',
         'use_ready': lambda life: life['needs']['fatigue'] >= .3,
         'keep_ready': lambda life: life['needs']['fatigue'] >= .15,
-        'use_reason': '收到一套茶具，想趁在院子里休息时泡一壶慢慢喝。',
-        'unbox_reason': '收到一套茶具，先拿到院子里拆开看看。',
+        'use_reason': '收到这套粗陶茶具，正好泡壶茶慢慢喝。',
+        'unbox_reason': '收到一套茶具，拿到院子里拆开看看。',
         'use_summary': '小深用朋友送的茶具泡了一壶茶，坐在院子里慢慢喝完。',
         'use_at': '院子里的茶歇处', 'use_effect': None,
         'collect_summary': '小深把茶具好好收进了碗柜，想用时再取出来。', 'collect_at': '碗柜',
@@ -82,8 +82,8 @@ GIFT_KINDS = {
         'label': '一本短篇故事集', 'use_action': 'use_computer',
         'use_ready': lambda life: life['needs']['curiosity'] >= .5,
         'keep_ready': lambda life: life['needs']['curiosity'] >= .25,
-        'use_reason': '收到一本故事集，想去桌前把它翻一遍。',
-        'unbox_reason': '收到一本故事集，先拿到院子里拆开看看。',
+        'use_reason': '收到这本故事集，想去桌前翻一翻。',
+        'unbox_reason': '收到一本故事集，先拿到院子里拆开瞧瞧。',
         'use_summary': '小深坐在桌前把朋友送的故事集翻完，抄下了一段喜欢的话。',
         'use_at': '书桌上', 'use_effect': None,
         'collect_summary': '小深把故事集和自己的本子放在一起收好了。', 'collect_at': '书架',
@@ -93,8 +93,8 @@ GIFT_KINDS = {
         'label': '一包花种', 'use_action': 'tend_garden',
         'use_ready': lambda life: True,
         'keep_ready': lambda life: bool(life['venues']),
-        'use_reason': '收到一包花种，想去盆栽角把它们撒进土里。',
-        'unbox_reason': '收到一包花种，先拿到院子里拆开看看。',
+        'use_reason': '收到这包花种，这就去盆栽角撒进土里。',
+        'unbox_reason': '收到一包花种，先拿到院子里看看。',
         'use_summary': '小深把朋友送的花种撒进了盆栽角的土里。',
         'use_at': '盆栽角', 'use_effect': _plant_seeds,
         'collect_summary': '小深把花种收在抽屉里，等盆栽角弄好就种上。', 'collect_at': '抽屉',
@@ -171,19 +171,19 @@ def choose(life, now):
     """Return an intention and its reason; effects are applied only after execution."""
     needs, objects = life['needs'], life['objects']
     if needs['fatigue'] >= .8:
-        return 'rest', '有点累，想在院子里歇一会儿。'
+        return 'rest', '有点累了，去院子里歇一会儿。'
     if not life['computer_sessions'] and needs['curiosity'] >= .8:
-        return 'use_computer', '想先到电脑前看看有没有感兴趣的东西。'
+        return 'use_computer', '先去电脑前看看外面有什么新鲜事。'
     if objects['dish']['state'] in {'dirty', 'soaking'}:
         if life['wash_defer'] >= 2 or now - objects['dish'].get('dirty_at', now) >= 240:
-            return 'wash_dishes', '碗还没收拾，先把这件小事做完。'
+            return 'wash_dishes', '用过的碗还放着，顺手洗干净吧。'
         life['wash_defer'] += 1
     if needs['hunger'] >= .45:
         if objects['meal']['state'] == 'ready':
             return 'eat_stir_fry', '饭还热着，先坐下来吃饭。'
         if available('prepare_meal', life):
-            return 'prepare_meal', '有点饿，先用家里现有的食材备一份饭。'
-        return 'fishing', '家里暂时没有食材，想去池塘碰碰运气。'
+            return 'prepare_meal', '有点饿了，去厨房做点热饭吃。'
+        return 'fishing', '家里没菜了，去池塘边碰碰运气。'
     if life.get('gifts_pending'):
         entry = life['gifts_pending'][0]
         spec = GIFT_KINDS[entry['kind']]
@@ -193,34 +193,34 @@ def choose(life, now):
     if life.get('placement_attention'):
         anchor = life['placement_attention'][0].get('anchor')
         if anchor in ROOM_ANCHORS:
-            return 'use_computer', '屋里新添了物件，想去桌前看看合不合适。'
+            return 'use_computer', '屋里添了新东西，去桌边瞧瞧摆得顺不顺眼。'
         if available('tend_garden', life):
-            return 'tend_garden', '想去盆栽角转转，顺便看看院子新添的物件。'
-        return 'rest', '院子里新添了物件，想出去转一圈看看。'
+            return 'tend_garden', '去盆栽角转转，顺便看看院里新添的物件。'
+        return 'rest', '院子里新添了东西，出去转一圈瞧瞧。'
     pending = life['insight_pending']
     if pending and available(pending['action'], life):
         return pending['action'], _insight_reason(pending)
     if life['commitments']:
         return life['commitments'][0]['action'], life['commitments'][0]['reason']
     if life['construction'] and life['construction']['status'] == 'building':
-        return 'build_garden', '继续把上次没完成的盆栽角收拾好。'
+        return 'build_garden', '把上次没弄完的盆栽角接着收拾好。'
     if (not life['venues'] and not life['construction'] and life['fishing_sessions']
             and life['meals_eaten'] and now - life['last_build_at'] >= 120):
-        return 'build_garden', '想在院子空着的一角留一处照料植物的地方。'
+        return 'build_garden', '院子空着的那一角，想收拾出来养点花草。'
     if life['venues'] and now - life['last_visit_at'] >= 180:
-        return 'tend_garden', '想去看看自己布置的盆栽角。'
+        return 'tend_garden', '去看看自己搭的盆栽角怎么样了。'
     if needs['curiosity'] >= .65:
-        return 'use_computer', '又有点好奇外面的事，想去电脑前看看。'
+        return 'use_computer', '又有点好奇外面的事了，去电脑前翻翻。'
     if not life['fishing_sessions'] or now - life.get('last_fishing_sessions_at', 0) >= 180:
-        return 'fishing', '手头的事告一段落，想去池边坐一会儿。'
+        return 'fishing', '手头正好空下来，去池边坐一会儿。'
     if needs['fatigue'] >= .3:
-        return 'rest', '先停下来歇一歇。'
+        return 'rest', '先停下来歇一会儿吧。'
     return None, ''
 
 
 
 def _insight_reason(pending):
-    return '想起读过的「' + pending['title'] + '」，想找机会试试相关的日常。'
+    return '想起读过的「' + pending['title'] + '」，想找机会亲手试试看。'
 
 
 def game_day(at):
@@ -295,7 +295,10 @@ def prepare(life, activity, occupied):
     pending = life['insight_pending']
     # A reading may only become the motive when this very selection was made for its sake:
     # the chosen reason has to be the intention's own reason, not merely the same action name.
-    if pending and pending.get('action') == action and activity.get('reason') == _insight_reason(pending):
+    if pending and pending.get('action') == action and (
+        activity.get('reason') == _insight_reason(pending)
+        or str(activity.get('internal_reason') or '').startswith('由阅读见闻「')
+    ):
         activity['planned_insight_id'] = pending['id']
         activity['planned_topic_id'] = pending.get('topic_id')
         activity['note_id'] = pending.get('note_id')

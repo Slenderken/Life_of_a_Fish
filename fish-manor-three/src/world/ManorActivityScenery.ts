@@ -67,8 +67,6 @@ const SCENE_ACTORS = [
   'HotStove',
   'WashBubbles',
   'Faucet',
-  'Crops',
-  'Sprouts',
 ] as const;
 
 const SUBPART_PREFIXES = ['Catch', 'Lid', 'BookCover', 'TurningPage'] as const;
@@ -339,6 +337,15 @@ export class ManorActivityScenery {
       const node = byName.get(actorName);
       if (node) {
         this.sceneProps.set(actorName, node);
+      }
+    }
+
+    // Remove legacy flat soil board & blocky sprout cubes at the garden edge
+    for (const legacyName of ['Crops', 'Sprouts'] as const) {
+      const node = byName.get(legacyName);
+      if (node) {
+        node.visible = false;
+        node.parent?.remove(node);
       }
     }
 
@@ -922,8 +929,6 @@ export class ManorActivityScenery {
     this.toggle('HotStove', phase === 'cook');
     this.toggle('WashBubbles', phase === 'wash');
     this.toggle('Faucet', phase === 'wash');
-    this.toggle('Crops', Boolean(manor?.crop && Object.keys(manor.crop).length > 0));
-    this.toggle('Sprouts', now >= (manor?.crop?.sprouts_at ?? Number.POSITIVE_INFINITY));
 
     if (phase === 'cook') this.movePuffs('HotStove', elapsed);
     if (phase === 'wash') {
@@ -1074,6 +1079,17 @@ export class ManorActivityScenery {
   private updateHeldProps(resident: ManorResident): void {
     const blend = resident.propBlend;
     for (const [key, prop] of this.heldProps.entries()) {
+      if (key === 'phone' && resident.phoneWorldPose) {
+        prop.visible = resident.phoneWorldPose.visible;
+        if (prop.visible) {
+          setWorldPose(prop, resident.phoneWorldPose.position, resident.phoneWorldPose.quaternion);
+        }
+        continue;
+      }
+      if (key === 'axe' && resident.usingProceduralChopWood) {
+        prop.visible = false;
+        continue;
+      }
       const first = resident.posedProps[key];
       const next = resident.nextProps[key];
       const track = blend < 0.5 ? first : next;

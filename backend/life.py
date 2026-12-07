@@ -232,7 +232,7 @@ def _interruption(routine, activity, at, step):
     events = routine['autonomy']['events']
     if routine['autonomy']['weather'] == 'storm' and action in autonomy.OUTDOORS:
         event = next((e for e in reversed(events) if e['kind'] == 'weather' and e['at'] <= at), None)
-        return '暴风雨到了，先结束手头的室外活动。', event['id'] if event else None
+        return '外面刮起大风雨了，先回屋避一避。', event['id'] if event else None
     urgent_action, urgent_reason = autonomy.urgent(routine, at)
     if urgent_action and urgent_action != action:
         event_id = 'need-' + activity['id']
@@ -240,7 +240,7 @@ def _interruption(routine, activity, at, step):
         return urgent_reason, event_id
     event = next((e for e in events if e['status'] == 'accepted' and e.get('prompt')), None)
     if event:
-        return '朋友来访，先放下手头的事去接待。', event['id']
+        return '有朋友来串门了，先放下手头去招呼。', event['id']
     return None
 
 
@@ -398,11 +398,11 @@ def advance(state, now, busy, expanded=False, courtyard_autonomy=False):
         duration = None
         occupied = {obj['anchor'] for obj in state.get('objects', []) if not obj.get('stored')}
         if demo and demo['status'] == 'running':
-            action, origin, reason = DEMO[min(demo['index'], len(DEMO) - 1)], 'controlled', '固定生活验收。'
+            action, origin, reason = DEMO[min(demo['index'], len(DEMO) - 1)], 'controlled', '照着平时的节奏走一圈。'
         elif expanded and routine['manor']['carry']:
-            action, origin, reason = 'resume_carry', 'routine', '把刚才没搬完的东西送到原处。'
+            action, origin, reason = 'resume_carry', 'routine', '先把刚才没搬完的东西放到原处。'
         elif expanded and routine.get('manor_demo'):
-            action, origin, reason = manor.demo_choice(routine), 'manor_demo', '庄园受控演示。'
+            action, origin, reason = manor.demo_choice(routine), 'manor_demo', '照着平时的样子忙一会儿。'
         elif autonomous:
             if courtyard_autonomy:
                 courtyard.maybe_plan_renovation(state, routine, starts)
@@ -465,7 +465,8 @@ def advance(state, now, busy, expanded=False, courtyard_autonomy=False):
         if duration is not None:
             data = routine['autonomy']
             activity.update(autonomous_duration=duration, affordance=autonomy.MANOR_ACTIVITIES[action].anchor,
-                            review_at=starts, lifecycle='pending', weather_at_start=data['weather'])
+                            review_at=starts, lifecycle='pending', weather_at_start=data['weather'],
+                            internal_reason=data.get('last_internal_reason', ''))
             if action == 'sleep':
                 activity['overnight'] = autonomy.hour(starts) >= 23 or autonomy.hour(starts) < 7
             elif action == 'build_rocket' and data['paused']:

@@ -72,14 +72,14 @@ DEFAULT_IDENTITY_SPEC = {
     "aspiration_pool": [
         {
             "id": "asp-rocket-dream",
-            "title": "亲手把庄园小火箭组装完成并送上天空",
+            "title": "想亲手造一枚小火箭送上天",
             "related_actions": ["build_rocket", "launch_rocket", "collect_rocket"],
             "motivation": "想看看自己一点点敲出来的零件真的升空是什么样子",
             "target": 4,
         },
         {
             "id": "asp-cozy-notebook",
-            "title": "把庄园日常与外界见闻记成一本生活手记",
+            "title": "想攒一本庄园生活手记",
             "related_actions": ["use_computer", "read_book", "write_notes"],
             "motivation": "想留住每天的小发现，不让日子白白滑过去",
             "target": 4,
@@ -120,21 +120,21 @@ PRESETS = {
         "aspiration_pool": [
             {
                 "id": "asp-pond-naturalist",
-                "title": "摸清池塘鱼群与四季水边的习性",
+                "title": "想摸清池塘鱼群的小习性",
                 "related_actions": ["fishing", "observe_pond", "feed_fish", "stroll"],
                 "motivation": "想靠一次次亲眼观察写出一份自己的水边笔记",
                 "target": 4,
             },
             {
                 "id": "asp-world-reader",
-                "title": "持续搜集外界见闻并整理成探索札记",
+                "title": "想攒一本外面的见闻札记",
                 "related_actions": ["use_computer", "read_book", "write_notes"],
                 "motivation": "好奇院子之外每天都在发生什么新奇的事",
                 "target": 4,
             },
             {
                 "id": "asp-wild-garden",
-                "title": "在院子里养出一处生机勃勃的植物观察角",
+                "title": "想在院里养一处植物角落",
                 "related_actions": ["build_garden", "tend_garden", "plant_flowers", "water_flowers"],
                 "motivation": "想近距离看一株植物从发芽到开花的全过程",
                 "target": 3,
@@ -175,21 +175,21 @@ PRESETS = {
         "aspiration_pool": [
             {
                 "id": "asp-master-rocket",
-                "title": "把庄园小火箭从零件到点火完整造出来",
+                "title": "想亲手把小火箭造出来送上天",
                 "related_actions": ["build_rocket", "launch_rocket", "collect_rocket"],
                 "motivation": "既然动了工，就一定要亲手看到它稳稳飞上天",
                 "target": 4,
             },
             {
                 "id": "asp-courtyard-craft",
-                "title": "分步把庭院和盆栽角打理成顺手的工作家园",
+                "title": "想把院子和盆栽角收拾顺手",
                 "related_actions": ["renovate_courtyard", "build_garden", "chop_wood", "plant_vegetables"],
                 "motivation": "好器物和好院子都得靠每天一点一滴修整出来",
                 "target": 4,
             },
             {
                 "id": "asp-workshop-log",
-                "title": "整理一本扎实的手作与庄园修缮笔记",
+                "title": "想写一本自己的手作笔记",
                 "related_actions": ["write_notes", "build_rocket", "tend_garden"],
                 "motivation": "把每次动手的经验记下来，下次就能做得更利落",
                 "target": 3,
@@ -232,21 +232,21 @@ PRESETS = {
         "aspiration_pool": [
             {
                 "id": "asp-cozy-kitchen",
-                "title": "把每天的一日三餐和午后茶歇都过得有滋味",
+                "title": "想把每天的三餐茶歇过暖和",
                 "related_actions": ["prepare_meal", "eat_stir_fry", "bathe", "rest"],
                 "motivation": "好好吃饭、好好休息，小日子才会慢慢热乎起来",
                 "target": 4,
             },
             {
                 "id": "asp-sofa-reader",
-                "title": "在屋里慢慢读完书架上感兴趣的闲书",
+                "title": "想慢慢读完书架上的闲书",
                 "related_actions": ["read_book", "write_notes", "swing"],
                 "motivation": "没有什么比在暖和的小屋里翻书听风更让人松弛了",
                 "target": 4,
             },
             {
                 "id": "asp-sunny-garden",
-                "title": "在院子里晒晒太阳，随心照料几盆好养活的花草",
+                "title": "想在院里养几盆晒太阳的花草",
                 "related_actions": ["tend_garden", "swing", "water_flowers", "stroll"],
                 "motivation": "把院子养得舒舒服服，推开门就心情好",
                 "target": 3,
@@ -286,21 +286,21 @@ PRESETS = {
         "aspiration_pool": [
             {
                 "id": "asp-lakeside-friends",
-                "title": "常去湖畔茶亭结识邻居，成为大家的暖心熟人",
+                "title": "想常去茶亭和邻居混个熟脸",
                 "related_actions": ["visit_public_place", "greet_visitor", "stroll"],
                 "motivation": "生活里的开心事，有人一起聊才更有意思",
                 "target": 4,
             },
             {
                 "id": "asp-story-sharer",
-                "title": "搜集有趣的话题与随笔，下次串门讲给朋友听",
+                "title": "想攒点好玩的事讲给朋友听",
                 "related_actions": ["use_phone", "write_notes", "use_computer"],
                 "motivation": "总想带点好玩的新鲜话去见朋友",
                 "target": 4,
             },
             {
                 "id": "asp-welcoming-yard",
-                "title": "把小院收拾得热闹好客，随时欢迎朋友来做客",
+                "title": "想把院子收拾得随时能待客",
                 "related_actions": ["greet_visitor", "prepare_meal", "renovate_courtyard"],
                 "motivation": "朋友推门进来就能喝上热茶、坐得舒坦最开心了",
                 "target": 3,
@@ -783,13 +783,13 @@ def evaluate_suggestion(character, routine, action, at, *, text="", weather="cle
         plan = next(iter((data.get("plans") or {}).values()), None)
         already_planned = bool(plan and any(e.get("action") == action for e in plan.get("entries", [])))
         should_replan = (not already_planned) and (score >= 0.62 or aspiration_fit > 0)
-        reason = f"这个提议挺合{name}的心意（{p_note or '正好顺着现在的兴致'}）。"
+        reason = f"这个提议挺合心意，正好想去{label}。"
         if aspiration_fit > 0:
-            reply = f"好呀！{label}正好跟我最近的心愿合拍，我把这件事记进今天的安排里，忙完手头就去。"
+            reply = f"好呀，{label}正好是我最近惦记着的事，忙完手头就去。"
         elif p_bias > 0.08:
-            reply = f"这个提议正合我意！我本来就挺喜欢{label}，这就记下来，一会儿安排上。"
+            reply = f"正合我意，我本来就挺喜欢{label}，一会儿腾出空就去。"
         else:
-            reply = f"听起来不错，我记着啦，把手头这会儿忙完就找空去{label}。"
+            reply = f"听着挺不错，我记着啦，把手头这会儿忙完就找空去{label}。"
         return {
             "decision": "accept",
             "action": action,
@@ -906,18 +906,18 @@ def evaluate_social_invitation(
 
     if score < threshold:
         if busy_project and project_pen >= 0.10:
-            reason = f"手头正专注在做工程，这次先婉拒{guest_name}的来访，完工后再约。"
+            reason = f"手头正忙着活，这次先不约{guest_name}，等收完尾再见。"
         elif style.get("kind") == "quiet_solitary":
-            reason = f"今天更想安静待一会儿，礼貌婉拒了{guest_name}的邀约。"
+            reason = f"今天更想安静待一会儿，先婉拒了{guest_name}。"
         else:
-            reason = f"眼下精力不太够，想先照顾自己的节奏，今天先不接待{guest_name}。"
+            reason = f"眼下有点乏，想先缓一缓，改天再见{guest_name}。"
         return {"decision": "decline", "prompt": False, "score": score, "reason": reason, "factors": factors}
 
     prompt = (score >= 0.50 and flexibility >= 0.55) or (style.get("kind") == "eager_host" and score >= 0.45)
     reason = (
-        f"很乐意先停下来见见{guest_name}。"
+        f"{guest_name}来了，先停下来见见。"
         if prompt
-        else f"答应见{guest_name}，请对方稍等片刻，手头这件事收个尾就过去。"
+        else f"答应见{guest_name}了，手头收个尾就过去。"
     )
     return {"decision": "accept", "prompt": prompt, "score": score, "reason": reason, "factors": factors}
 

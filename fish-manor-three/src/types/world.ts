@@ -220,7 +220,7 @@ export interface AutonomyPublicView {
   clock_offset?: number;
   today_plan?: TodayPlan | null;
   goals?: AutonomyGoal[];
-  paused?: { action: string; worked_seconds: number } | null;
+  paused?: { action: string; label?: string; worked_seconds: number } | null;
   active_events?: Array<{ kind?: string; reason?: string }>;
   carryover_intentions?: Array<{ action: string; label?: string; reason?: string }>;
   recent_memories?: MemoryStreamItem[];

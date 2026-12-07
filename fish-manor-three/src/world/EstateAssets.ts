@@ -379,6 +379,13 @@ export class EstateAssets {
     if (name === 'Estate') {
       this.calibrate(root);
       this.stripLegacyFireboxLogs(root);
+      // Hide legacy static chopping stump so WoodChoppingStation's stylized low-poly stump & splitting logs own the spot.
+      root.traverse((node) => {
+        const norm = node.name.toLowerCase().replace(/[_\s]+/g, ' ').trim();
+        if (norm === 'workshop chopping block' || norm.startsWith('workshop chopping block')) {
+          node.visible = false;
+        }
+      });
       // Legacy pond meshes are hidden above; WillowmerePond owns the basin, water, and reflection.
       for (const pm of pondMeshes) {
         pm.visible = false;

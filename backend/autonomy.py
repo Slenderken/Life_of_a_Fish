@@ -6,7 +6,7 @@ import math
 from random import Random
 from uuid import uuid4
 
-from . import flowerpots, manor, personalities, pond, resident
+from . import expression, flowerpots, manor, personalities, pond, resident
 
 HOUR = 3600
 CALL_LIMIT = 4
@@ -386,11 +386,12 @@ def sync_goals(routine, at=None, *, mutate=True):
         rocket_total = len(manor.PARTS) + 2
         entry = by_id.get('rocket')
         if entry is None:
-            entry = {'id': 'rocket', 'title': '组装并发射火箭', 'kind': 'project',
+            entry = {'id': 'rocket', 'title': expression.rocket_goal_title(rocket['status']), 'kind': 'project',
                      'action': 'build_rocket', 'created_at': stamp}
             entries.append(entry)
             by_id['rocket'] = entry
-        entry.update(stage=rocket['stage'], total=len(manor.PARTS), progress=rocket_stage,
+        entry.update(title=expression.rocket_goal_title(rocket['status']),
+                     stage=rocket['stage'], total=len(manor.PARTS), progress=rocket_stage,
                      target=rocket_total, status=rocket_status, world_status=rocket['status'],
                      updated_at=stamp)
 
@@ -399,11 +400,12 @@ def sync_goals(routine, at=None, *, mutate=True):
         stage = 3 if garden_done else (routine['construction'].get('stage', 0) if routine.get('construction') else 0)
         g_entry = by_id.get('garden')
         if g_entry is None:
-            g_entry = {'id': 'garden', 'title': '在院子里布置盆栽角', 'kind': 'project',
+            g_entry = {'id': 'garden', 'title': expression.garden_goal_title(garden_done), 'kind': 'project',
                        'action': 'build_garden', 'created_at': stamp}
             entries.append(g_entry)
             by_id['garden'] = g_entry
-        g_entry.update(stage=stage, total=3, progress=stage, target=3,
+        g_entry.update(title=expression.garden_goal_title(garden_done),
+                       stage=stage, total=3, progress=stage, target=3,
                        status='completed' if garden_done else 'active', updated_at=stamp)
 
     cross = routine.get('goal')
@@ -431,7 +433,7 @@ def sync_goals(routine, at=None, *, mutate=True):
                 entries.append(a_entry)
                 by_id[aid] = a_entry
             a_entry.update(
-                title=asp['title'],
+                title=expression.present_goal_title(asp),
                 action=(asp.get('related_actions') or [''])[0],
                 related_actions=list(asp.get('related_actions') or []),
                 motivation=asp.get('motivation', ''),
@@ -452,7 +454,7 @@ def goals(routine):
     rocket = (routine.get('manor') or {}).get('rocket')
     output = []
     if rocket:
-        output.append({'id': 'rocket', 'title': '组装并发射火箭', 'stage': rocket['stage'],
+        output.append({'id': 'rocket', 'title': expression.rocket_goal_title(rocket['status']), 'stage': rocket['stage'],
                        'total': len(manor.PARTS), 'status': 'completed' if rocket['status'] == 'displayed' else 'active',
                        'world_status': rocket['status']})
     if routine.get('goal'):
@@ -644,37 +646,19 @@ def local_plan(routine, at):
 
     # Personalize primary/secondary descriptions around this fish's actual top planned entries & aspirations.
     top_action = ideas[0]['action']
-    primary_map = {
-        'build_rocket': f"继续组装火箭（第{rocket['stage'] + 1}段）",
-        'launch_rocket': '发射组装好的火箭',
-        'collect_rocket': '取回火箭纪念包裹',
-        'fishing': '去池塘边甩竿钓鱼、观察水边动静',
-        'use_computer': '查点外界感兴趣的新资料并整理见闻',
-        'read_book': '在屋里安静看书、享受慢节奏时光',
-        'visit_public_place': '去湖畔茶亭广场碰碰邻居、聊聊天',
-        'renovate_courtyard': '按想法继续打理和布置庭院',
-        'rest': '放慢脚步，在小屋和院子里舒舒服服歇着',
-        'observe_pond': '去栈桥观察池塘鱼群的变化',
-        'chop_wood': '劈些木柴、把小屋和院子收拾利落',
-    }
-    primary = (
-        '趁雨天在屋里看书和整理思绪' if weather in ('rain', 'storm') and top_action not in ('build_rocket', 'use_computer', 'read_book')
-        else primary_map.get(top_action, f"按自己的节奏安排{LABELS.get(top_action, top_action)}")
-    )
-    secondary_choices = [LABELS.get(e['action'], e['action']) for e in ideas[1:3]]
-    secondary = '，顺便'.join(secondary_choices) if secondary_choices else '留出随心活动和休息的时间'
-
-    if not reasons:
-        active_asp = next((a for a in ident.get('aspirations') or [] if a.get('status') == 'active'), None)
-        if active_asp:
-            reasons.append(f"顺着「{active_asp['title']}」的心愿慢慢推进")
-    if yesterday.get('reflection'):
-        reasons.append('接上昨晚复盘里记挂的想法')
-    reason_text = (
-        f"作为偏「{innate.get('label', '好奇笃行')}」的性子，今天想"
-        + '，也想'.join(reasons[:2])
-        + '，同时留出吃饭、休息和自由活动的时间。'
-        if reasons else '手头的事按节奏慢慢来，留出吃饭、休息和随心活动的时间。'
+    active_asp = next((a for a in ident.get('aspirations') or [] if a.get('status') == 'active'), None)
+    primary, secondary, reason_text = expression.plan_expression(
+        top_action=top_action,
+        secondary_actions=[e['action'] for e in ideas[1:3]],
+        char=char,
+        weather=weather,
+        rocket=rocket,
+        paused=bool(data.get('paused')),
+        commitments=routine.get('commitments') or (),
+        carried=bool(carried_added),
+        active_aspiration=active_asp,
+        has_yesterday_reflection=bool(yesterday.get('reflection')),
+        seed=f"{data['seed']}:{char.get('id', 'xiaoshen')}:{day_key}",
     )
     return {'primary': primary, 'secondary': secondary, 'reason': reason_text,
             'free_time': True, 'needs': ['吃饭', '休息', '睡觉'], 'entries': ideas[:6]}
@@ -866,8 +850,16 @@ def _replan(routine, at, event, *, request_llm=True):
     before = {key: deepcopy(plan[key]) for key in ('primary', 'secondary', 'entries', 'completed')}
     plan.setdefault('original', deepcopy(before))
     plan['revision'] += 1
+    replan_text = expression.replan_notice(
+        event.get('kind', ''),
+        weather=event.get('weather') or data.get('weather'),
+        guest_name=event.get('name', ''),
+        action=event.get('action', ''),
+        fallback=event.get('reason', ''),
+    )
     plan['last_replan'] = {'at': at, 'event_id': event['id'], 'kind': event['kind'],
-                           'reason': event.get('reason', event['kind']),
+                           'reason': replan_text,
+                           'internal_reason': event.get('reason', event['kind']),
                            'mode': 'llm' if request_llm else 'local'}
     # Keep actual completions separate from intentions, including while inference is offline.
     remaining = []
@@ -978,7 +970,7 @@ def handle_events(routine, at, activity=None):
                     tags=['weather', 'storm'], valence=-0.20,
                     dedupe_key=f"ev-{event['id']}",
                 )
-            event['reason'] = f"天气变成了 {event['weather']}，重新考虑室外安排。"
+            event['reason'] = expression.replan_notice('weather', weather=event['weather'])
         elif kind in {'player_message', 'gift', 'postcard'}:
             needs['mood'] = min(1, needs['mood'] + .05)
             needs['social'] = max(0, needs['social'] - .22)
@@ -1002,80 +994,62 @@ def handle_events(routine, at, activity=None):
 def _urgent(routine, at):
     needs = routine['needs']
     clock = hour(at)
+    char = _character_of(routine)
+    seed = f"{(routine.get('autonomy') or {}).get('seed', '')}:{int(at // 60)}"
     if needs['hunger'] >= .85:
         for action in ('eat_stir_fry', 'prepare_meal', 'fishing'):
             if available(action, routine, at):
-                return action, '饥饿已经到了临界值，先找吃的。'
+                thought, _ = expression.urgent_thought('hunger', action, char=char, seed=seed)
+                return action, thought
     if (clock < 7 or clock >= 23 or needs['fatigue'] >= .88) and available('sleep', routine, at):
-        return 'sleep', '到了自然睡眠时间，或已经很累。'
+        kind = 'sleep_night' if (clock < 7 or clock >= 23) else 'sleep_tired'
+        thought, _ = expression.urgent_thought(kind, 'sleep', char=char, seed=seed)
+        return 'sleep', thought
     if 22.75 <= clock < 23 and needs['fatigue'] >= .45 and available('sleep', routine, at):
-        return 'sleep', '夜深了，也有些困了，早点上床休息。'
+        thought, _ = expression.urgent_thought('sleep_pre_bed', 'sleep', char=char, seed=seed)
+        return 'sleep', thought
     if needs['fatigue'] >= .88 and available('rest', routine, at):
-        return 'rest', '床暂时用不了，先歇一会儿。'
+        thought, _ = expression.urgent_thought('rest_fallback', 'rest', char=char, seed=seed)
+        return 'rest', thought
     return None, ''
 
 
 urgent = _urgent
 
 
-def _explain_choice(action, selected, routine, visitor, gift, commitments, pending, data):
-    label = LABELS.get(action, action)
-    if action == 'greet_visitor' and visitor:
-        return visitor['reason']
-    if gift == action:
+def _explain_choice(action, selected, routine, visitor, gift, commitments, pending, data, *, at=None):
+    char = _character_of(routine)
+    weather = data.get('weather', 'clear')
+    clock = hour(at) if at is not None else 12.0
+    needs = routine.get('needs') or {}
+    rocket = (routine.get('manor') or {}).get('rocket')
+    seed = f"{data.get('seed', '')}:{int((at or 0) // 60)}:{data.get('last_action', '')}"
+    gift_spec = None
+    gift_use = False
+    if gift == action and routine.get('gifts_pending'):
         entry = routine['gifts_pending'][0]
-        spec = resident.GIFT_KINDS[entry['kind']]
-        return spec['use_reason'] if action == spec['use_action'] else spec['unbox_reason']
-    if action in commitments:
-        return commitments[action]['reason']
-    if action == 'build_rocket' and data.get('paused'):
-        return '接着把之前暂停的火箭这一段装完。'
-    if pending and pending.get('action') == action:
-        needs = routine.get('needs') or {}
-        if action == 'prepare_meal' and needs.get('hunger', 0) >= 0.45 and selected['attraction']['need'] >= selected['attraction']['event']:
-            return '有点饿了，先做份饭吃。'
-        if action == 'rest' and needs.get('fatigue', 0) >= 0.70 and selected['attraction']['need'] >= selected['attraction']['event']:
-            return f'稍微有些累了，想先{label}放松一下。'
-        return resident._insight_reason(pending)
-    factor = max(selected['attraction'], key=selected['attraction'].get)
-    spec = MANOR_ACTIVITIES[action]
-    if factor == 'plan':
-        return f'按今天的生活安排，现在正好适合{label}。'
-    if factor == 'need':
-        need_key = spec.need
-        if need_key == 'hunger':
-            return '有点饿了，先去吃饭。' if action.startswith('eat_') else '有点饿了，先做份饭吃。'
-        if need_key == 'fatigue':
-            return f'稍微有些累了，想先{label}放松一下。'
-        if need_key == 'curiosity':
-            return f'心里有些好奇，想去{label}。'
-        if need_key == 'social':
-            return f'一个人待久了，想{label}。'
-    if factor == 'goal':
-        return f'想继续推进手头的长期目标，先去{label}。'
-    if factor == 'event':
-        if action == 'wash_dishes':
-            return '饭后还有碗没洗，趁手收拾干净。'
-        if action == 'collect_rocket':
-            return '门口邮箱到了火箭纪念包裹，去取回屋里摆好。'
-        if action == 'plant_vegetables':
-            return '家里存粮不多了，先去菜畦种点菜。'
-        if action == 'feed_fish':
-            return '鱼塘里的鱼今天还没吃饱，去木栈桥撒些饲料。'
-        return f'刚留意到庄园里的变化，先去{label}。'
-    if factor == 'social':
-        return f'想和外界保持一点联系，先{label}。'
-    if factor == 'weather':
-        return f'外面天气正好，顺便出去{label}。'
-    if factor == 'novelty':
-        return f'有一阵子没{label}了，换换节奏。'
-    if factor == 'personality':
-        char = data.get('character') or {}
-        plabel = char.get('personality_label')
-        if plabel:
-            return f'出于「{plabel}」的性格倾向，眼下正好想去{label}。'
-        return f'平时就喜欢{label}，眼下正好有空。'
-    return f'顺着现在的心情，想先{label}。'
+        gift_spec = resident.GIFT_KINDS[entry['kind']]
+        gift_use = (action == gift_spec['use_action'])
+    attraction = selected.get('attraction') or {}
+    factor = max(attraction, key=attraction.get) if attraction else ''
+    need_beats_event = attraction.get('need', 0) >= attraction.get('event', 0)
+    return expression.choice_thought(
+        action,
+        factor=factor,
+        char=char,
+        weather=weather,
+        clock=clock,
+        needs=needs,
+        rocket=rocket,
+        visitor=visitor,
+        gift_spec=gift_spec,
+        gift_use=gift_use,
+        commitment=commitments.get(action),
+        paused=bool(data.get('paused')),
+        pending=pending,
+        need_beats_event=need_beats_event,
+        seed=seed,
+    )
 
 
 def choose(routine, at, occupied):
@@ -1220,17 +1194,22 @@ def choose(routine, at, occupied):
     scores.sort(key=lambda row: (-row['utility'], row['action']))
     rng = Random(f"{data['seed']}:{at:.3f}:{data['last_action']}")
     candidates = [row for row in scores[:3] if row['utility'] >= scores[0]['utility'] - .055] if scores else []
+    internal_reason = ''
     if urgent_act:
         selected = next(row for row in scores if row['action'] == urgent_act)
+        internal_reason = f'紧急生理需求优先（{urgent_act}）。'
     elif visitor and any(row['action'] == 'greet_visitor' for row in scores):
         selected = next(row for row in scores if row['action'] == 'greet_visitor')
-        reason = visitor['reason']
+        reason, internal_reason = _explain_choice('greet_visitor', selected, routine, visitor, gift, commitments, pending, data, at=at)
     elif candidates:
         selected = rng.choices(candidates, weights=[max(.05, .075 + row['utility'] - scores[0]['utility']) for row in candidates])[0]
-        reason = _explain_choice(selected['action'], selected, routine, visitor, gift, commitments, pending, data)
+        reason, internal_reason = _explain_choice(selected['action'], selected, routine, visitor, gift, commitments, pending, data, at=at)
     else:
+        fb_seed = f"{data['seed']}:{int(at // 60)}"
         if available('sleep', routine, at, occupied) and remaining_awake <= 15 * 60:
-            return 'sleep', '临近睡点，先上床休息。', max(20 * 60, wake_at(at) - at)
+            fb_text, fb_internal = expression.fallback_thought('pre_sleep', action='sleep', char=char, seed=fb_seed)
+            data['last_internal_reason'] = fb_internal
+            return 'sleep', fb_text, max(20 * 60, wake_at(at) - at)
         fallback_pool = [
             (personalities.activity_bias(char, act, sp, routine=routine, window=cur_window)[0] <= -0.15,
              data['cooldowns'].get(act, -1), act)
@@ -1246,13 +1225,19 @@ def choose(routine, at, occupied):
             dur = sp.duration[0]
             if remaining_awake > 0:
                 dur = min(dur, max(60, int(remaining_awake)))
-            return pick, f'其他安排还在空档，顺便去{LABELS.get(pick, pick)}。', dur
+            fb_text, fb_internal = expression.fallback_thought('gap_action', action=pick, char=char, seed=fb_seed)
+            data['last_internal_reason'] = fb_internal
+            return pick, fb_text, dur
         if available('rest', routine, at, occupied):
             dur = MANOR_ACTIVITIES['rest'].duration[0]
             if remaining_awake > 0:
                 dur = min(dur, max(60, int(remaining_awake)))
-            return 'rest', '其他活动暂时做不了，先歇一会儿。', dur
-        return None, '目前没有可到达的活动设施。', 0
+            fb_text, fb_internal = expression.fallback_thought('rest', action='rest', char=char, seed=fb_seed)
+            data['last_internal_reason'] = fb_internal
+            return 'rest', fb_text, dur
+        fb_text, fb_internal = expression.fallback_thought('none', char=char, seed=fb_seed)
+        data['last_internal_reason'] = fb_internal
+        return None, fb_text, 0
     action = selected['action']
     spec = MANOR_ACTIVITIES[action]
     duration = selected['duration'] or rng.randint(*spec.duration)
@@ -1264,7 +1249,9 @@ def choose(routine, at, occupied):
     elif remaining_awake > 0 and action not in {'launch_rocket', 'collect_rocket'}:
         if duration > remaining_awake - 60 and remaining_awake > spec.duration[0] + 60:
             duration = max(spec.duration[0], int(remaining_awake - 60))
+    data['last_internal_reason'] = internal_reason
     data['choices'] = (data['choices'] + [{'at': at, 'selected': action, 'reason': reason,
+                       'internal_reason': internal_reason,
                        'urgent': bool(urgent_act), 'candidates': scores}])[-6:]
     return action, reason, duration
 
@@ -1583,17 +1570,18 @@ def reflect_on_day(routine, at, *, llm_result=None):
         meaningful = [r for r in completed if r.get('action') not in ('sleep', 'toilet', 'wash_dishes')] or completed
         picks = meaningful[-3:]
         fact_ids = [r['id'] for r in picks if r.get('id')][:4]
-        done_labels = list(dict.fromkeys(LABELS.get(r['action'], r['action']) for r in picks))
-        parts = [f"今天完成了{'、'.join(done_labels)}"]
+        done_labels = list(dict.fromkeys(expression.SHORT_PHRASES.get(r['action'], LABELS.get(r['action'], r['action'])) for r in picks))
+        parts = [f"今天做了{'、'.join(done_labels)}"]
         if goal_updates:
-            parts.append(f"在「{goal_updates[0]['title']}」上向前推进了一步")
-        carry_labels = [LABELS.get(c['action'], c['action']) for c in (data.get('carryover_intentions') or [])[:2]]
+            g_title = expression.present_goal_title(goal_updates[0])
+            parts.append(f"离「{g_title}」又近了一点")
+        carry_labels = [expression.SHORT_PHRASES.get(c['action'], LABELS.get(c['action'], c['action'])) for c in (data.get('carryover_intentions') or [])[:2]]
         if carry_labels:
-            parts.append(f"没来得及做完的{'、'.join(carry_labels)}留到明天再安排")
+            parts.append(f"没顾上的{'、'.join(carry_labels)}留到明天再看")
         reflection_text = '，'.join(parts) + '。'
         source = 'local'
         goal_assessment = (
-            f"「{goal_updates[0]['title']}」进度 {goal_updates[0]['progress']}/{goal_updates[0]['target']}"
+            f"「{expression.present_goal_title(goal_updates[0])}」已经走到 {goal_updates[0]['progress']}/{goal_updates[0]['target']} 了"
             if goal_updates else None
         )
 
@@ -1627,35 +1615,48 @@ def public_view(routine, at):
         return None
     day = resident.game_day(at)
     plan = data.get('plans', {}).get(day)
+    char = data.get('character')
     today_plan = None
     if plan:
+        last_replan = plan.get('last_replan')
+        if isinstance(last_replan, dict):
+            last_replan = {
+                **last_replan,
+                'reason': expression.sanitize_player_text(last_replan.get('reason', ''), char=char, seed=day),
+            }
         today_plan = {
             'day': plan['day'],
             'primary': plan['primary'],
             'secondary': plan['secondary'],
-            'reason': plan['reason'],
+            'reason': expression.sanitize_player_text(plan.get('reason', ''), char=char, seed=day),
             'source': plan['source'],
             'revision': plan['revision'],
-            'last_replan': plan.get('last_replan'),
-            'entries': [{'action': e['action'], 'label': LABELS.get(e['action'], e['action']),
+            'last_replan': last_replan,
+            'entries': [{'action': e['action'], 'label': expression.SHORT_PHRASES.get(e['action'], LABELS.get(e['action'], e['action'])),
                          'window': e['window'], 'priority': e['priority']}
                         for e in plan.get('entries', [])],
             'completed': list(plan.get('completed', {}).keys()),
             'reflection': plan.get('reflection'),
         }
-    active_events = [{'id': e['id'], 'kind': e['kind'], 'status': e['status'], 'reason': e.get('reason', '')}
-                     for e in data.get('events', []) if e['status'] in {'pending', 'accepted', 'serving'}]
-    char = data.get('character')
+    active_events = [
+        {'id': e['id'], 'kind': e['kind'], 'status': e['status'],
+         'reason': expression.sanitize_player_text(e.get('reason', ''), char=char, seed=e['id'])}
+        for e in data.get('events', []) if e['status'] in {'pending', 'accepted', 'serving'}
+    ]
+    paused = data.get('paused')
+    if isinstance(paused, dict):
+        paused = {**paused, 'label': expression.activity_label(paused.get('action', ''))}
     return {
         'version': data.get('version', 1),
         'weather': data.get('weather', 'clear'),
         'clock_offset': data.get('clock_offset', 0),
         'today_plan': today_plan,
         'goals': goals(routine),
-        'paused': data.get('paused'),
+        'paused': paused,
         'active_events': active_events,
         'carryover_intentions': [
-            {'action': c['action'], 'label': LABELS.get(c['action'], c['action']), 'reason': c.get('reason', '')}
+            {'action': c['action'], 'label': expression.SHORT_PHRASES.get(c['action'], LABELS.get(c['action'], c['action'])),
+             'reason': expression.sanitize_player_text(c.get('reason', ''), action=c.get('action', ''), char=char, seed=day)}
             for c in (data.get('carryover_intentions') or [])[:4]
         ],
         'recent_memories': retrieve_memories(routine, at, limit=4),

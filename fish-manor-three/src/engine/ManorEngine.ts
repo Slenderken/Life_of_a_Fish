@@ -12,6 +12,7 @@ import { RainAndAmbientSystem } from '../environment/RainAndAmbientSystem';
 import { WillowmerePond } from '../world/WillowmerePond';
 import { ManorFireplace } from '../world/ManorFireplace';
 import { SurroundingForest } from '../world/SurroundingForest';
+import { WoodChoppingStation } from '../world/WoodChoppingStation';
 
 export type CameraExperienceMode = 'menu' | 'entering' | 'gameplay';
 
@@ -122,6 +123,7 @@ export class ManorEngine {
   scenery!: ManorActivityScenery;
   pond!: WillowmerePond;
   fireplace!: ManorFireplace;
+  choppingStation!: WoodChoppingStation;
   forest!: SurroundingForest;
   roof!: CabinRoofController;
   lighting!: LightingAndPost;
@@ -325,6 +327,14 @@ export class ManorEngine {
     this.worldRoot.add(this.fireplace.group);
     this.scenery.setFirewoodCountListener((count) => this.fireplace.setFirewoodCount(count));
 
+    // Stylized low-poly interactive wood-chopping station replacing the legacy static workshop stump
+    this.choppingStation = new WoodChoppingStation(
+      this.routes.at('chopping_block'),
+      this.routes.facing('chopping_block'),
+      this.resident.characterScale
+    );
+    this.worldRoot.add(this.choppingStation.root);
+
     // Upgrade porch fish tank with Willowmere Pond's translucent water shader, caustics bed, and pond fish
     this.scenery.attachPondStyleToTank(
       this.pond.getSharedWaterUniforms(),
@@ -352,7 +362,8 @@ export class ManorEngine {
           this.pond.addWorldRipple(worldPos, radius, strength);
         },
       },
-      (active, elapsed, duration) => this.scenery.updateAndGetSwingFrame(active, elapsed, duration)
+      (active, elapsed, duration) => this.scenery.updateAndGetSwingFrame(active, elapsed, duration),
+      this.choppingStation.getBridge()
     );
 
     // Rain, Eave Drips, Shelter Cutaway, Pond/Ground Ripples, Wetness, Chimney Smoke, Butterflies, Fireflies
@@ -462,11 +473,11 @@ export class ManorEngine {
     const previewParam = params.get('preview');
     if (
       previewParam &&
-      ['watch', 'feed', 'fish_wait', 'catch', 'carry_fish', 'swing', 'tank', 'write', 'sleep', 'wake'].includes(previewParam)
+      ['watch', 'feed', 'fish_wait', 'catch', 'carry_fish', 'swing', 'chop', 'tank', 'write', 'sleep', 'wake'].includes(previewParam)
     ) {
       const fixedTime = params.get('previewTime');
       this.startEverydayPreview(
-        previewParam as 'watch' | 'feed' | 'fish_wait' | 'catch' | 'carry_fish' | 'swing' | 'tank' | 'write' | 'sleep' | 'wake',
+        previewParam as 'watch' | 'feed' | 'fish_wait' | 'catch' | 'carry_fish' | 'swing' | 'chop' | 'tank' | 'write' | 'sleep' | 'wake',
         fixedTime !== null && !Number.isNaN(Number(fixedTime)) ? Number(fixedTime) : null
       );
     }
@@ -758,7 +769,7 @@ export class ManorEngine {
   }
 
   startEverydayPreview(
-    mode: 'watch' | 'feed' | 'fish_wait' | 'catch' | 'carry_fish' | 'swing' | 'tank' | 'write' | 'sleep' | 'wake',
+    mode: 'watch' | 'feed' | 'fish_wait' | 'catch' | 'carry_fish' | 'swing' | 'chop' | 'tank' | 'write' | 'sleep' | 'wake',
     fixedTime: number | null = null
   ): RehearsalPreset {
     const configs: Record<
@@ -823,6 +834,16 @@ export class ManorEngine {
         kind: 'swing',
         from: 'swing',
         to: 'swing',
+        prop: '',
+      },
+      chop: {
+        label: '木棚前劈柴',
+        focus: new THREE.Vector3(1260, 26, -526),
+        height: 118,
+        span: 15.6,
+        kind: 'chop',
+        from: 'chopping_block',
+        to: 'chopping_block',
         prop: '',
       },
       tank: {
@@ -1312,6 +1333,7 @@ export class ManorEngine {
     for (const [id, pot] of this.flowerpots) {
       pot.update(dt, this.elapsedSec, watering?.anchor === id ? watering : undefined);
     }
+    this.choppingStation?.update(dt);
 
     // 3. Smooth Camera follow / zoom / pan OR cinematic main-menu crane shot
     if (this._cameraMode === 'entering') {
@@ -1405,6 +1427,7 @@ export class ManorEngine {
     this.scenery?.dispose();
     this.pond?.dispose();
     this.fireplace?.dispose();
+    this.choppingStation?.dispose();
     this.forest?.dispose();
     this.roof?.dispose();
     this.weather?.dispose();

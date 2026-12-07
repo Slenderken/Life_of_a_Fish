@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import type { ChopStationBridge } from '../world/WoodChoppingStation';
 
 const UP = new THREE.Vector3(0, 1, 0);
 const LOCAL_FORWARD = new THREE.Vector3(1, 0, 0);
@@ -77,6 +78,12 @@ export interface RouteSampler {
   length: number;
   point: (distance: number) => THREE.Vector3;
   heading: (distance: number) => THREE.Vector3;
+}
+
+export interface PhoneWorldPose {
+  position: THREE.Vector3;
+  quaternion: THREE.Quaternion;
+  visible: boolean;
 }
 
 interface BoneRest {
@@ -537,6 +544,406 @@ class FishBasinProp {
   }
 }
 
+/**
+ * Stylized low-poly splitting axe prop for the wood-chopping activity.
+ * Local frame: +X along 6-sided hickory shaft (pommel 0 -> eye 0.535m), -Y cutting bit.
+ */
+class SplittingAxeProp {
+  readonly root: THREE.Group;
+  readonly lowerGripSocket: THREE.Object3D;
+  readonly upperGripSocket: THREE.Object3D;
+  readonly bladeEdgeSocket: THREE.Object3D;
+  private readonly hickoryTex: THREE.CanvasTexture;
+
+  constructor(parent: THREE.Object3D, charScale: number) {
+    this.root = new THREE.Group();
+    this.root.name = 'Procedural_SplittingAxe';
+    this.root.visible = false;
+    this.root.scale.setScalar(charScale);
+    parent.add(this.root);
+
+    // Clean stylized hickory grain texture
+    const c = document.createElement('canvas');
+    c.width = c.height = 128;
+    const ctx = c.getContext('2d')!;
+    ctx.fillStyle = '#c89862';
+    ctx.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 14; i++) {
+      const y = (i / 14) * 128;
+      ctx.strokeStyle = i % 3 === 0 ? 'rgba(120, 76, 38, 0.22)' : 'rgba(250, 228, 188, 0.18)';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(128, y + (i % 2 ? 2 : -2));
+      ctx.stroke();
+    }
+    this.hickoryTex = new THREE.CanvasTexture(c);
+    this.hickoryTex.wrapS = this.hickoryTex.wrapT = THREE.RepeatWrapping;
+    this.hickoryTex.colorSpace = THREE.SRGBColorSpace;
+
+    const hickoryMat = new THREE.MeshStandardMaterial({
+      map: this.hickoryTex,
+      roughness: 0.76,
+      metalness: 0.02,
+      flatShading: true,
+    });
+    const leatherMat = new THREE.MeshStandardMaterial({
+      color: 0x6b4128,
+      roughness: 0.86,
+      metalness: 0.02,
+      flatShading: true,
+    });
+    const forgedIronMat = new THREE.MeshStandardMaterial({
+      color: 0x4c5660,
+      roughness: 0.48,
+      metalness: 0.62,
+      flatShading: true,
+    });
+    const honedSteelMat = new THREE.MeshStandardMaterial({
+      color: 0xdce4e9,
+      roughness: 0.30,
+      metalness: 0.72,
+      flatShading: true,
+    });
+
+    const handleLen = 0.58;
+    const segs = 10;
+    const rings = 6;
+    const positions: number[] = [];
+    const uvs: number[] = [];
+    const indices: number[] = [];
+    const profileAt = (u: number) => {
+      const ry =
+        u < 0.08
+          ? lerp(0.022, 0.0155, u / 0.08)
+          : u < 0.72
+            ? lerp(0.0155, 0.0144, (u - 0.08) / 0.64)
+            : lerp(0.0144, 0.0195, (u - 0.72) / 0.28);
+      const rz = ry * 0.74;
+      const cy =
+        Math.sin((u - 0.18) * Math.PI * 1.4) * 0.005 * smoothstep(0.18, 0.82, u) -
+        (1 - smoothstep(0, 0.11, u)) * 0.006;
+      return { x: u * handleLen, cy, ry, rz };
+    };
+    for (let i = 0; i <= segs; i++) {
+      const u = i / segs;
+      const { x, cy, ry, rz } = profileAt(u);
+      for (let j = 0; j <= rings; j++) {
+        const v = j / rings;
+        const a = v * Math.PI * 2;
+        positions.push(x, cy + Math.sin(a) * ry, Math.cos(a) * rz);
+        uvs.push(u * 2.2, v);
+      }
+    }
+    const stride = rings + 1;
+    for (let i = 0; i < segs; i++) {
+      for (let j = 0; j < rings; j++) {
+        const a = i * stride + j;
+        const b = a + 1;
+        const cc = a + stride + 1;
+        const d = a + stride;
+        indices.push(a, d, b, b, d, cc);
+      }
+    }
+    const handleGeo = new THREE.BufferGeometry();
+    handleGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    handleGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    handleGeo.setIndex(indices);
+    handleGeo.computeVertexNormals();
+    const handleMesh = new THREE.Mesh(handleGeo, hickoryMat);
+    handleMesh.castShadow = true;
+    handleMesh.receiveShadow = true;
+    this.root.add(handleMesh);
+
+    const pommel = new THREE.Mesh(new THREE.DodecahedronGeometry(0.021, 0), hickoryMat);
+    pommel.scale.set(0.62, 1.05, 0.78);
+    pommel.position.set(0.002, -0.005, 0);
+    pommel.castShadow = true;
+    this.root.add(pommel);
+
+    const topWedge = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.032, 0.016), leatherMat);
+    topWedge.position.set(handleLen + 0.002, 0.002, 0);
+    this.root.add(topWedge);
+
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0185, 0.0165, 0.062, 6), leatherMat);
+    collar.rotation.z = -Math.PI / 2;
+    collar.scale.set(1, 1, 0.8);
+    collar.position.set(0.452, 0.003, 0);
+    collar.castShadow = true;
+    this.root.add(collar);
+
+    const lowerWrap = new THREE.Mesh(new THREE.CylinderGeometry(0.0168, 0.0176, 0.046, 6), leatherMat);
+    lowerWrap.rotation.z = -Math.PI / 2;
+    lowerWrap.scale.set(1, 1, 0.8);
+    lowerWrap.position.set(0.062, -0.001, 0);
+    this.root.add(lowerWrap);
+
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0.535, 0.002, 0);
+    this.root.add(headGroup);
+
+    const headShape = new THREE.Shape();
+    headShape.moveTo(-0.034, 0.044);
+    headShape.lineTo(0.034, 0.044);
+    headShape.lineTo(0.038, -0.014);
+    headShape.lineTo(0.058, -0.090);
+    headShape.lineTo(0.002, -0.104);
+    headShape.lineTo(-0.052, -0.088);
+    headShape.lineTo(-0.036, -0.014);
+    headShape.closePath();
+
+    const headGeo = new THREE.ExtrudeGeometry(headShape, {
+      depth: 0.030,
+      bevelEnabled: true,
+      bevelThickness: 0.005,
+      bevelSize: 0.0035,
+      bevelSegments: 1,
+      curveSegments: 3,
+    });
+    headGeo.translate(0, 0, -0.015);
+    const hPos = headGeo.attributes.position;
+    for (let i = 0; i < hPos.count; i++) {
+      const vy = hPos.getY(i);
+      const vz = hPos.getZ(i);
+      const taper = clamp(lerp(1.0, 0.16, smoothstep(0.018, -0.096, vy)), 0.16, 1.0);
+      hPos.setZ(i, vz * taper);
+    }
+    headGeo.computeVertexNormals();
+    const headMesh = new THREE.Mesh(headGeo, forgedIronMat);
+    headMesh.castShadow = true;
+    headMesh.receiveShadow = true;
+    headGroup.add(headMesh);
+
+    const edgeShape = new THREE.Shape();
+    edgeShape.moveTo(-0.050, -0.075);
+    edgeShape.lineTo(0.002, -0.088);
+    edgeShape.lineTo(0.056, -0.077);
+    edgeShape.lineTo(0.061, -0.099);
+    edgeShape.lineTo(0.002, -0.114);
+    edgeShape.lineTo(-0.055, -0.097);
+    edgeShape.closePath();
+
+    const edgeGeo = new THREE.ExtrudeGeometry(edgeShape, {
+      depth: 0.0095,
+      bevelEnabled: true,
+      bevelThickness: 0.0014,
+      bevelSize: 0.0008,
+      bevelSegments: 1,
+      curveSegments: 2,
+    });
+    edgeGeo.translate(0, 0, -0.00475);
+    const ePos = edgeGeo.attributes.position;
+    for (let i = 0; i < ePos.count; i++) {
+      const vy = ePos.getY(i);
+      const vz = ePos.getZ(i);
+      const sharp = clamp(lerp(1.0, 0.10, smoothstep(-0.076, -0.110, vy)), 0.10, 1.0);
+      ePos.setZ(i, vz * sharp);
+    }
+    edgeGeo.computeVertexNormals();
+    const edgeMesh = new THREE.Mesh(edgeGeo, honedSteelMat);
+    edgeMesh.castShadow = true;
+    headGroup.add(edgeMesh);
+
+    this.lowerGripSocket = new THREE.Object3D();
+    this.lowerGripSocket.position.set(0.062, 0, 0);
+    this.root.add(this.lowerGripSocket);
+
+    this.upperGripSocket = new THREE.Object3D();
+    this.upperGripSocket.position.set(0.375, 0, 0);
+    this.root.add(this.upperGripSocket);
+
+    this.bladeEdgeSocket = new THREE.Object3D();
+    this.bladeEdgeSocket.position.set(0.535, -0.108, 0);
+    this.root.add(this.bladeEdgeSocket);
+  }
+
+  setUpperGrip(s: number): void {
+    this.upperGripSocket.position.set(clamp(s, 0.118, 0.435), 0, 0);
+  }
+
+  disposeTexture(): void {
+    this.hickoryTex.dispose();
+  }
+}
+
+interface ChopKeyframe {
+  t: number;
+  hold: boolean;
+  hipX: number;
+  hipY: number;
+  hipZ: number;
+  torsoPitch: number;
+  torsoYaw: number;
+  torsoRoll: number;
+  axeX: number;
+  axeY: number;
+  axeZ: number;
+  axePitch: number;
+  axeYaw: number;
+  axeRoll: number;
+  upperGrip: number;
+}
+
+type ChopChannel = Exclude<keyof ChopKeyframe, 't' | 'hold'>;
+
+const CHOP_CHANNELS: readonly ChopChannel[] = [
+  'hipX', 'hipY', 'hipZ',
+  'torsoPitch', 'torsoYaw', 'torsoRoll',
+  'axeX', 'axeY', 'axeZ',
+  'axePitch', 'axeYaw', 'axeRoll', 'upperGrip',
+];
+
+const CHOP_CYCLE_DURATION = 3.90;
+
+const CHOP_KEYFRAMES: readonly ChopKeyframe[] = [
+  { // 0: Diagonal cross-body ready stance — lead hand choked up near axe head
+    t: 0.00, hold: true,
+    hipX: 0.004, hipY: -0.020, hipZ: 0.004,
+    torsoPitch: 0.09, torsoYaw: -0.08, torsoRoll: 0.01,
+    axeX: 0.085, axeY: 0.432, axeZ: -0.165,
+    axePitch: -0.04, axeYaw: -1.24, axeRoll: 0.10, upperGrip: 0.375,
+  },
+  { // 1: Subtle aim settle before loading
+    t: 0.40, hold: false,
+    hipX: 0.006, hipY: -0.024, hipZ: 0.007,
+    torsoPitch: 0.11, torsoYaw: -0.11, torsoRoll: 0.016,
+    axeX: 0.086, axeY: 0.426, axeZ: -0.155,
+    axePitch: -0.02, axeYaw: -1.18, axeRoll: 0.08, upperGrip: 0.375,
+  },
+  { // 2: Anticipation knee-dip & right-hip coil
+    t: 0.78, hold: false,
+    hipX: -0.006, hipY: -0.042, hipZ: 0.020,
+    torsoPitch: 0.14, torsoYaw: -0.24, torsoRoll: 0.036,
+    axeX: 0.072, axeY: 0.406, axeZ: -0.115,
+    axePitch: 0.14, axeYaw: -1.04, axeRoll: 0.02, upperGrip: 0.370,
+  },
+  { // 3: Pass-through mid-hoist outside right cheek
+    t: 1.24, hold: false,
+    hipX: -0.014, hipY: -0.010, hipZ: 0.024,
+    torsoPitch: -0.04, torsoYaw: -0.29, torsoRoll: -0.055,
+    axeX: 0.088, axeY: 0.460, axeZ: -0.050,
+    axePitch: 0.68, axeYaw: -0.90, axeRoll: -0.08, upperGrip: 0.335,
+  },
+  { // 4: High over-right-shoulder apex with left head-tilt dodge
+    t: 1.62, hold: false,
+    hipX: -0.018, hipY: 0.008, hipZ: 0.018,
+    torsoPitch: -0.11, torsoYaw: -0.25, torsoRoll: -0.085,
+    axeX: 0.132, axeY: 0.530, axeZ: 0.105,
+    axePitch: 1.24, axeYaw: -0.58, axeRoll: -0.12, upperGrip: 0.215,
+  },
+  { // 5: Brief heavy apex hang (hips initiate drop first)
+    t: 1.78, hold: true,
+    hipX: -0.010, hipY: -0.008, hipZ: 0.012,
+    torsoPitch: -0.08, torsoYaw: -0.18, torsoRoll: -0.060,
+    axeX: 0.142, axeY: 0.548, axeZ: 0.095,
+    axePitch: 1.30, axeYaw: -0.44, axeRoll: -0.10, upperGrip: 0.205,
+  },
+  { // 6: Unbroken ballistic downswing -> cleave impact (lead hand slid to pommel!)
+    t: 2.07, hold: true,
+    hipX: 0.044, hipY: -0.068, hipZ: -0.006,
+    torsoPitch: 0.36, torsoYaw: 0.06, torsoRoll: -0.010,
+    axeX: 0.158, axeY: 0.424, axeZ: 0.000,
+    axePitch: -0.09, axeYaw: 0.00, axeRoll: 0.00, upperGrip: 0.130,
+  },
+  { // 7: Brief grounded follow-through absorption hold
+    t: 2.44, hold: true,
+    hipX: 0.036, hipY: -0.058, hipZ: -0.004,
+    torsoPitch: 0.30, torsoYaw: 0.04, torsoRoll: -0.008,
+    axeX: 0.158, axeY: 0.428, axeZ: 0.000,
+    axePitch: -0.08, axeYaw: 0.00, axeRoll: 0.00, upperGrip: 0.136,
+  },
+  { // 8: Pass-through recovery sweep (front hand slides back up shaft)
+    t: 2.98, hold: false,
+    hipX: 0.012, hipY: -0.028, hipZ: 0.004,
+    torsoPitch: 0.13, torsoYaw: -0.05, torsoRoll: 0.006,
+    axeX: 0.120, axeY: 0.448, axeZ: -0.072,
+    axePitch: -0.02, axeYaw: -0.78, axeRoll: 0.08, upperGrip: 0.275,
+  },
+  { // 9: Relaxed settle back into diagonal ready stance
+    t: 3.50, hold: false,
+    hipX: 0.004, hipY: -0.020, hipZ: 0.005,
+    torsoPitch: 0.09, torsoYaw: -0.08, torsoRoll: 0.011,
+    axeX: 0.088, axeY: 0.433, axeZ: -0.158,
+    axePitch: -0.04, axeYaw: -1.21, axeRoll: 0.10, upperGrip: 0.372,
+  },
+  { // 10: Seamless loop closure back to Keyframe 0
+    t: 3.90, hold: true,
+    hipX: 0.004, hipY: -0.020, hipZ: 0.004,
+    torsoPitch: 0.09, torsoYaw: -0.08, torsoRoll: 0.01,
+    axeX: 0.085, axeY: 0.432, axeZ: -0.165,
+    axePitch: -0.04, axeYaw: -1.24, axeRoll: 0.10, upperGrip: 0.375,
+  },
+];
+
+const CHOP_TANGENTS: Array<Record<ChopChannel, number>> = (() => {
+  const n = CHOP_KEYFRAMES.length;
+  const out = Array.from({ length: n }, () => ({} as Record<ChopChannel, number>));
+  for (const ch of CHOP_CHANNELS) {
+    for (let i = 0; i < n; i++) {
+      if (CHOP_KEYFRAMES[i].hold || i === 0 || i === n - 1) {
+        out[i][ch] = 0;
+        continue;
+      }
+      const dtPrev = Math.max(1e-4, CHOP_KEYFRAMES[i].t - CHOP_KEYFRAMES[i - 1].t);
+      const dtNext = Math.max(1e-4, CHOP_KEYFRAMES[i + 1].t - CHOP_KEYFRAMES[i].t);
+      const sPrev = (CHOP_KEYFRAMES[i][ch] - CHOP_KEYFRAMES[i - 1][ch]) / dtPrev;
+      const sNext = (CHOP_KEYFRAMES[i + 1][ch] - CHOP_KEYFRAMES[i][ch]) / dtNext;
+      if (sPrev * sNext <= 0) {
+        out[i][ch] = 0;
+      } else {
+        const w1 = 2 * dtNext + dtPrev;
+        const w2 = dtNext + 2 * dtPrev;
+        out[i][ch] = (w1 + w2) / (w1 / sPrev + w2 / sNext);
+      }
+    }
+  }
+  return out;
+})();
+
+function sampleChopPose(t: number): Record<ChopChannel, number> {
+  const aSwing = CHOP_KEYFRAMES[5];
+  const bSwing = CHOP_KEYFRAMES[6];
+  if (t >= aSwing.t && t <= bSwing.t) {
+    const raw = clamp((t - aSwing.t) / (bSwing.t - aSwing.t), 0, 1);
+    const w = Math.pow(raw, 2.05);
+    const arcBow = Math.sin(w * Math.PI);
+    const out = {} as Record<ChopChannel, number>;
+    for (const ch of CHOP_CHANNELS) {
+      out[ch] = lerp(aSwing[ch], bSwing[ch], w);
+    }
+    const slideU = smootherstep(0.05, 0.86, raw);
+    out.upperGrip = lerp(aSwing.upperGrip, bSwing.upperGrip, slideU);
+    out.axeX += arcBow * 0.052;
+    out.axeY += arcBow * 0.088;
+    return out;
+  }
+
+  for (let i = 0; i < CHOP_KEYFRAMES.length - 1; i++) {
+    const a = CHOP_KEYFRAMES[i];
+    const b = CHOP_KEYFRAMES[i + 1];
+    if (t <= b.t || i === CHOP_KEYFRAMES.length - 2) {
+      const dtSeg = Math.max(1e-5, b.t - a.t);
+      const u = clamp((t - a.t) / dtSeg, 0, 1);
+      const u2 = u * u;
+      const u3 = u2 * u;
+      const h00 = 2 * u3 - 3 * u2 + 1;
+      const h10 = u3 - 2 * u2 + u;
+      const h01 = -2 * u3 + 3 * u2;
+      const h11 = u3 - u2;
+      const tA = CHOP_TANGENTS[i];
+      const tB = CHOP_TANGENTS[i + 1];
+      const out = {} as Record<ChopChannel, number>;
+      for (const ch of CHOP_CHANNELS) {
+        out[ch] = h00 * a[ch] + h10 * dtSeg * tA[ch] + h01 * b[ch] + h11 * dtSeg * tB[ch];
+      }
+      return out;
+    }
+  }
+  const fallback = {} as Record<ChopChannel, number>;
+  for (const ch of CHOP_CHANNELS) fallback[ch] = CHOP_KEYFRAMES[0][ch];
+  return fallback;
+}
+
 const BONE_NAMES = [
   'Root', 'Hip', 'Pelvis',
   'Waist', 'Spine01', 'Spine02',
@@ -550,7 +957,7 @@ const BONE_NAMES = [
   'WhaleTail_01', 'WhaleTail_02', 'WhaleTail_03', 'WhaleTail_04',
 ] as const;
 
-export type EverydayActivityMode = 'watchFish' | 'feedFish' | 'fishingIdle' | 'catchFish' | 'carryBasin' | 'swing';
+export type EverydayActivityMode = 'watchFish' | 'feedFish' | 'fishingIdle' | 'catchFish' | 'carryBasin' | 'swing' | 'phoneBed' | 'chopWood';
 
 /**
  * Reusable procedural character animation engine for Whale.glb covering 6 everyday activities:
@@ -580,6 +987,7 @@ export class PondAndSwingMotion {
   private readonly foodBowl: FoodBowlProp;
   private readonly fishingRod: FishingRodProp;
   private readonly fishBasin: FishBasinProp;
+  private readonly woodAxe: SplittingAxeProp;
 
   // Living base state
   private blinkTimer = 1.6;
@@ -621,6 +1029,13 @@ export class PondAndSwingMotion {
   private sloshPitch = 0;
   private sloshRoll = 0;
 
+  // Chop Wood state
+  private chopLastCycle = -1;
+  private chopSplitThisCycle = false;
+  private chopPlacedLogThisCycle = false;
+  private chopLastElapsed = -1;
+  chopCyclePhase = 0;
+
   constructor(
     modelRoot: THREE.Object3D,
     rigNode: THREE.Object3D,
@@ -659,6 +1074,7 @@ export class PondAndSwingMotion {
     this.foodBowl = new FoodBowlProp(worldParent, charScale);
     this.fishingRod = new FishingRodProp(worldParent, charScale);
     this.fishBasin = new FishBasinProp(worldParent, charScale);
+    this.woodAxe = new SplittingAxeProp(worldParent, charScale);
   }
 
   get isActive(): boolean {
@@ -678,6 +1094,7 @@ export class PondAndSwingMotion {
     this.fishingRod.caughtFish.group.visible = false;
     this.fishingRod.clearDroplets();
     this.fishBasin.root.visible = false;
+    this.woodAxe.root.visible = false;
   }
 
   private beginMode(mode: EverydayActivityMode): number {
@@ -709,6 +1126,11 @@ export class PondAndSwingMotion {
         this.basinVel = 0;
         this.sloshPitch = 0;
         this.sloshRoll = 0;
+      } else if (mode === 'chopWood') {
+        this.chopLastCycle = -1;
+        this.chopSplitThisCycle = false;
+        this.chopPlacedLogThisCycle = false;
+        this.chopLastElapsed = -1;
       }
     }
 
@@ -716,6 +1138,7 @@ export class PondAndSwingMotion {
     this.fishingRod.root.visible = mode === 'fishingIdle' || mode === 'catchFish';
     if (mode !== 'catchFish') this.fishingRod.caughtFish.group.visible = false;
     this.fishBasin.root.visible = mode === 'carryBasin';
+    this.woodAxe.root.visible = mode === 'chopWood';
     return dt;
   }
 
@@ -949,7 +1372,8 @@ export class PondAndSwingMotion {
     ankleTargetWorld: THREE.Vector3,
     kneePoleWorld: THREE.Vector3,
     footForwardWorld: THREE.Vector3 | null = null,
-    toePitch = 0
+    toePitch = 0,
+    footUpWorld: THREE.Vector3 = UP
   ): void {
     const thigh = this.bones[`${side}_Thigh`];
     const calf = this.bones[`${side}_Calf`];
@@ -966,7 +1390,7 @@ export class PondAndSwingMotion {
       applyWorldDeltaRotation(foot, align);
 
       const curFootUp = new THREE.Vector3(0, 0, 1).applyQuaternion(foot.getWorldQuaternion(new THREE.Quaternion()));
-      const desiredUp = UP.clone().projectOnPlane(desiredFwd);
+      const desiredUp = footUpWorld.clone().projectOnPlane(desiredFwd);
       if (desiredUp.lengthSq() > 1e-6) {
         desiredUp.normalize();
         const curUpProj = curFootUp.clone().projectOnPlane(desiredFwd);
@@ -1902,9 +2326,603 @@ export class PondAndSwingMotion {
     this.finishBlend(dt);
   }
 
+  /**
+   * 7. PHONE ON BED — Lying comfortably on her stomach on the made bed quilt,
+   * upper body gently propped on both elbows resting on the mattress, both hands
+   * cradling the phone in front of her face, eyes focused on the screen with
+   * natural blinking and gentle breathing, knees bent on the bed with raised feet
+   * swinging lazily and asynchronously in the air.
+   */
+  updatePhoneBed(
+    phase: 'lie' | 'phone' | 'rise',
+    elapsed: number,
+    progress: number,
+    phaseDuration: number,
+    mattressY: number,
+    lidClosure: { value: number }
+  ): PhoneWorldPose {
+    const dt = this.beginMode('phoneBed');
+    this.resetToRestPose();
+
+    const s = this.charScale;
+    const fwd = this.getForward(new THREE.Vector3());
+    const right = this.getRight(new THREE.Vector3());
+
+    // Smooth entry/exit pose weight (C1-continuous across lie -> phone -> rise)
+    // Delay prone pitch slightly during 'lie' so she hops cleanly over the mattress edge before lying down!
+    const poseWeight =
+      phase === 'phone'
+        ? 1.0
+        : phase === 'lie'
+          ? smootherstep(0.20, 0.96, progress)
+          : 1.0 - smootherstep(0.04, 0.80, progress);
+
+    // Gentle living rhythm ramps in smoothly once settled on the bed and calms before rising
+    const settleIn = phase === 'phone' ? smoothstep(0, 0.55, elapsed) : 0;
+    const settleOut =
+      phase === 'phone' && phaseDuration > 1.2
+        ? 1 - smoothstep(Math.max(0.6, phaseDuration - 0.55), phaseDuration, elapsed)
+        : 1;
+    const liveAmt = phase === 'phone' ? settleIn * settleOut : 0;
+
+    // Gentle asymmetric breathing (soft inhale, relaxed exhale)
+    const breath = this.breathWave(elapsed, 4.15);
+    const breathShift = (breath - 0.35) * liveAmt;
+
+    // 1. Place pelvis resting comfortably flush on the mattress (belly down)
+    // Lowered so the belly/coat lies cleanly on the quilt and shoulders stay within true upperArm reach of mattress!
+    const hipRestWorldY = this.bones.Hip
+      ? this.bones.Hip.getWorldPosition(new THREE.Vector3()).y
+      : mattressY + this.hipRestY * s;
+    const targetPelvisWorldY = mattressY + 0.088 * s + 0.0020 * s * breathShift;
+    const hipDropRig = ((targetPelvisWorldY - hipRestWorldY) / s) * poseWeight;
+    const hipBackRig = -0.04 * poseWeight;
+    this.offsetHipLocal(hipBackRig, hipDropRig, 0);
+
+    // Subtle relaxed lateral settle in the hips as the feet swing asynchronously
+    const hipMicroRoll = Math.sin(elapsed * 0.68) * 0.016 * liveAmt;
+
+    // Prone belly-down pelvis pitch (~86 deg forward) + gentle relaxed upper-body raise (~26 deg lifted)
+    // Keeps shoulders at ~0.074m above mattress so chibi upper arms (0.060-0.065m) plant elbows firmly on the bed!
+    this.rotateBone('Pelvis', 1.50 * poseWeight, 0, hipMicroRoll);
+    this.rotateBone('Waist', (-0.09 - 0.012 * breathShift) * poseWeight, 0, -hipMicroRoll * 0.45);
+    this.rotateBone('Spine01', (-0.14 - 0.018 * breathShift) * poseWeight, 0, -hipMicroRoll * 0.35);
+    this.rotateBone('Spine02', (-0.16 - 0.022 * breathShift) * poseWeight, 0, -hipMicroRoll * 0.25);
+
+    // Gently protract clavicles slightly forward & downward so shoulders sit comfortably over grounded elbows
+    this.rotateBone('L_Clavicle', 0.14 * poseWeight, -0.18 * poseWeight, (-0.12 - 0.018 * breath * liveAmt) * poseWeight);
+    this.rotateBone('R_Clavicle', 0.14 * poseWeight, 0.18 * poseWeight, (0.12 + 0.018 * breath * liveAmt) * poseWeight);
+
+    this.rig.updateMatrixWorld(true);
+
+    // 2. Grounded-elbow arm placement & believable phone position cleanly in front of her face
+    const lUpper = this.bones.L_Upperarm;
+    const lFore = this.bones.L_Forearm;
+    const lHand = this.bones.L_Hand;
+    const rUpper = this.bones.R_Upperarm;
+    const rFore = this.bones.R_Forearm;
+    const rHand = this.bones.R_Hand;
+
+    const phonePos = new THREE.Vector3();
+    const phoneQuat = new THREE.Quaternion();
+    let phoneVisible = false;
+
+    if (lUpper && lFore && lHand && rUpper && rFore && rHand) {
+      const lSh = lUpper.getWorldPosition(new THREE.Vector3());
+      const rSh = rUpper.getWorldPosition(new THREE.Vector3());
+      const shMid = lSh.clone().add(rSh).multiplyScalar(0.5);
+
+      const lUpperLen = lFore.getWorldPosition(new THREE.Vector3()).distanceTo(lSh);
+      const lForeLen = lHand.getWorldPosition(new THREE.Vector3()).distanceTo(lFore.getWorldPosition(new THREE.Vector3()));
+      const rUpperLen = rFore.getWorldPosition(new THREE.Vector3()).distanceTo(rSh);
+      const rForeLen = rHand.getWorldPosition(new THREE.Vector3()).distanceTo(rFore.getWorldPosition(new THREE.Vector3()));
+
+      // Elbow resting height: sleeve outer radius (~0.044 * s ≈ 2.2cm) directly flush on mattressY
+      const elbowRestY = mattressY + 0.044 * s;
+
+      // Place each elbow squarely on the mattress plane ahead of and slightly outside the shoulder
+      const computeGroundedElbow = (sh: THREE.Vector3, upperLen: number, sideSign: number): THREE.Vector3 => {
+        const dy = clamp(sh.y - elbowRestY, 0.008 * s, upperLen * 0.90);
+        const horiz = Math.sqrt(Math.max(1e-6, upperLen * upperLen - dy * dy));
+        // Reach mostly forward (+fwd) and slightly outward so elbows rest naturally ahead of chest
+        const dirH = fwd
+          .clone()
+          .multiplyScalar(0.95)
+          .addScaledVector(right, sideSign * 0.31)
+          .normalize();
+        return new THREE.Vector3(
+          sh.x + dirH.x * horiz,
+          sh.y - dy,
+          sh.z + dirH.z * horiz
+        );
+      };
+
+      const lElbow = computeGroundedElbow(lSh, lUpperLen, -1);
+      const rElbow = computeGroundedElbow(rSh, rUpperLen, 1);
+      const elbowMid = lElbow.clone().add(rElbow).multiplyScalar(0.5);
+
+      // Angle forearms FORWARD and gently UPWARD (~36 deg above mattress) so the portrait phone sits
+      // cleanly IN FRONT OF her face with comfortable viewing distance and zero chin/hand clipping
+      const avgForeLen = (lForeLen + rForeLen) * 0.5;
+      const handReach = avgForeLen + 0.042 * s;
+      phonePos
+        .copy(elbowMid)
+        .addScaledVector(fwd, handReach * 0.86)
+        .addScaledVector(UP, handReach * 0.50 + 0.015 * s);
+      // Keep bottom of portrait phone comfortably clear of the mattress surface
+      phonePos.y = Math.max(phonePos.y, mattressY + 0.140 * s);
+
+      // Orient phone in portrait tilted comfortably toward her eyes (local +Y = screen normal, +X = top, +Z = right edge)
+      const approxEyePos = shMid
+        .clone()
+        .addScaledVector(fwd, 0.045 * s)
+        .addScaledVector(UP, 0.175 * s);
+      const screenNormal = approxEyePos.clone().sub(phonePos).normalize();
+      const idealNormal = fwd.clone().multiplyScalar(-0.74).addScaledVector(UP, 0.67).normalize();
+      screenNormal.lerp(idealNormal, 0.45).normalize();
+
+      const phoneRight = right.clone().projectOnPlane(screenNormal).normalize();
+      const phoneTop = new THREE.Vector3().crossVectors(screenNormal, phoneRight).normalize();
+      phoneQuat.setFromRotationMatrix(new THREE.Matrix4().makeBasis(phoneTop, screenNormal, phoneRight));
+
+      // Both hands cradle the lower-left and lower-right outer rims of the portrait phone cleanly:
+      // phone width = 0.029m (half = 0.0145m), length = 0.046m (half = 0.023m).
+      // Placing palms at +/-0.0205m, lower edge (-0.013m), and slightly behind (-0.008m) keeps fingers
+      // wrapping gently outside the casing with ZERO finger-phone clipping while leaving the upper screen clearly visible!
+      const halfGripW = 0.0205;
+      const gripDown = -0.013;
+      const gripBack = -0.008;
+
+      const solveGroundedArm = (
+        side: 'L' | 'R',
+        upper: THREE.Object3D,
+        fore: THREE.Object3D,
+        hand: THREE.Object3D,
+        sh: THREE.Vector3,
+        elbowTarget: THREE.Vector3,
+        foreLen: number,
+        sideSign: number
+      ) => {
+        const gripWorld = phonePos
+          .clone()
+          .addScaledVector(phoneRight, sideSign * halfGripW)
+          .addScaledVector(phoneTop, gripDown)
+          .addScaledVector(screenNormal, gripBack);
+
+        const foreDir = gripWorld.clone().sub(elbowTarget);
+        const rawForeDist = foreDir.length();
+        if (rawForeDist > 1e-5) foreDir.divideScalar(rawForeDist);
+        else foreDir.copy(fwd);
+
+        // Fingers align cleanly upward-forward along the outer side edge (never poking inward into the phone!)
+        const handAim = foreDir
+          .clone()
+          .multiplyScalar(0.55)
+          .addScaledVector(phoneTop, 0.45)
+          .addScaledVector(phoneRight, sideSign * 0.06)
+          .normalize();
+
+        const palmOff = 0.036 * s;
+        const desiredWrist = gripWorld.clone().addScaledVector(handAim, -palmOff);
+        const toWrist = desiredWrist.sub(elbowTarget);
+        const wristDist = toWrist.length();
+        if (wristDist > 1e-5) {
+          toWrist.multiplyScalar(foreLen / wristDist);
+        }
+        const exactWrist = elbowTarget.clone().add(toWrist);
+
+        if (poseWeight < 0.999) {
+          // Blend from a natural relaxed arms-at-sides standing pose (never raw T-pose) into grounded-elbow grip
+          const standElbow = sh
+            .clone()
+            .addScaledVector(UP, -0.052 * s)
+            .addScaledVector(right, sideSign * 0.018 * s)
+            .addScaledVector(fwd, 0.008 * s);
+          const standWrist = standElbow
+            .clone()
+            .addScaledVector(UP, -0.048 * s)
+            .addScaledVector(fwd, 0.022 * s)
+            .addScaledVector(right, sideSign * 0.006 * s);
+          const blendedElbow = standElbow.lerp(elbowTarget, poseWeight);
+          const blendedWrist = standWrist.lerp(exactWrist, poseWeight);
+          const pole = blendedElbow.clone().sub(sh).addScaledVector(UP, -0.35);
+          this.solveTwoBoneIK(upper, fore, hand, blendedWrist, pole, 0.995);
+        } else {
+          const curUpper = fore.getWorldPosition(new THREE.Vector3()).sub(sh).normalize();
+          const wantUpper = elbowTarget.clone().sub(sh).normalize();
+          applyWorldDeltaRotation(upper, new THREE.Quaternion().setFromUnitVectors(curUpper, wantUpper));
+
+          const liveElbow = fore.getWorldPosition(new THREE.Vector3());
+          const curLower = hand.getWorldPosition(new THREE.Vector3()).sub(liveElbow).normalize();
+          const wantLower = exactWrist.clone().sub(liveElbow).normalize();
+          applyWorldDeltaRotation(fore, new THREE.Quaternion().setFromUnitVectors(curLower, wantLower));
+        }
+
+        const curAxis = HAND_AXIS.clone().applyQuaternion(hand.getWorldQuaternion(new THREE.Quaternion()));
+        const turn = new THREE.Quaternion().setFromUnitVectors(curAxis, handAim);
+        applyWorldDeltaRotation(hand, new THREE.Quaternion().slerp(turn, 0.90 * poseWeight));
+
+        const hQuat = hand.getWorldQuaternion(new THREE.Quaternion());
+        const fingerAxis = HAND_AXIS.clone().applyQuaternion(hQuat).normalize();
+        const curPalm = new THREE.Vector3(0, 0, -1).applyQuaternion(hQuat).projectOnPlane(fingerAxis);
+        const wantPalm = phoneRight
+          .clone()
+          .multiplyScalar(-sideSign * 0.88)
+          .addScaledVector(screenNormal, 0.48)
+          .projectOnPlane(fingerAxis);
+        if (curPalm.lengthSq() > 1e-6 && wantPalm.lengthSq() > 1e-6) {
+          curPalm.normalize();
+          wantPalm.normalize();
+          const dot = clamp(curPalm.dot(wantPalm), -1, 1);
+          const cross = new THREE.Vector3().crossVectors(curPalm, wantPalm);
+          const twist = Math.atan2(cross.dot(fingerAxis), dot) * poseWeight;
+          applyWorldDeltaRotation(hand, new THREE.Quaternion().setFromAxisAngle(fingerAxis, twist));
+          const twistBone = this.bones[`${side}_ForearmTwist01`];
+          if (twistBone) {
+            const fAxis = HAND_AXIS.clone().applyQuaternion(fore.getWorldQuaternion(new THREE.Quaternion())).normalize();
+            applyWorldDeltaRotation(twistBone, new THREE.Quaternion().setFromAxisAngle(fAxis, twist * 0.45));
+          }
+        }
+      };
+
+      solveGroundedArm('L', lUpper, lFore, lHand, lSh, lElbow, lForeLen, -1);
+      solveGroundedArm('R', rUpper, rFore, rHand, rSh, rElbow, rForeLen, 1);
+
+      // Anchor phone center directly between both live palms so grip is 100% locked with zero gap or clipping
+      this.rig.updateMatrixWorld(true);
+      const lPalmW = lHand.localToWorld(new THREE.Vector3(0, 0.036, 0));
+      const rPalmW = rHand.localToWorld(new THREE.Vector3(0, 0.036, 0));
+      const palmMid = lPalmW.add(rPalmW).multiplyScalar(0.5);
+      phonePos
+        .copy(palmMid)
+        .addScaledVector(phoneTop, -gripDown)
+        .addScaledVector(screenNormal, -gripBack);
+
+      const phoneShow =
+        phase === 'phone'
+          ? 1
+          : phase === 'lie'
+            ? smoothstep(0.62, 0.92, progress)
+            : 1 - smoothstep(0.08, 0.38, progress);
+      phoneVisible = phoneShow > 0.15;
+    }
+
+    // 3. Head & Eyes lifted comfortably looking straight at the phone screen + natural blinking
+    // Lift neck/head cleanly above the mattress so chibi head stays clear of arms/phone and eyes focus on screen
+    const baseNeckLift = -0.96 * poseWeight;
+    this.rotateBone('NeckTwist01', baseNeckLift * 0.38, 0, 0);
+    this.rotateBone('NeckTwist02', baseNeckLift * 0.34, 0, 0);
+    this.rotateBone('Head', baseNeckLift * 0.28, 0, 0);
+
+    if (poseWeight > 0.25) {
+      const look = this.computeLookAngles(phonePos, 0.26, 0.42, 0.34);
+      const gentleTilt = (Math.sin(elapsed * 0.52) * 0.042 + Math.sin(elapsed * 0.23 + 1.1) * 0.020) * liveAmt;
+      const gentleNod = Math.sin(elapsed * 0.85 + 0.5) * 0.016 * liveAmt;
+      const gentleYaw = Math.sin(elapsed * 0.39 - 0.7) * 0.022 * liveAmt;
+      this.applySmoothGaze(
+        dt,
+        (look.pitch + gentleNod) * poseWeight,
+        (look.yaw + gentleYaw) * poseWeight,
+        gentleTilt,
+        5.5,
+        0.0
+      );
+    }
+
+    lidClosure.value = phase === 'phone' ? this.updateBlink(dt) : 0;
+
+    // 4. Bent knees resting cleanly on mattress + raised lower legs & feet gently swinging asynchronously!
+    this.rig.updateMatrixWorld(true);
+    const kneeRestY = mattressY + 0.056 * s;
+
+    // Relaxed, slightly irregular, asynchronous foot-swinging rhythm (seamless continuous waves)
+    const swingL =
+      liveAmt *
+      (0.35 * Math.sin(elapsed * 1.48) +
+        0.10 * Math.sin(elapsed * 2.96 + 0.75) +
+        0.07 * Math.sin(elapsed * 0.61 - 0.4));
+    const swingR =
+      liveAmt *
+      (0.33 * Math.sin(elapsed * 1.37 + 2.25) +
+        0.09 * Math.sin(elapsed * 2.74 - 0.55) +
+        0.07 * Math.sin(elapsed * 0.53 + 1.3));
+
+    const velL =
+      liveAmt *
+      (0.35 * 1.48 * Math.cos(elapsed * 1.48) + 0.10 * 2.96 * Math.cos(elapsed * 2.96 + 0.75));
+    const velR =
+      liveAmt *
+      (0.33 * 1.37 * Math.cos(elapsed * 1.37 + 2.25) + 0.09 * 2.74 * Math.cos(elapsed * 2.74 - 0.55));
+
+    const solveProneLeg = (side: 'L' | 'R', sideSign: number, swingAngle: number, swingVel: number) => {
+      const thigh = this.bones[`${side}_Thigh`];
+      const calf = this.bones[`${side}_Calf`];
+      const foot = this.bones[`${side}_Foot`];
+      if (!thigh || !calf || !foot) return;
+
+      const hipPos = thigh.getWorldPosition(new THREE.Vector3());
+      const curKnee = calf.getWorldPosition(new THREE.Vector3());
+      const curAnkle = foot.getWorldPosition(new THREE.Vector3());
+      const thighLen = curKnee.distanceTo(hipPos);
+      const calfLen = curAnkle.distanceTo(curKnee);
+
+      // Pin knee comfortably level on the mattress behind the hip (relaxed slight outward splay)
+      const dy = clamp(hipPos.y - kneeRestY, -thighLen * 0.35, thighLen * 0.75);
+      const horiz = Math.sqrt(Math.max(1e-6, thighLen * thighLen - dy * dy));
+      const thighDirH = fwd
+        .clone()
+        .multiplyScalar(-0.985)
+        .addScaledVector(right, sideSign * 0.17)
+        .normalize();
+      const targetKnee = new THREE.Vector3(
+        hipPos.x + thighDirH.x * horiz,
+        hipPos.y - dy,
+        hipPos.z + thighDirH.z * horiz
+      );
+
+      // Comfortable open-to-vertical knee bend (~70 deg base, swinging lazily between ~44 deg and ~87 deg)
+      // Keeps raised boots clearly visible in the air behind her hair with ZERO hair-boot clipping!
+      const baseTheta = 1.21 + (sideSign > 0 ? 0.05 : -0.05);
+      const theta = clamp(baseTheta + swingAngle, 0.72, 1.52);
+
+      const latDrift = sideSign * (0.11 + 0.04 * Math.sin(elapsed * 0.78 + sideSign));
+      const calfDir = fwd
+        .clone()
+        .multiplyScalar(-Math.cos(theta))
+        .addScaledVector(UP, Math.sin(theta))
+        .addScaledVector(right, latDrift)
+        .normalize();
+      const targetAnkle = targetKnee.clone().addScaledVector(calfDir, calfLen);
+
+      const ankleGoal = curAnkle.clone().lerp(targetAnkle, poseWeight);
+      const standingPole = fwd.clone().addScaledVector(right, sideSign * 0.12).normalize();
+      const pronePole = UP.clone().multiplyScalar(-0.96).addScaledVector(right, sideSign * 0.18).normalize();
+      const kneePole = standingPole.lerp(pronePole, poseWeight).normalize();
+
+      const shinFront = UP.clone()
+        .multiplyScalar(-Math.cos(theta))
+        .addScaledVector(fwd, -Math.sin(theta))
+        .normalize();
+      const plantar = clamp(0.54 - swingVel * 0.11, 0.30, 0.82);
+      const proneFootFwd = shinFront
+        .clone()
+        .multiplyScalar(Math.cos(plantar))
+        .addScaledVector(calfDir, Math.sin(plantar))
+        .addScaledVector(right, sideSign * 0.08)
+        .normalize();
+      const proneFootUp = calfDir
+        .clone()
+        .multiplyScalar(-Math.cos(plantar))
+        .addScaledVector(shinFront, Math.sin(plantar))
+        .normalize();
+
+      const footFwd = fwd.clone().lerp(proneFootFwd, poseWeight).normalize();
+      const footUp = UP.clone().lerp(proneFootUp, poseWeight).normalize();
+
+      this.solveLeg(side, ankleGoal, kneePole, footFwd, 0.08 * poseWeight, footUp);
+    };
+
+    solveProneLeg('L', -1, swingL, velL);
+    solveProneLeg('R', 1, swingR, velR);
+
+    // 5. Whale tail arches gently UP above the swinging boots with a lazy, content sway (zero boot/hair clipping!)
+    const tailBones = ['WhaleTail_01', 'WhaleTail_02', 'WhaleTail_03', 'WhaleTail_04'];
+    const pitchLift = [0.24, 0.14, 0.06, 0.0];
+    const yawRest = [0.18, 0.12, 0.08, 0.04];
+    const wagWeights = [0.16, 0.28, 0.42, 0.56];
+    for (let i = 0; i < tailBones.length; i++) {
+      const wave = Math.sin(elapsed * 1.15 - i * 0.55) * 0.11 * liveAmt;
+      this.rotateBone(
+        tailBones[i],
+        (pitchLift[i] + Math.cos(elapsed * 0.82 - i * 0.4) * 0.03 * liveAmt) * poseWeight,
+        (yawRest[i] + wave * wagWeights[i]) * poseWeight,
+        wave * 0.25 * wagWeights[i] * poseWeight
+      );
+    }
+
+    this.finishBlend(dt);
+    return { position: phonePos, quaternion: phoneQuat, visible: phoneVisible };
+  }
+
+  /**
+   * 8. Wood Chopping — C1-continuous chopping cycle with choked-up lead hand -> pommel slide grip,
+   * left head-tilt dodge ("歪头避一避"), staggered athletic stance, and live wood splitting!
+   */
+  updateChopWood(
+    elapsed: number,
+    anchorPos: THREE.Vector3,
+    anchorFwd: THREE.Vector3,
+    chopBridge: ChopStationBridge | null,
+    lidClosure: { value: number }
+  ): void {
+    const dt = this.beginMode('chopWood');
+    this.resetToRestPose();
+
+    const safeElapsed = Math.max(0, elapsed);
+    // Handle rehearsal loop wraps cleanly
+    if (this.chopLastElapsed >= 0 && safeElapsed + 0.25 < this.chopLastElapsed) {
+      this.chopLastCycle = -1;
+      this.chopSplitThisCycle = false;
+      this.chopPlacedLogThisCycle = false;
+      chopBridge?.clearTransient();
+    }
+    this.chopLastElapsed = safeElapsed;
+
+    const cycleIndex = Math.floor(safeElapsed / CHOP_CYCLE_DURATION);
+    const t = safeElapsed - cycleIndex * CHOP_CYCLE_DURATION;
+    this.chopCyclePhase = t;
+
+    if (cycleIndex !== this.chopLastCycle) {
+      this.chopLastCycle = cycleIndex;
+      this.chopSplitThisCycle = false;
+      this.chopPlacedLogThisCycle = false;
+      if (cycleIndex === 0) {
+        chopBridge?.resetForCycle(false);
+      }
+    }
+
+    if (!this.chopSplitThisCycle && t >= 2.05) {
+      this.chopSplitThisCycle = true;
+      chopBridge?.triggerSplit(cycleIndex);
+    }
+    if (!this.chopPlacedLogThisCycle && t >= 3.16) {
+      this.chopPlacedLogThisCycle = true;
+      chopBridge?.resetForCycle(true);
+    }
+
+    const p = sampleChopPose(t);
+    const varA = Math.sin(cycleIndex * 2.13 + 0.4);
+    const varB = Math.cos(cycleIndex * 1.47 + 0.9);
+    const windupWindow = pulse(t, 0.72, 0.45, 0.50, 0.35);
+
+    let impactVib = 0;
+    let impactSquash = 0;
+    if (t >= 2.065 && t < 2.40) {
+      const it = t - 2.065;
+      impactVib = Math.sin(it * 56) * Math.exp(-it * 15);
+      impactSquash = Math.sin(it * 20) * Math.exp(-it * 11);
+    }
+
+    const breathLift =
+      pulse(t, 0.50, 0.90, 0.30, 0.34) * 0.88 +
+      this.breathWave(safeElapsed, 3.6) * 0.24 * (1 - pulse(t, 1.75, 0.14, 0.55, 0.32));
+
+    const hipY = p.hipY - Math.max(0, impactSquash) * 0.009 + breathLift * 0.004;
+    this.offsetHipLocal(p.hipX, hipY, p.hipZ + varA * 0.005 * windupWindow);
+
+    const downWhip = pulse(t, 1.76, 0.14, 0.12, 0.16);
+    const totalPitch = p.torsoPitch + Math.max(0, impactSquash) * 0.034 - breathLift * 0.024;
+    const totalYaw = p.torsoYaw + varB * 0.025 * windupWindow;
+
+    this.rotateBone('Pelvis', totalPitch * 0.23 + downWhip * 0.04, totalYaw * 0.25, p.torsoRoll * 0.34);
+    this.rotateBone('Waist', totalPitch * 0.25 + downWhip * 0.02, totalYaw * 0.25, p.torsoRoll * 0.28);
+    this.rotateBone('Spine01', totalPitch * 0.26 - downWhip * 0.02, totalYaw * 0.25, p.torsoRoll * 0.22);
+    this.rotateBone('Spine02', totalPitch * 0.26 - downWhip * 0.04, totalYaw * 0.25, p.torsoRoll * 0.16);
+
+    const raiseLift = smoothstep(0.95, 1.62, t) * (1 - smoothstep(1.86, 2.04, t));
+    const impactHunch = pulse(t, 2.02, 0.05, 0.14, 0.28);
+    this.rotateBone('L_Clavicle', impactHunch * 0.075, 0, -(breathLift * 0.024 + raiseLift * 0.095 + impactHunch * 0.04));
+    this.rotateBone('R_Clavicle', impactHunch * 0.075, 0, breathLift * 0.024 + raiseLift * 0.095 + impactHunch * 0.04);
+
+    const baseBlink = this.updateBlink(dt);
+    const strikeBlink = pulse(t, 2.03, 0.028, 0.026, 0.075) * 0.78;
+    lidClosure.value = Math.max(baseBlink, strikeBlink);
+
+    // Position the low-poly splitting axe in character-local space (+X shaft, -Y blade)
+    const axe = this.woodAxe;
+    const axePitch = p.axePitch + impactVib * 0.026;
+    const axePosWorld = this.localPointToWorld(
+      p.axeX,
+      p.axeY + breathLift * 0.005 - Math.max(0, impactSquash) * 0.006,
+      p.axeZ + varA * windupWindow * 0.008
+    );
+    axe.root.position.copy(axePosWorld);
+    axe.root.quaternion.copy(this.getRigWorldQuat(new THREE.Quaternion()));
+    axe.root.rotateY(p.axeYaw);
+    axe.root.rotateZ(axePitch);
+    axe.root.rotateX(p.axeRoll);
+    axe.setUpperGrip(p.upperGrip);
+    axe.root.updateMatrixWorld(true);
+
+    // Safe reach clamp scaled by charScale so palms stay 100% locked onto the handle
+    this.rig.updateMatrixWorld(true);
+    const lShW = this.bones.L_Upperarm ? this.bones.L_Upperarm.getWorldPosition(new THREE.Vector3()) : anchorPos.clone();
+    const rShW = this.bones.R_Upperarm ? this.bones.R_Upperarm.getWorldPosition(new THREE.Vector3()) : anchorPos.clone();
+    const axeShaftDir = new THREE.Vector3(1, 0, 0).applyQuaternion(axe.root.quaternion).normalize();
+    const axeBladeDir = new THREE.Vector3(0, -1, 0).applyQuaternion(axe.root.quaternion).normalize();
+    const axeRightDir = new THREE.Vector3(0, 0, 1).applyQuaternion(axe.root.quaternion).normalize();
+    const sideOff = 0.010 * this.charScale;
+
+    const lGripRaw = axe.lowerGripSocket.getWorldPosition(new THREE.Vector3()).addScaledVector(axeRightDir, -sideOff);
+    const rGripRaw = axe.upperGripSocket.getWorldPosition(new THREE.Vector3()).addScaledVector(axeRightDir, sideOff);
+    const maxL = 0.278 * this.charScale;
+    const maxR = 0.288 * this.charScale;
+    const lDist = lGripRaw.distanceTo(lShW);
+    const rDist = rGripRaw.distanceTo(rShW);
+    if (lDist > maxL || rDist > maxR) {
+      const pull = Math.max(lDist - maxL, rDist - maxR);
+      const midSh = lShW.clone().add(rShW).multiplyScalar(0.5);
+      const midGrip = lGripRaw.clone().add(rGripRaw).multiplyScalar(0.5);
+      const toSh = midSh.sub(midGrip);
+      if (toSh.lengthSq() > 1e-8) {
+        axe.root.position.addScaledVector(toSh.normalize(), pull);
+        axe.root.updateMatrixWorld(true);
+      }
+    }
+
+    const lGripW = axe.lowerGripSocket.getWorldPosition(new THREE.Vector3()).addScaledVector(axeRightDir, -sideOff);
+    const rGripW = axe.upperGripSocket.getWorldPosition(new THREE.Vector3()).addScaledVector(axeRightDir, sideOff);
+
+    const highBlend = smoothstep(0.32, 1.38, axePitch);
+    const lPole = this.localDirToWorld(lerp(-0.34, 0.36, highBlend), lerp(-0.68, -0.28, highBlend), lerp(-0.65, -0.88, highBlend));
+    const rPole = this.localDirToWorld(lerp(-0.30, 0.36, highBlend), lerp(-0.68, -0.28, highBlend), lerp(0.68, 0.88, highBlend));
+
+    const lAim = axeShaftDir.clone().multiplyScalar(0.64).addScaledVector(axeRightDir, 0.36).addScaledVector(axeBladeDir, 0.67).normalize();
+    const rAim = axeShaftDir.clone().multiplyScalar(0.64).addScaledVector(axeRightDir, -0.36).addScaledVector(axeBladeDir, 0.67).normalize();
+    const lPalm = axeRightDir.clone().multiplyScalar(0.82).addScaledVector(axeBladeDir, -0.56).normalize();
+    const rPalm = axeRightDir.clone().multiplyScalar(-0.82).addScaledVector(axeBladeDir, -0.56).normalize();
+
+    this.solveArm('L', lGripW, lPole, lAim, {
+      usePalm: true,
+      clavicleWeight: 0.34,
+      handWeight: 0.90,
+      palmNormalWorld: lPalm,
+      palmWeight: 0.95,
+    });
+    this.solveArm('R', rGripW, rPole, rAim, {
+      usePalm: true,
+      clavicleWeight: 0.34,
+      handWeight: 0.90,
+      palmNormalWorld: rPalm,
+      palmWeight: 0.95,
+    });
+
+    // Focused gaze + charming left head-tilt dodge ("歪头避一避") while raising the axe!
+    const logTopW = chopBridge
+      ? chopBridge.getLogTopWorld(new THREE.Vector3())
+      : this.localPointToWorld(0.69, 0.48, 0);
+    const glanceSplit = pulse(t, 2.48, 0.22, 0.42, 0.28);
+    const glanceSide = cycleIndex % 2 === 0 ? 1 : -1;
+    const rightW = this.getRight(new THREE.Vector3());
+    const blockTopW = chopBridge
+      ? chopBridge.getBlockTopWorld(new THREE.Vector3())
+      : this.localPointToWorld(0.69, 0.27, 0);
+    const splitLookW = blockTopW
+      .clone()
+      .addScaledVector(rightW, glanceSide * 0.42 * this.charScale)
+      .addScaledVector(UP, -0.15 * this.charScale);
+    const gazeTarget = logTopW.clone().lerp(splitLookW, glanceSplit * 0.70);
+
+    const look = this.computeLookAngles(gazeTarget, 0.56, 0.58, 0.26);
+    const impactNod = pulse(t, 2.03, 0.045, 0.08, 0.20) * 0.15;
+    const headDodge = pulse(t, 0.88, 0.38, 0.48, 0.20);
+    const headPitch = look.pitch - totalPitch * 0.66 + impactNod + headDodge * 0.06;
+    const headYaw = look.yaw - totalYaw * 0.58 + headDodge * 0.10;
+    const headRoll = glanceSplit * glanceSide * 0.09 - headDodge * 0.33;
+    this.applySmoothGaze(dt, headPitch, headYaw, headRoll, 7.8, 0);
+
+    // Wide staggered athletic chopping stance (zero foot sliding)
+    this.plantStandingFeet(anchorPos, anchorFwd, { x: 0.058, z: -0.104 }, { x: -0.066, z: 0.108 }, 0.18, -0.26);
+
+    // Expressive whale tail counterbalance
+    const tailWhip = pulse(t, 2.03, 0.07, 0.10, 0.34) * 0.52;
+    const tailWag = pulse(t, 2.48, 0.20, 0.52, 0.34);
+    const tailPitch = 0.08 + raiseLift * 0.22 + tailWhip + totalPitch * 0.34;
+    this.applyWhaleTail(
+      safeElapsed,
+      0.08 + tailWag * 0.14 + tailWhip * 0.12,
+      1.8 + tailWag * 2.3,
+      tailPitch,
+      -totalYaw * 0.72 + glanceSplit * glanceSide * 0.16
+    );
+
+    this.finishBlend(dt);
+  }
+
   dispose(): void {
     this.fishingRod.clearDroplets();
-    for (const grp of [this.foodBowl.root, this.fishingRod.root, this.fishBasin.root]) {
+    this.woodAxe.disposeTexture();
+    for (const grp of [this.foodBowl.root, this.fishingRod.root, this.fishBasin.root, this.woodAxe.root]) {
       const geos = new Set<THREE.BufferGeometry>();
       const mats = new Set<THREE.Material>();
       grp.traverse((node) => {

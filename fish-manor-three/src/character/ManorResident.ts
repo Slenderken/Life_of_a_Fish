@@ -6,9 +6,10 @@ import { createCottageWateringCan, FlowerWatering } from '../world/CottageFlower
 import { ChoreMotion } from './ChoreMotion';
 import { BedQuilt } from './BedQuilt';
 import { addSleepingEyes, mealLift, PREP_BOARD, PREP_POSITION, PREP_STEP_HEIGHT } from './EverydayMotion';
-import { PondAndSwingMotion, PondInteractionBridge, SwingWorldFrame } from './PondAndSwingMotion';
+import { PhoneWorldPose, PondAndSwingMotion, PondInteractionBridge, SwingWorldFrame } from './PondAndSwingMotion';
 import { createYellowRaincoatOutfit, YellowRaincoatHandle } from './YellowRaincoatOutfit';
 import type { ResidentActivityEvent } from '../environment/IndoorLightingController';
+import type { ChopStationBridge } from '../world/WoodChoppingStation';
 
 const FINISHED_STATUSES = new Set(['completed', 'interrupted', 'blocked', 'paused', 'cancelled', 'failed']);
 const CARRY_GRIP_PROPS = new Set(['fish_basket', 'parts', 'firewood', 'ingredient', 'dish', 'book', 'parcel']);
@@ -115,6 +116,7 @@ export class ManorResident {
   private readonly charScale: number;
   private pondBridge: PondInteractionBridge;
   private getSwingFrame: ((active: boolean, elapsed: number, duration: number) => SwingWorldFrame) | null = null;
+  private chopBridge: ChopStationBridge | null = null;
   private raincoatEnabled = true;
   private raincoatSeatedEase = 0;
   private raincoatLastPerf = 0;
@@ -132,7 +134,8 @@ export class ManorResident {
   phaseSeconds = 0;
   phaseDuration = 0;
   prepCutPoint: THREE.Vector3 | null = null;
-  description = '在院子里休息';
+  phoneWorldPose: PhoneWorldPose | null = null;
+  description = '在院里歇着';
 
   private life: LifeState | null = null;
   private observedActivity = '';
@@ -282,12 +285,24 @@ export class ManorResident {
     return this.everyday.mode === 'carryBasin';
   }
 
+  get usingProceduralChopWood(): boolean {
+    return this.everyday.mode === 'chopWood';
+  }
+
+  get characterScale(): number {
+    return this.charScale;
+  }
+
   setSceneBridges(
     pondBridge: PondInteractionBridge,
-    getSwingFrame: (active: boolean, elapsed: number, duration: number) => SwingWorldFrame
+    getSwingFrame: (active: boolean, elapsed: number, duration: number) => SwingWorldFrame,
+    chopBridge?: ChopStationBridge | null
   ): void {
     this.pondBridge = pondBridge;
     this.getSwingFrame = getSwingFrame;
+    if (chopBridge !== undefined) {
+      this.chopBridge = chopBridge;
+    }
   }
 
   setActivityStateListener(listener: ((ev: ResidentActivityEvent) => void) | null): void {
@@ -400,6 +415,7 @@ export class ManorResident {
     this.propBlend = 0;
     this.phaseDuration = 0;
     this.prepCutPoint = null;
+    this.phoneWorldPose = null;
     this.lidClosure.value = 0;
 
     const activity = this.life?.activity;
@@ -414,7 +430,7 @@ export class ManorResident {
 
     const phases = activity.phases ?? [];
     const action = activity.action ?? '';
-    this.description = activity.label || '在庄园里生活';
+    this.description = activity.label || '在院里歇着';
 
     if (now >= activity.end_at) {
       this.everyday.deactivate();
@@ -453,8 +469,8 @@ export class ManorResident {
       const end = current.end_at;
       const elapsed = Math.max(now - begin, 0);
       if (current.label) this.description = current.label;
-      // 正在使用的 story_book 礼物：device 相位（use_computer 桌边）显示为读故事集。
-      if (this.readingStoryBook && kind === 'device') this.description = '读故事集';
+      // 正在使用的 story_book 礼物：device 相位（use_computer 桌边）显示为翻看故事集。
+      if (this.readingStoryBook && kind === 'device') this.description = '翻看故事集';
 
       if (action === 'chop_wood' || activity.resumes === 'chop_wood') {
         if (from === 'workshop') from = 'chopping_block';
@@ -510,12 +526,19 @@ export class ManorResident {
         const swingFrame = this.getSwingFrame(true, elapsed, this.phaseDuration);
         this.beginProceduralPlacement(swingFrame.seatPos, swingFrame.seatForward, swingFrame.seatUp);
         this.everyday.updateSwing(elapsed, swingFrame, this.lidClosure);
+      } else if (kind === 'chop') {
+        const at = this.routes.at('chopping_block');
+        const facing = this.routes.facing('chopping_block').normalize();
+        this.beginProceduralPlacement(at, facing);
+        this.everyday.updateChopWood(elapsed, at, facing, this.chopBridge, this.lidClosure);
       } else if (kind === 'meal') {
         this.everyday.deactivate();
         this.showMeal(elapsed);
       } else if (kind === 'sleep_enter' || kind === 'sleep' || kind === 'wake') {
         this.everyday.deactivate();
         this.showBed(kind, elapsed, to);
+      } else if ((kind === 'lie' || kind === 'phone' || kind === 'rise') && to === 'bed') {
+        this.showPhoneOnBed(kind, elapsed, this.phaseProgress, this.phaseDuration);
       } else if (kind === 'plant_flowers' || kind === 'water_flowers') {
         this.everyday.deactivate();
         this.tendFlowerpot(to, kind === 'water_flowers', elapsed, end - begin);
@@ -815,6 +838,49 @@ export class ManorResident {
     applyWorldDeltaRotation(this.chest, new THREE.Quaternion().setFromAxisAngle(axis, 0.022 * breath * release));
   }
 
+  private showPhoneOnBed(
+    kind: 'lie' | 'phone' | 'rise',
+    elapsed: number,
+    progress: number,
+    duration: number
+  ): void {
+    const standPos = this.routes.at('bed');
+    const standFwd = this.routes.facing('bed').normalize();
+    const mattressY = this.assets.point([147, 72.63, -166]).y;
+    const bedSpot = this.assets.point([146, 72.63, -166]);
+    const bedFwd = this.assets.direction([0.40, 0, 0.916]).normalize();
+
+    let placePos: THREE.Vector3;
+    let placeFwd: THREE.Vector3;
+
+    if (kind === 'phone') {
+      placePos = bedSpot;
+      placeFwd = bedFwd;
+    } else {
+      const t = kind === 'lie' ? progress : 1 - progress;
+      // Lift cleanly above mattress edge before moving horizontally onto the bed (zero bed-side clipping)
+      const horizEase = THREE.MathUtils.smoothstep(t, 0.20, 0.94);
+      const liftEase = THREE.MathUtils.smoothstep(t, 0.0, 0.44);
+      const hopArc = Math.sin(Math.PI * THREE.MathUtils.clamp(t / 0.84, 0, 1)) * 12.0 * this.assets.unit;
+      placePos = new THREE.Vector3(
+        THREE.MathUtils.lerp(standPos.x, bedSpot.x, horizEase),
+        THREE.MathUtils.lerp(standPos.y, bedSpot.y, liftEase) + hopArc,
+        THREE.MathUtils.lerp(standPos.z, bedSpot.z, horizEase)
+      );
+      placeFwd = slerpDir(standFwd, bedFwd, THREE.MathUtils.smoothstep(t, 0.10, 0.90));
+    }
+
+    this.beginProceduralPlacement(placePos, placeFwd);
+    this.phoneWorldPose = this.everyday.updatePhoneBed(
+      kind,
+      elapsed,
+      progress,
+      duration,
+      mattressY,
+      this.lidClosure
+    );
+  }
+
   private showCooking(elapsed: number, duration: number): void {
     const station = this.assets.point(PREP_POSITION);
     const stepHeight = PREP_STEP_HEIGHT * this.assets.unit;
@@ -958,8 +1024,12 @@ export class ManorResident {
     this.posedJoints.set(joint, { position: joint.position.clone(), rotation: joint.quaternion.clone() });
   }
 
+  private isIndoorAnchor(anchor: string): boolean {
+    return ['room', 'hearth', 'stove', 'sink', 'desk', 'shelf', 'sofa', 'bed', 'table', 'bath_door', 'display'].includes(anchor);
+  }
+
   private rest(anchor: string): void {
-    this.description = anchor === 'room' ? '在屋里休息' : '在庄园里休息';
+    this.description = this.isIndoorAnchor(anchor) ? '在屋里歇着' : '在院里歇着';
     if (this.visitorGreetTarget) {
       const toVisitor = this.visitorGreetTarget.clone().sub(this.routes.at(anchor));
       toVisitor.y = 0;
@@ -977,7 +1047,7 @@ export class ManorResident {
   }
 
   private restInPlace(anchor: string): void {
-    this.description = anchor === 'room' ? '在屋里休息' : '在庄园里休息';
+    this.description = this.isIndoorAnchor(anchor) ? '在屋里歇着' : '在院里歇着';
     this.poseDir('wake', 1, this.posePoint, this.poseFacing);
   }
 
@@ -1216,10 +1286,18 @@ export class ManorResident {
     const windMul =
       this.everyday.mode === 'swing'
         ? 1.45
-        : this.everyday.mode === 'carryBasin' || this.phase === 'walk' || this.phase === 'carry'
-          ? 1.1
-          : 0.72;
-    const sway = (Math.sin(perfNow * 2.2) * 0.55 + Math.sin(perfNow * 3.9) * 0.25) * windMul;
+        : this.everyday.mode === 'phoneBed'
+          ? 0.16
+          : this.everyday.mode === 'carryBasin' || this.phase === 'walk' || this.phase === 'carry'
+            ? 1.1
+            : 0.72;
+    let chopBillow = 0;
+    if (this.everyday.mode === 'chopWood') {
+      const ct = this.everyday.chopCyclePhase;
+      chopBillow =
+        THREE.MathUtils.smoothstep(ct, 1.80, 1.94) * (1 - THREE.MathUtils.smoothstep(ct, 2.16, 2.52)) * 0.85;
+    }
+    const sway = (Math.sin(perfNow * 2.2) * 0.55 + Math.sin(perfNow * 3.9) * 0.25) * windMul + chopBillow;
     this.raincoat.animate(sway, this.raincoatSeatedEase);
   }
 

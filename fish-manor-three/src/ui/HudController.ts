@@ -49,7 +49,19 @@ const WINDOW_LABELS: Record<string, string> = {
   afternoon: '午后',
   evening: '傍晚',
   night: '夜间',
+  awake: '白天',
   any: '全天',
+};
+
+const ORIGIN_LABELS: Record<string, string> = {
+  routine: '日常',
+  life: '日常',
+  long_absence_merged: '离家期间',
+  controlled: '排练',
+  manor_demo: '演示',
+  postcard: '明信片',
+  gift: '礼物',
+  social: '来访',
 };
 
 const STATUS_LABELS: Record<string, string> = {
@@ -65,7 +77,7 @@ const PERSONALITY_OPTIONS = [
   { id: 'craftsman', label: '专注匠心', hint: '做事有条理，偏爱组装火箭、劈柴、种菜和一步步把院子收拾扎实。' },
   { id: 'homebody', label: '慵懒居家', hint: '节奏舒缓，喜欢在屋里看书、认真做饭、荡秋千和晒太阳。' },
   { id: 'social', label: '热络社交', hint: '开朗爱分享，乐意聊天、写随笔、留意新鲜话题。' },
-  { id: 'unique', label: '随机独立性格', hint: '为这条小鱼随机生成独一无二的性格倾向、作息节律与个人心愿。' },
+  { id: 'unique', label: '随机独立性格', hint: '为这条小鱼随机生成独一无二的性情、作息与心愿。' },
 ] as const;
 
 const GIFT_STATUS_LABELS: Record<string, string> = {
@@ -190,7 +202,7 @@ export class HudController {
           <div class="hud-identity">
             <div class="hud-name-row">
               <span class="hud-fish-name" id="hud-fish-name">小深</span>
-              <span class="hud-mood-tag" id="hud-mood-tag">悠闲观察</span>
+              <span class="hud-mood-tag" id="hud-mood-tag">午后</span>
             </div>
             <div class="hud-meta-row">
               <span class="hud-weather-icon" id="hud-weather-icon">${renderIconSvg('sun', 17)}</span>
@@ -202,11 +214,11 @@ export class HudController {
 
         <div class="hud-top-right">
           <div class="quest-row">
-            <span class="quest-main" id="hud-quest-main">正在庄园里生活</span>
+            <span class="quest-main" id="hud-quest-main">在院里歇着</span>
             ${renderIconSvg('star_diamond', 17)}
           </div>
-          <div class="quest-goal" id="hud-quest-goal" title="查看手账与目标">火箭计划 · 待开启</div>
-          <div class="quest-thought" id="hud-quest-thought">静静看着院子里的光影与小鱼。</div>
+          <div class="quest-goal" id="hud-quest-goal" title="查看手账与心愿">想亲手造一枚小火箭</div>
+          <div class="quest-thought" id="hud-quest-thought">先看看院子里的光影，慢慢过今天。</div>
         </div>
 
         <div class="hud-rail hud-rail-left">
@@ -465,11 +477,11 @@ export class HudController {
     this.elClock.textContent = `${this.clockText} · ${WEATHER_LABELS[weatherLevel]}`;
     this.elConnPill.textContent = this.connected ? '' : this.connectionText;
 
-    // Top-right floating activity + long-term goal + daily plan/thought
+    // Top-right floating activity + long-term aspiration + inner thought
     const desc =
       this.engine.activeRehearsal
         ? `排练：${this.engine.activeRehearsal.label}`
-        : this.engine.resident?.description || snap?.life?.activity?.label || '在庄园里悠闲生活';
+        : this.engine.resident?.description || snap?.life?.activity?.label || '在院里歇着';
     this.elQuestMain.textContent = desc;
 
     const rocket = snap?.life?.manor?.rocket;
@@ -478,24 +490,27 @@ export class HudController {
     if (primaryGoal) {
       const prog =
         typeof primaryGoal.stage === 'number' && typeof primaryGoal.total === 'number'
-          ? ` (${primaryGoal.stage}/${primaryGoal.total})`
+          ? ` · ${primaryGoal.stage}/${primaryGoal.total}`
           : '';
       this.elQuestGoal.textContent = `${primaryGoal.title}${prog}`;
-    } else if (rocket && (rocket.status === 'building' || rocket.status === 'ready')) {
-      this.elQuestGoal.textContent = `自制小火箭 · 阶段 ${rocket.stage}/4`;
+    } else if (rocket && rocket.status === 'ready') {
+      this.elQuestGoal.textContent = '想亲眼看小火箭升空 · 4/4';
+    } else if (rocket && rocket.status === 'building') {
+      this.elQuestGoal.textContent = `想亲手造一枚小火箭 · ${rocket.stage}/4`;
     } else if (rocket?.status === 'displayed') {
-      this.elQuestGoal.textContent = '小火箭已发射并陈列在阁楼';
+      this.elQuestGoal.textContent = '小火箭已经摆上书架了';
     } else if (snap?.life?.goal?.title) {
       this.elQuestGoal.textContent = snap.life.goal.title;
     } else {
-      this.elQuestGoal.textContent = '查看今日安排与长期目标';
+      this.elQuestGoal.textContent = '翻翻手账里的心愿';
     }
 
     const plan = snap?.life?.autonomy?.today_plan;
     const reason =
       snap?.life?.activity?.reason ||
       plan?.reason ||
-      (plan?.primary ? `今日主线：${plan.primary}` : '静静观察庄园的一草一木。');
+      plan?.primary ||
+      '先歇一会儿，看看院子里的风。';
     this.elQuestThought.textContent = reason;
   }
 
@@ -748,7 +763,7 @@ export class HudController {
         ? `
           <div class="paper-card">
             <div class="paper-card-head">
-              <span class="paper-card-title">性格倾向与养成习惯</span>
+              <span class="paper-card-title">性情与日常习惯</span>
               <span class="paper-tag">${esc(identity.label || snap.character?.personality_label || '独立个性')}${identity.social_style ? ` · ${esc(identity.social_style)}` : ''}</span>
             </div>
             ${identity.rhythm_label ? `<div class="paper-meta" style="margin-bottom:6px">${esc(identity.rhythm_label)}</div>` : ''}
@@ -793,9 +808,9 @@ export class HudController {
           ${plan?.primary ? `<div class="paper-body-text"><strong>主线：</strong>${esc(plan.primary)}</div>` : ''}
           ${plan?.secondary ? `<div class="paper-body-text"><strong>次线：</strong>${esc(plan.secondary)}</div>` : ''}
           ${plan?.reason ? `<div class="paper-quote">${esc(plan.reason)}</div>` : ''}
-          ${plan?.last_replan?.reason ? `<div class="paper-meta" style="margin-top:6px">动态改期：${esc(plan.last_replan.reason)}</div>` : ''}
-          <div style="margin-top:8px">${entriesHtml || '<span class="paper-meta">等待生成今日清单…</span>'}</div>
-          ${paused ? `<div class="paper-quote">暂放任务：${esc(paused.action)}（已投入 ${Math.round(paused.worked_seconds)}s）</div>` : ''}
+          ${plan?.last_replan?.reason ? `<div class="paper-meta" style="margin-top:6px">顺手微调：${esc(plan.last_replan.reason)}</div>` : ''}
+          <div style="margin-top:8px">${entriesHtml || '<span class="paper-meta">还没想好今天要忙些什么…</span>'}</div>
+          ${paused ? `<div class="paper-quote">先放手边：${esc(paused.label || paused.action)}（已忙过约 ${Math.max(1, Math.round(paused.worked_seconds / 60))} 分钟）</div>` : ''}
           ${carryover.length > 0 ? `<div class="paper-meta" style="margin-top:6px">延续意向：${esc(carryover.map((c) => c.label || c.action).join('、'))}</div>` : ''}
         </div>
 
@@ -855,7 +870,7 @@ export class HudController {
                 (ev) => `
               <div class="paper-card">
                 <div class="paper-card-head">
-                  <span class="paper-meta">${formatHkShortTime(ev.occurred_at)} · ${esc(ev.origin || '日常')}</span>
+                  <span class="paper-meta">${formatHkShortTime(ev.occurred_at)} · ${esc(ORIGIN_LABELS[ev.origin ?? ''] ?? ev.origin ?? '日常')}</span>
                 </div>
                 <div class="paper-body-text">${esc(ev.summary)}</div>
                 ${
