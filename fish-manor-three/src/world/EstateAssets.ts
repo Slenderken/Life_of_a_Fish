@@ -321,6 +321,44 @@ export class EstateAssets {
         nextMats.push(this.convertMaterial(rec, srcMap, alpha));
       }
 
+      // Repair corrupted/degenerate UVs baked into Estate.glb's CabinSurfaces shingle primitive (Fish_Estate_118),
+      // notably the right-hand porch roof slab (x=15.04..17.34) and upper main roof slope, matching CabinRoof.glb's
+      // exact shingle UV mapping (u = x / 8.20, continuous v along roof slope) across the x=15.04 seam.
+      if (name === 'Estate' && origMats.length === 1 && origMats[0]?.name === 'Fish_Estate_118') {
+        const uvAttr = obj.geometry.getAttribute('uv');
+        const posAttr = obj.geometry.getAttribute('position');
+        if (uvAttr && posAttr) {
+          let hasBadUv = false;
+          for (let i = 0; i < uvAttr.count; i++) {
+            const uVal = uvAttr.getX(i);
+            const vVal = uvAttr.getY(i);
+            if (!Number.isFinite(uVal) || !Number.isFinite(vVal) || Math.abs(uVal) > 100 || Math.abs(vVal) > 100) {
+              hasBadUv = true;
+              break;
+            }
+          }
+          if (hasBadUv) {
+            const repairedGeo = obj.geometry.clone();
+            const rPos = repairedGeo.getAttribute('position');
+            const newUvs = new Float32Array(rPos.count * 2);
+            for (let i = 0; i < rPos.count; i++) {
+              const px = rPos.getX(i);
+              const py = rPos.getY(i);
+              const pz = rPos.getZ(i);
+              const u = px / 8.2;
+              const v =
+                py < 5.2
+                  ? 0.9916 + (pz - 7.615) * (0.718 / 2.995)
+                  : 1.0 + Math.hypot(Math.abs(pz - 3.825), Math.max(0, 10.946 - py)) / 4.34;
+              newUvs[i * 2] = u;
+              newUvs[i * 2 + 1] = v;
+            }
+            repairedGeo.setAttribute('uv', new THREE.BufferAttribute(newUvs, 2));
+            obj.geometry = repairedGeo;
+          }
+        }
+      }
+
       if (isWaterMesh) {
         pondMeshes.push(obj);
         obj.castShadow = false;
